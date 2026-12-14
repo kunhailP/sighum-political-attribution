@@ -4,7 +4,7 @@ import sys,os,time,torch,transformers
 sys.path.insert(0,str(ROOT.parent/'study'/'src'))
 from generative import prepare
 @torch.inference_mode()
-def infer(key,rows):
+def infer(key,rows,prefix=""):
  os.chdir(Path(os.environ['CHECKPOINT_PARENT']).resolve())
  m,t=prepare(key)
  assert [t.encode(x,add_special_tokens=False) for x in 'ABC']==[[32],[33],[34]]
@@ -26,9 +26,9 @@ def infer(key,rows):
    for p in perms:
     x=prompt(r,p);v=out[x]
     yield public(r)|dict(order=''.join(map(str,p)),input_sha=sha(x),**{f's{j}':v[p.index(j)] for j in range(3)})
- write('results/'+key+'.csv',records())
+ write('results/'+prefix+key+'.csv',records())
  meta=dict(model=info['id'],revision=info['sha'],gpu=torch.cuda.get_device_name(),torch=torch.__version__,transformers=transformers.__version__,tokens=n,peak=peak,inputs=len(work),seconds=round(time.time()-start,1),design=sha((ROOT/'design.py').read_bytes()),inference=sha(Path(__file__).read_bytes()))
- (ROOT/'results'/f'{key}.json').write_text(json.dumps(meta,indent=2)+'\n')
+ (ROOT/'results'/f'{prefix}{key}.json').write_text(json.dumps(meta,indent=2)+'\n')
  print(meta,flush=True)
 if __name__=='__main__':
  check()

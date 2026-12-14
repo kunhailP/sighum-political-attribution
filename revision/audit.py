@@ -86,7 +86,7 @@ def chains():
  out=[]
  for doc in regions:
   def cover(k,p):return next(int(r['covered_tokens']) for r in sweep if r['doc']==doc and int(r['min_run'])==k and int(r['para'])==p)
-  for ds,dt in itertools.product((20,60,100,140),(6,12,24,36)):
+  for ds,dt in itertools.product((20,60,100,140),(6,12,16,24,36)):
    bag={}
    for q in sorted(runs[doc]):
     t,s,n,p=q
@@ -96,6 +96,6 @@ def chains():
    v174,end174=max([v for x,v in bag.items() if x[-1]==174],default=(0,()))
    out.append(dict(doc=doc,source_gap=ds,page_gap=dt,**{f'k8_{p}':cover(8,p) for p in offsets},k4_174=cover(4,174),k6_174=cover(6,174),chain=total,end174=v174,path174='+'.join(str(x[2]) for x in end174),
                    length='+'.join(str(x[2]) for x in route),path=' '.join(f'{p}.{s-offsets[p]}@{t}' for t,s,n,p in route)))
-   if ds==100 and dt==12:print(*out[-1].values())
+   if ds==100 and dt==16:print(*out[-1].values())
  write('results/chains.csv',out)
 if __name__=='__main__':prior();scope();chains()
