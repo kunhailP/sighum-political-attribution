@@ -1,0 +1,16 @@
+{
+  "elapsed": 8.829603672027588,
+  "device": "NVIDIA L40",
+  "memory_GB": 15.55895552,
+  "max_tokens": 366,
+  "n_unique": 264,
+  "total_tokens": 53360,
+  "model": "olmo",
+  "style": 0,
+  "sha": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "torch_version": "2.8.0+cu128",
+  "transformers_version": "4.57.3",
+  "script": "9ddc12deeb75e0d8eaccd38ebf78a520c7f1a3dfed6d0be890ef1aeca8924402",
+  "inference": "e650b4ccf0d58284aa29ba1414bf589adc056e8c7f6534434a4567779ecdc019",
+  "inputs": "622fffd41cbbd3c7400b07da49ab255dd6b306327c907b2dd4dd9d52b87f66f1"
+}
