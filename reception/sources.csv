@@ -1,0 +1,11 @@
+id,url,where,sha256
+Joy,https://www.wired.com/2000/04/joy-2/,p tags 7–7 (0-based),59b7f49bc43484fc6c960fe606398f233aba1f6b5c0f007987cdacfa8bff93b4
+persaud,https://wifihifi.com/unabomber-review-the-movie-isnt-great-but-the-tech-warnings-hit-hard/,p tags 19–19 (0-based),11b72a7ab9d61ea592d6b4bb314b5f25abaa2abd3ddfea5e59ec34221e387ee4
+film_2026,https://thetab.com/filmshrine/2026/09/28/unabomber-director-reveals-the-eerie-ai-prediction-ted-kaczynskis-manifesto-made-30-years-ago/,p tags 17–22 (0-based),c49eb77839e48f1ac249014b37cc977b4408ef0e723549267aa71a6e42138971
+levine_2026,https://www.theguardian.com/commentisfree/2026/sep/28/ai-extinction-threats,p tags 20–21 (0-based),434e1d1a0c4e89fb190b3ac87c18ede9946f4b051baa24998fe75f33e7b7dbb4
+hewitt_2026,https://www.bostonglobe.com/2026/05/10/opinion/unabomber-ted-kaczynski-cult-hero/,p tags 8–8 (0-based),68c2e5c68fc9a6291dc77dbb296d20659cf0a7e22defdc4950c9c1b5be247777
+sep_2019,https://plato.stanford.edu/archives/sum2019/entries/artificial-intelligence/,p tags 182–182 (0-based),c62027486c270dd66ce0209f759cc2b0fdf130352d6f758d388fbd3054462856
+UCD,https://web.cs.ucdavis.edu/~rogaway/classes/188/materials/Industrial%20Society%20and%20Its%20Future.pdf,"pp. 27, 38–39",0162a54ecfc1a1eeb2b4d56d66023837fb779ca78af3684c746b680b2f4a8d4d
+hex,https://www2.cs.siu.edu/~hexmoor/CV/PUBLICATIONS/BOOKS/AUTONOMY/Chapter1.pdf,PDF p. 7,0df5cf4076c222a2fce880d0ef09a858c59223d1bebfe5beb916df1ea606c8b1
+MK,https://static1.squarespace.com/static/56b8dbd62eeb817f29aa3265/t/5cf165ae652f9700013519f9/1559324078976/Delegation%2C%2Brelinquishment%2C%2Band%2Bresponsibility.pdf,"printed p. 103, PDF p. 2",885ef72a02dbca0d688c92b8160f693f25935813bf0a0f4657b95059d0f392e4
+WIREDcopy,https://www.site.uottawa.ca/~stan/csi2911/BillJoyWired2000.pdf,PDF p. 2,945239d2bd0e48ca1fed47903f85b14c304207445a5b36976a3e2e392d2af943
