@@ -1,10 +1,10 @@
 """Offline consistency tests for the historical and controlled comparisons."""
 from design import *
 from collections import Counter
-import audit,evaluate,sys
-targets='pairs interfaces authority authority_pairs chains predictions summary context transfer cross redactions'.split()
+import audit,evaluate,sys,sensitivity
+targets='pairs interfaces authority authority_pairs chains predictions summary context transfer cross redactions external_predictions paired_changes paired_summary paired_strata'.split()
 before={k:sha((ROOT/f'results/{k}.csv').read_bytes()) for k in targets}
-check();audit.prior();audit.scope();audit.chains();evaluate.calculate()
+check();audit.prior();audit.scope();audit.chains();evaluate.calculate();sensitivity.calculate()
 for k in before:assert before[k]==sha((ROOT/f'results/{k}.csv').read_bytes()),k
 def rows(k):return load('results/'+k+'.csv')
 assert len(rows('pairs'))==8640
@@ -32,16 +32,38 @@ assert [int(r['imported']) for r in rows('redactions') if r['model']=='total' an
 tex=(ROOT/'article/paper.tex').read_text()
 bib=(ROOT/'article/references.bib').read_text()
 refs=set(x for z in re.findall(r'\\cite[tp](?:\[.*?\])?\{(.*?)\}',tex) for x in z.split(','))
-assert len(refs)==27 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
+assert len(refs)==30 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
 assert 'AI assistance' in tex and r'\author{Anonymous}' in tex
 assert not re.search(r'noreply\.github|github\.com/|/home/|/root/',tex,re.I)
 assert len(load('sources.csv'))==14
+assert len(rows('external_predictions'))==84
+assert len(rows('paired_changes'))==144
+assert len(load('external_sources.csv'))==3
+def find_cell(case,view,method='mean'):
+ hits=[x for x in rows('paired_summary') if x['case']==case and x['axis']=='V' and x['condition']==view and x['model']=='all' and x['method']==method and x['label']=='number']
+ assert len(hits)==1
+ return hits[0]
+for case,expected in [('Bringsjord',[0,10,0,10]),('Messerly',[2,10,0,10]),('Marti',[0,10,0,9])]:
+ cells=[find_cell(case,x) for x in ('alone','intact','minus','sham')]
+ assert [int(x['import']) for x in cells]==expected
+ assert [int(x['n']) for x in cells]==[6,12,12,12]
+ assert '&'.join([case+' ',str(expected[0])+'/6']+list(map(str,expected[1:]))) in tex
+assert [int(find_cell('Messerly',x,'majority')['import']) for x in ['intact','minus','sham']]==[9,0,10]
+m=[r for r in rows('paired_changes') if r['method']=='mean' and r['case']=='Messerly']
+assert len(m)==12 and sum(r['alone']=='2' for r in m)==8
+assert sum(r['alone']=='2' and r['intact']=='0' for r in m)==6
+assert sum(r['intact']=='0' and r['targeted']=='2' for r in m)==8
+assert sum(r['intact']=='0' and r['targeted']=='1' for r in m)==2
+assert all((r['model']=='phi')==(r['alone']=='0') for r in m)
+assert tex.count('\\subsection{Why correct actors')==1 and 'In short windows from Joy' not in tex
 if '--source' in sys.argv:
- import extra,factor,cut
+ import extra,factor,cut,external
+ new_windows=external.windows()
+ assert external.spec(new_windows)==load('external_sources.csv')
  old=sha((ROOT/'results/transmission.csv').read_bytes())
  extra.compare(extra.extract())
  assert sha((ROOT/'results/transmission.csv').read_bytes())==old
- for path,items,prefix in [('windows.csv',history(),''),('extra.csv',extra.records(extra.extract()),'extra_'),('factors.csv',factor.cases(),'factor_'),('edits.csv',cut.edits(),'edit_')]:
+ for path,items,prefix in [('windows.csv',history(),''),('extra.csv',extra.records(extra.extract()),'extra_'),('factors.csv',factor.cases(),'factor_'),('edits.csv',cut.edits(),'edit_'),('external.csv',external.probes(new_windows),'external_')]:
   items=list(items)
   assert [{k:str(x) for k,x in public(r).items()} for r in items]==load(path)
   if not prefix:items=list(grid())+items
@@ -51,9 +73,9 @@ if '--source' in sys.argv:
 if '--pdf' in sys.argv:
  import pymupdf
  doc=pymupdf.open(ROOT/'article/paper.pdf')
- assert len(doc)==9 and not doc.metadata.get('author')
+ assert len(doc)==10 and not doc.metadata.get('author')
  assert 'References' in doc[8].get_text() and 'Conclusion' in doc[7].get_text()
  assert 'AI assistance' in doc[7].get_text()
  assert all('??' not in p.get_text() and 'github.com/' not in p.get_text().lower() for p in doc)
- print('8 body pages, 1 reference page. 27 keys.')
-print('Checks passed for 5,364 new aggregate choices and 8,640 previous paired comparisons.')
+ print('8 body pages, 2 reference pages. 30 keys.')
+print('Checks passed for 5,364 original and 84 additional aggregate choices and 8,640 previous paired comparisons.')

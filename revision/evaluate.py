@@ -10,7 +10,8 @@ def preds(model,prefix):
  cfg=json.loads((ROOT/'results'/(prefix+model+'.json')).read_text())
  assert len({r['input_sha'] for r in scores})==cfg['inputs']
  assert cfg['design']==sha((ROOT/'design.py').read_bytes())
- spec=load('edits.csv') if prefix=='edit_' else load('factors.csv') if prefix=='factor_' else load('extra.csv') if prefix else [{k:str(v) for k,v in public(r).items()} for r in grid()]+load('windows.csv')
+ spec_name={'external_':'external.csv','edit_':'edits.csv','factor_':'factors.csv','extra_':'extra.csv'}
+ spec=load(spec_name[prefix]) if prefix else [{k:str(v) for k,v in public(r).items()} for r in grid()]+load('windows.csv')
  prompts={}
  assert len(scores)==6*len(spec)
  for i,row in enumerate(spec):

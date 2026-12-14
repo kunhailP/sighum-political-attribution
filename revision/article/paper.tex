@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-What is lost when a critic reproduces an argument in full? We trace two accounts of human control in the reception of the Unabomber manifesto. A 2005 paper reproduces a 610-token quotation from Bill Joy in its appendix. Its reconstruction drops an explicit distinction between private devices and large systems. A later encyclopedia entry changes where supervision enters the argument while preserving much of the earlier objection in a note. We compare textual alignment with three models' readings. Given the reconstruction alone, all three recognize that it leaves control of private devices unspecified. With its appendix visible, ten of twelve responses import the missing permission. Masking the relevant clause eliminates that attribution. Masking an equally long comparison span leaves it intact. The unit of retrieval can change which political distinctions a computational history assigns to a critic.
+When does supplying more of a document make a political interpretation less accurate? In the reception of the Unabomber manifesto, a 2005 critique reproduces a 610-token passage from Bill Joy in its appendix. Its summary leaves out an explicit distinction between private devices and large systems. A later encyclopedia entry changes where supervision enters the argument while retaining much of the objection. Three language models usually assign the appendix's statement about private devices to the summary when shown both. Masking that statement removes the attribution. An equal-length cut elsewhere leaves it intact. The pattern recurs in a second commentary that retains the judgment about freedom omitted from the first summary. Following the quotation and the objection separately reveals which distinctions survive and where a computational account might put them back in the wrong place.
 \end{abstract}
 
 \section{Introduction}
@@ -16,20 +16,20 @@ Suppose that machines make consequential decisions and humans still supervise th
 
 In a 1995 newspaper text, one possibility begins with machines deciding without human oversight. Another begins with continued human control. The second possibility holds out little comfort. A person might still operate a private device while a small minority directs the systems on which everyone depends \citep[paras.~172--174]{K}. In a philosophy encyclopedia, retaining oversight appears \emph{inside} the account of how dependence on machine decisions can arise \citep{SEP}. Both accounts distinguish two dangers. Their dividing lines differ.
 
-This difference matters for the politics of delegation. Someone concerned about the survival of the human species as decision maker might count the second scenario as success. Someone asking what the people subject to decisions can do about them needs to know which humans exercise power, over what and under which conditions. Someone tracing the public career of the argument faces a further difficulty. A writer can reproduce an argument in order to dispute it.
+Knowing that humans remain the decision makers tells us little about the powers of those subject to decisions. We also need to know which humans exercise control, over what and under which conditions. A history of the argument faces a further difficulty. A writer can reproduce an argument in order to dispute it.
 
 We examine the reception of Theodore Kaczynski's \emph{Industrial Society and Its Future}, published under threat of violence \citep{Kurtz}. The juxtaposition of a concession to superior decisions, a warning about dependence and an indictment of benevolent rule lets us distinguish three things often collapsed in a summary. They are who decides, who can resume deciding and how the condition of those subject to the decision is evaluated. The object of study is the transmission of these distinctions. We do not assess the author's predictive success.
 
-The occasion for revisiting the text is unusually concrete. In September 2026, commentary on a dramatized film about Kaczynski appeared alongside renewed discussion of artificial intelligence \citep{DiLillo,Juul,Levine}. Within days, different writers used portions of the same sequence to describe a prediction, a conditional danger and an alternative to machine rule. Reading these accounts alongside earlier critiques lets us ask what a citation search would select, what a human reader can infer from the selected words and what happens when a model converts those words into a relation.
+In September 2026, commentary on a dramatized film about Kaczynski appeared alongside renewed discussion of artificial intelligence \citep{DiLillo,Juul,Levine}. Within days, different writers used portions of the same text to describe a prediction, a conditional danger and an alternative to machine rule. Earlier readings let us ask how the conditions on these claims travel.
 
-We follow the passage and its criticism separately. Then we ask how the history changes when a model reads them together.
+We compare the wording of the passage and the criticism it attracted. We then test whether retrieving a larger context can erase the very differences a historian wants to explain.
 
 \section{The political distinction at stake}
 
 \subsection{From conceptual structure to reception}
 \citet{Fleming22} reconstructs the importance of Jacques Ellul, Desmond Morris and Martin Seligman to Kaczynski's thinking. In testing the classification of Kaczynski as an environmentalist, \citet{Fleming24} separates a concept's place within an ideology from its intellectual descent. An affinity concerning wild nature need not settle the organization of political ends. The distinction supplies a test for reception, too. If two texts share language, in which part of the argument does it recur? If their conclusions resemble one another, do they depend on the same premise?
 
-\citet[pp.~38--39]{Jones} discusses the delayed discovery of Kaczynski's authorship in Joy's reading of Ray Kurzweil. Chapters 6--8 of \citet{Fleming26} address popular, radical and right-wing reception. We verified the contents listing but lacked the chapter texts. Priority for an interpretation of these readers remains open. Our narrower contribution is a reproducible comparison of a reconstruction, a reproduced passage and a recurring objection, down to their different treatment of oversight.
+\citet[pp.~38--39]{Jones} discusses the delayed discovery of Kaczynski's authorship in Joy's reading of Ray Kurzweil. The contents of \citet{Fleming26} list chapters on popular, radical and right-wing reception. We verified the chapter titles only and make no claim of priority. Our comparison follows a specific distinction across a reconstruction, a reproduced passage and a recurring objection.
 
 \subsection{Control over what?}
 Paragraph 42 connects autonomy to initiative in pursuing goals, including participation in a small group. It qualifies the extent to which individuals need autonomy \citep{K42}. Paragraph 94 defines freedom in terms of control over the conditions of one's life. Benevolence in the exercise of another's power does not secure that freedom \citep{K94}. This makes paragraph 174's closing judgment about a contented but unfree population intelligible. The judgment turns on who can organize other people's lives. Satisfaction alone cannot answer that question.
@@ -44,7 +44,7 @@ Two qualifications constrain the reading. First, supervision at an earlier date 
 
 \section{How we compared the texts}
 \subsection{Witnesses and boundaries}
-We began with ten English-language web documents selected through reading about Joy, the public reception of the manifesto and the 2026 film. Table~\ref{tab:windows} specifies the excerpts. The collection includes thin allusions to the manifesto. We kept these because the move from mentioning the work to attributing a specific proposition is itself at issue. Publicity, reviews and commentary can share sources. These observations cannot identify a trend or an effect of the film.
+We began with ten English-language web documents selected through reading about Joy, the reception of the manifesto and the 2026 film (Table~\ref{tab:windows}). Thin allusions help distinguish mentioning the work from attributing a proposition. Shared sources and purposive selection preclude estimates of reception trends or film effects.
 
 \begin{table*}[t]
 \centering\small
@@ -76,7 +76,7 @@ We treat discontinuous wording as a prompt to inspect a page \citep{moritz-etal-
 
 Our reading record distinguishes reporting voice, authority holder, object, affected party, modality and relation to a neighboring proposition. We read gloss and quotation separately. This builds on work on historical indirect speech \citep{AlLaith} and structured claims about responsibility, source and modality \citep{zhao-etal-2026-reframing}. Our distinctive question concerns power left to the affected party when the object changes.
 
-We project the record onto four explicit distinctions (R, H, V, W in Table~\ref{tab:windows}). For R, both dependence and a minority's power must appear. Merely mentioning retained control does not identify that minority. For H we require a statement about supervision, for V a specific reference to private equipment and for W an evaluation of freedom under contentment. Silence differs from denial. These are provisional interpretive judgments fixed before scoring the respective extracts. They have no independent reader validation.
+We map the record onto four explicit distinctions (R, H, V, W in Table~\ref{tab:windows}). For R, both dependence and a minority's power must appear. Merely mentioning retained control does not identify that minority. For H we require a statement about supervision, for V a specific reference to private equipment and for W an evaluation of freedom under contentment. Silence differs from denial. These are provisional interpretive judgments fixed before scoring the respective extracts. They have no independent reader validation.
 
 \section{The changing location of oversight}
 
@@ -101,7 +101,7 @@ A search starting from the manifesto would miss this continuity. A search starti
 \subsection{A timing objection}
 How substantial is the change? Let $D_t$ mean that a machine decides for people at time $t$, $S_t$ that humans supervise it and $C_t$ that people can resume deciding. The entry explicitly admits $D_t \land S_t$ on a path to dependence. Paragraph 172 names decisions without supervision as one possible arrangement. Paragraph 173 describes a process which could start with supervised decisions and end with lost capacity, $\neg C_{t+1}$. An end state in one account can coexist with an initial condition in the other.
 
-For this reason we code which condition the writer \emph{states} and leave the compatibility of the trajectories open. Nothing here establishes a change in Bringsjord's personal beliefs. The later work is coauthored, the publication settings differ and the entry first appeared in 2018. We cite the archived edition we examined. The inference supported by the collation is about how the argument is presented to a reader.
+One reception text makes this complication explicit. After quoting both scenarios, \citet{Thiessen} allows them to coexist temporarily. We accordingly treat an explicitly marked alternative as a fact about exposition, without requiring permanent incompatibility. The entries in Table~\ref{tab:windows} concern stated conditions. They cannot establish a change in Bringsjord's beliefs. The encyclopedia is coauthored and first appeared in 2018. We cite the archive we examined.
 
 \subsection{Alternatives in the 2026 coverage}
 Hewitt moves from increasing reliance on decisions to a loss of the capacity to make them. A participial construction then places people at the mercy of a minority that controls the systems. There is a meaningful distinction between becoming vulnerable to people who already hold power and causing those people to obtain power. We code the first reading. Whether this is an explanation or simply a compression of simultaneous dangers remains contestable. Even treating the link as unresolved would leave the contrast with explicit alternatives intact.
@@ -115,11 +115,11 @@ The chain search draws attention to this last passage through runs of $7+4+5$ to
 \section{How much can a model recover?}
 
 \subsection{Extracting the relation}
-Following work on operationalizing interpretive claims \citep{pichler-pagel-2026-evaluating-humanities}, we ask what textual distinction must survive to support a historical inference. The central test concerns the three explicitly differentiated alternatives in Joy, the encyclopedia and Phillipson. If the model links machine dependence to exposure to elite rule in all three, the local difference from Hewitt disappears.
+We translate the reading into testable distinctions \citep{pichler-pagel-2026-evaluating-humanities}. If a model links dependence to vulnerability across Joy, the encyclopedia and Phillipson, the contrast with Hewitt disappears.
 
 We score Qwen3-4B-Instruct-2507, Phi-4-mini-instruct and OLMo-3-7B-Instruct on a single NVIDIA L40 in BF16. Each question has two substantive options and an unspecified option. We use each model's chat template, map logits for the next letter back to choices for all six orders, then select the largest mean logit. Exact ties count as errors. For each window we ask two versions of each question. These are repeated measurements of a text. We report the finite counts without treating prompts as independent observations.
 
-For example, one question asks how reliance on machine decisions and exposure to a ruling minority are related. The substantive answers distinguish alternative scenarios from dependence leaving people vulnerable to that minority. This formulation privileges a particular distinction. It cannot adjudicate all possible readings. The second wording changes the question but shares the options, a dependency we investigate below.
+One R question asks how reliance on machine decisions relates to exposure to a ruling minority. The options distinguish alternative scenarios from dependence leaving people vulnerable to a minority. The second wording changes the question and retains these options.
 
 \begin{table}[t]
 \centering\small
@@ -139,17 +139,17 @@ All orders agree /80 &66&26&43\\
 
 The high frequency of silence makes overall accuracy misleading (Table~\ref{tab:real}). Under the two initial wordings, all three models give the vulnerability reading to Hewitt twice. Across the three alternatives, 17 of the 18 responses also give the vulnerability answer. The remaining response is unspecified. No model marks the distinction on which the comparison turns. Recoding Hewitt as unresolved removes six agreements but cannot restore a single alternative. Dropping Phillipson because the scope of the gloss is contested still leaves zero of twelve.
 
-A short rule written after reading the texts does better at identifying surface contrasts. It looks for an elite and one of three markers of alternatives, otherwise testing for an elite and \emph{leaving}. It recovers all four nonempty R judgments but wrongly links Tinline's clause about the burdens of displaced labor to machine decisions. This error is instructive. The grammatical result of a process can concern a quite different object. The rule is a check on the availability of overt cues, with no claim to out-of-sample accuracy.
+A post hoc rule looks for an elite and one of three markers of alternatives, otherwise testing for an elite and \emph{leaving}. It recovers all four substantive R judgments but wrongly links Tinline's clause about displaced labor to machine decisions. The consequence of a process can concern a different object.
 
 \subsection{Can a question create the link?}
-We crossed two edits after examining the initial Qwen and Phi summaries. One replaces the first R question with a less specific question about how the writer connects two cases if both occur. The other rewrites the options in terms of how the writer presents the elite case relative to the machine case. Among the three marked alternatives, pooling three models for one wording per passage, the initial question and options yield zero alternatives in nine judgments. Changing only the question yields five, changing only the options yields one, and changing both yields zero, now with six unspecified responses. Identical repeated inputs in the initial cell reproduce the earlier decisions.
+We crossed two edits after inspecting initial Qwen and Phi results. We asked more generally how the writer connects two cases, or rephrased the options in terms of how the writer presents the elite case. For the three marked alternatives, one prompt per model and passage yields nine decisions per condition. The original prompt recovers zero alternatives. Changing only the question recovers five, changing only the options one, and changing both zero, with six unspecified.
 
-This sensitivity is consequential. With the revised question alone Qwen and OLMo recover the distinction for Joy and Phillipson, and Phi does so for Phillipson. None recovers it for the encyclopedia in any cell. All three continue to choose vulnerability for Hewitt in every cell. The initial question may suggest a connection by naming both dangers together. The revised question also reduces specificity. We cannot isolate a single linguistic cause or use the best cell as a fresh test.
+No version recovers the alternative in the encyclopedia. All versions select vulnerability for Hewitt. Changes in specificity preclude a single causal account. Choosing the best wording retrospectively would overstate performance.
 
 \subsection{What happens when an editor supplies context?}
-We asked each question about the 2005 reconstruction, its appendix and the encyclopedia passage separately. We then supplied one of the other two passages alongside the requested extract, explicitly numbered the extracts and specified which one to answer for. We reversed their order. Including a source's own appendix can supply exactly the words missing from a writer's paraphrase.
+We first supplied the reconstruction, appendix and encyclopedia entry separately. We then tested every ordered pair. We numbered the extracts, specified which to answer for and reversed their order.
 
-Among the cases where the target and companion readings differ, there are 48 decisions per model, including the two orders. Repeating the isolated baseline for each pairing gives 42, 36 and 42 correct decisions for Qwen, Phi and OLMo. Supplying the companion yields 30, 24 and 24. These totals mask a directional asymmetry.
+Where the target and companion readings differ, each model yields 48 paired decisions. Counting isolated decisions once per pairing gives 42, 36 and 42 correct for Qwen, Phi and OLMo. Adding the companion yields 30, 24 and 24.
 
 \begin{table}[t]
 \centering\small
@@ -157,23 +157,46 @@ Among the cases where the target and companion readings differ, there are 48 dec
 \toprule
 Focus & Companion & Field & Alone & Both \\
 \midrule
-Body & Appendix & V &12&2\\
-Appendix & Body & V &12&12\\
-Body & Entry & H &12&0\\
-Entry & Body & H &12&12\\
+Body & Appendix & V &6/6&2/12\\
+Appendix & Body & V &6/6&12/12\\
+Body & Entry & H &6/6&0/12\\
+Entry & Body & H &6/6&12/12\\
 \bottomrule
 \end{tabular}
-\caption{Two contrasts selected after inspecting errors. Each row crosses three models, two wordings and two passage orders. Alone repeats six decisions for comparison. Both scores the requested extract with the companion visible.}\label{tab:both}
+\caption{Correct answers for two contrasts selected after inspection. Alone crosses three models and two question wordings. Both adds two passage orders. The body is the 2005 reconstruction.}\label{tab:both}
 \end{table}
 
-Consider the permission concerning private devices (Table~\ref{tab:both}). When the appendix accompanies the reconstruction, ten answers import a permission stated only in the appendix. The reverse query always recovers the permission. When the encyclopedia accompanies the reconstruction, eleven answers transfer its account of continuing oversight to the earlier text. One ties. The reverse query again always succeeds. In the latter case the computational reading can erase the very difference that survives close comparison of the expositions.
+Ten responses import permission concerning private devices from the appendix into the reconstruction (Table~\ref{tab:both}). With the encyclopedia alongside it, eleven responses transfer the qualification about continuing supervision to the reconstruction. One ties. Reversing the requested source in either case yields uniformly correct answers.
 
-In an exploratory rerun we mask only the companion. Removing the 21 tokens about private equipment eliminates all ten imports. Nine responses now correctly withhold judgment. Masking 21 tokens elsewhere leaves all ten imports. Removing the eight-token supervision qualification from the entry restores nine correct body answers. An equal-length comparison cut restores none. One original tie switches to the companion answer on rerun with different batches. Replacing numbers with \emph{Target} and \emph{Companion} gives zero correct for both intact pairs and ten (V) and nine (H) after the targeted cuts. Only the companion changes in these contrasts.
+We next masked the relevant companion tokens, 21 in the appendix or eight in the entry. In each case nine of twelve answers became or remained correct. Removing the same number elsewhere left the intact accuracy unchanged. On rerun one original tie changed to the companion answer. Explicitly labeling extracts as \emph{Target} and \emph{Companion} produced zero correct on either intact pair and ten (V) and nine (H) after the targeted cuts.
+
+\subsection{A check on a different writer}
+In the three extracts above, permission to control personal devices (V) and the judgment of unfreedom under contentment (W) travel together. A model could be using the presence of one to infer the other. To separate them we need a text that preserves just one.
+
+Before searching again we recorded a selection rule and a prediction. If a new summary omits V, masking the permission clause should elicit fewer permission answers than either leaving it intact or masking an equal-length span elsewhere. We took the first accessible, attributable new discussion that assigned control of machines to a minority in the writer's own prose. This yielded \citet{Messerly}, paragraphs 2--3 by zero-based HTML index. We kept a borderline search result separate. In examination notes on Joy, \citet[PDF p.~43]{Marti} lists elite responses under continued human control. The outline specifies who decides people's fate and leaves authority over machines implicit. Both writers preserve W and omit V. The coding and text boundaries were recorded before scoring. Both writers discuss Joy. Pairing the 2001 notes with a 2005 appendix is an extraction test with no implication of historical influence.
+
+Messerly helps pinpoint the political stakes. His summary gives a collective \emph{we} the choice to keep machines under human control. When the summary returns to this possibility, the collective narrows to an elite. To restore the personal exception from the appendix would give the ordinary person a residual power that this version never spells out. To infer that the writer denies this power would go equally far beyond the text.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Focus & Alone & Intact & Cut & Control\\
+\midrule
+Bringsjord &0/6&10&0&10\\
+Messerly &2/6&10&0&10\\
+Marti &0/6&10&0&9\\
+\bottomrule
+\end{tabular}
+\caption{Unsupported private permission choices. The last three columns each have twelve decisions. The cut masks the permission in the companion appendix. Control masks 21 other tokens.}\label{tab:new}
+\end{table}
+
+Equal counts with the appendix hide different baselines (Table~\ref{tab:new}). Phi alone asserted permission on both isolated questions about Messerly. Each isolated response maps to two orders. Of the eight paired conditions with a correct isolated answer, six switched to permission. Qwen switched only when the appendix came first. OLMo switched in both orders. The targeted mask eliminated all ten permission answers, but two became explicit denials. Eight of the ten switched to unspecified. Requiring at least four of six answer orders to agree instead of averaging logits gives nine, zero and ten permission choices for Messerly across the three paired conditions. Both ways of aggregating preserve the direction recorded before scoring.
 
 \subsection{Why correct actors give little assurance}
-In short windows from Joy, Hewitt and Phillipson we separately ask to whom people delegate decisions and who controls the systems. All three models get all six actor choices right in the combined window and when given the indexed span alone. So does a fixed mapping from question to answer. We added an unspecified option to this diagnostic and evaluated the same prompts with no passage. Every model chooses unspecified six times. When we remove just the indexed span, leaving the other evidence, Qwen and Phi choose unspecified zero times and OLMo once. Other words in the window can still suggest an inference. The deletion removes direct support as defined by the span, not necessarily every clue.
+We asked separately who receives delegated decisions and who controls the systems in short windows from Joy, Hewitt and Phillipson. All three models answer all six correctly in the combined window and on the indexed span alone. A fixed question-to-actor mapping also succeeds. All choose unspecified with no passage. When only the indexed span is removed, Qwen and Phi withhold judgment zero times and OLMo once. Indirect clues can survive.
 
-In two constructed accounts we swap the actors. All three models track both assignments on the four full questions. When only the other sentence remains they again give just one unspecified response in twelve decisions combined. The contrast shows why complete absence of a passage is an inadequate test for attribution in the presence of relevant but insufficient evidence.
+All three also track exchanged actors in four constructed questions. Leaving only the other sentence again yields one unspecified answer in twelve. A blank passage is a weak control for competing evidence.
 
 \section{Controlled comparisons}
 To separate conceptual difficulty from interference across voices, we vary answers while holding vocabulary fixed \citep{ribeiro-etal-2020-beyond}.
@@ -202,10 +225,10 @@ No text &324&324&306\\
 \caption{Constructed voice assignments. The bottom four rows each use 324 questions. The last two require the same unspecified choice throughout.}\label{tab:grid}
 \end{table}
 
-Isolating the designated speaker improves performance for all three models (Table~\ref{tab:grid}). Yet other reports alone are particularly misleading. The design itself makes the remaining accounts informative to anyone who knows the permutation scheme. The task asks for the evidence in the report and gives no information about the scheme. The counts measure compliance with that evidential rule.
+Isolation helps all three models (Table~\ref{tab:grid}). Under deletion, a reader who knew the design could infer the omitted report from the two others. The instructions give no permutation rule and require explicit support.
 
 \subsection{When every decision maker is human}
-A second, two-choice design shows the cost of a coarser measure. In housing and workplace cases, a board or committee and an assembly of those affected can determine a particular outcome or the rules for subsequent outcomes. We cross the two rulings for two voices in all 16 assignments, two domains, two grammatical frames and both orders of voices and objects. Among the resulting 256 passages, 256 of 512 voice records divide the two powers. Both options are human in every record.
+In a two-choice comparison, a board or an assembly can determine individual outcomes or future rules. We cross 16 assignments for two voices and two decisions, housing and employment, two grammatical frames and both orders of voices and objects. Of 512 voice records, 256 divide the powers. Both options are human.
 
 \begin{table}[t]
 \centering\small
@@ -223,28 +246,32 @@ OLMo &113&127&10&6\\
 \caption{Split powers, 256 voice records per model. Middle columns assign both powers to one body. Other covers reversal or ties.}\label{tab:board}
 \end{table}
 
-For this comparison we average two letter orders and add two entailment baselines, RoBERTa-large-MNLI and DeBERTa-v3-base trained on MNLI, FEVER and ANLI. We compare the log probabilities of entailment of actor-specific hypotheses. All five recover every split from isolated, indexed sentences. With the full accounts they merge the powers in 35 to 153 cases (Table~\ref{tab:board}). A human-versus-machine indicator could not register any such error. The directions vary and give no warrant for inferring ideological commitments from these templates.
+We average two letter orders and compare two entailment baselines, RoBERTa-large-MNLI and DeBERTa-v3-base trained on MNLI, FEVER and ANLI, using actor-specific hypotheses. All five recover every split from isolated sentences but merge the powers in 35 to 153 records with full accounts (Table~\ref{tab:board}). A human-versus-machine indicator would miss every merger.
 
 \subsection{Reversing the apparent majority}
-Finally, we ask whether mostly similar accounts could appear mostly opposed. We compare three formulations of two policy voices on five models, 576 passages per formulation and model. Half of each set genuinely disagree. We join separate actor answers and compare the implied disagreement with a question directly asking whether the actors differ. In the formulation that puts the advisory actor first in the reviewer's clause, Qwen gives 5.2\% disagreement by pairing and 94.0\% by direct comparison. There are 511 definite conflicts, 64 agreements and one tie. Accuracy is 55.2\% and 53.6\%, respectively. Providing each indexed sentence separately brings paired accuracy to 93.1\%.
+Across three formulations we also compare two estimates of disagreement on policy decisions. Half of 576 passages per formulation disagree. When the reviewer's clause names the adviser first, Qwen gives 5.2\% disagreement by pairing actor choices and 94.0\% when asked directly. There are 511 conflicts, 64 agreements and one tie. With fair tie breaks, accuracy is 55.2\% and 53.6\%. Isolating each speaker brings paired accuracy to 93.1\%.
 
-The binary rates average fair tie breaks. Even with the author's clause and question fixed, changing the reviewer's formulation from a matching frame changes 122 of 576 author answers. In the matching frame Qwen's direct estimate is exactly 50\%. Thus the reversal depends strongly on formulation. These are diagnostics of an estimator, never estimates of disagreement in the reception literature.
+Changing the reviewer's wording alone changes 122 of 576 author answers. The reversal concerns constructed policies and gives no estimate of disagreement in reception.
 
 \section{Discussion and limits}
 Following the longest quotation would privilege Joy and the 2005 appendix. A register of named actors would then place Hewitt close to Phillipson. Following the objection instead makes the encyclopedia visible and prompts a question about what has happened to the supervision premise. The two-extract test explains why simply retrieving more of the right document need not resolve that question.
 
-A practical implication is to retain an address for each claim within a document. A writer's summary, an appended quotation and a criticism should remain individually recoverable. When they disagree about what is explicit, display the discrepancy to a reader before pooling them. The private exception is good evidence about the source available to the critic. Assigning that exception to the wording of the reconstruction loses evidence about how the critic framed the case.
+A practical implication is to retain a passage location for each claim. A writer's summary, an appended quotation and a criticism should remain individually recoverable. When they disagree about what is explicit, display the discrepancy to a reader before pooling them. The private exception is good evidence about the source available to the critic. Assigning that exception to the wording of the reconstruction loses evidence about how the critic framed the case.
 
-Our findings concern selected passages, a provisional reading and particular model interfaces. Closely related texts, repeated templates, choice asymmetries and possible exposure during training all limit generalization. The most striking contextual contrasts were selected after inspection. A subsequent study should collect independent judgments about voice, scope and temporal compatibility, retaining dissent and testing separately selected documents. We cannot establish audience uptake, copying direction, an effect of film publicity or a change in any author's convictions.
+All three summaries in Table~\ref{tab:new} leave personal control unspecified. A reader that always abstains would therefore score perfectly on these targets and fail every reverse query about the appendix in Table~\ref{tab:both}. Our evidence concerns changes to a fixed target when the companion changes. It does not establish a general ranking of readers. In particular, a correct answer after masking may simply reflect the loss of an attractive distractor.
+
+A clause mask also changes syntax. The comparison masks match length but differ in grammatical role and location. The result concerns these passages, with no claim to identify a unique mechanism. Reusing a question under six permutations cannot supply six independent observations.
+
+The readings are provisional. Related texts, repeated templates, option asymmetries and possible pretraining exposure limit generalization. The initial contrasts were selected after inspection. Independent readers should assess voice, scope and temporal compatibility, preserving dissent. We cannot infer copying direction, audience effects or authorial convictions.
 
 \paragraph{Ethics and reproducibility.}
 The publication history involves coercion, deaths and injury. We restrict analysis to public arguments about technology and freedom. Inclusion records neither endorsement nor responsibility for subsequent events. Replication materials contain coordinates and checksums. We retain prompts, controlled materials, choice scores, model revisions and scripts. Changed or inaccessible web pages can prevent exact re-extraction. No reader responses enter these results.
 
 \paragraph{AI assistance.}
-An AI assistant helped design the study, locate sources, write and execute code, propose historical readings and draft the manuscript. The interpretive codes are provisional and require human review.
+An AI assistant contributed to the study design, source search, code, execution, provisional readings and manuscript drafting. Independent human validation is pending.
 
 \section{Conclusion}
-In this reception history, a criticism travels almost word for word while the account of supervision changes. A distinction omitted from a summary survives within its own appendix. Computational readers can restore it to the wrong place. The answer to who retains control depends in part on whose words a researcher allows to answer the question.
+In this reception history, a criticism travels almost word for word while the account of supervision changes. A distinction omitted from the critic's summary survives in the paper's appendix. Computational readers can restore it to the wrong place. The answer to who retains control depends in part on whose words a researcher allows to answer the question.
 
 \clearpage
 \bibliography{references}
