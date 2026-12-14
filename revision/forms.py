@@ -20,11 +20,15 @@ def docs():
  d=[dict(k=k,url=pages[k]['source'],label=l,hint=h) for k,l,h in zip(order,labels,hints)]
  d.extend([dict(k='body',url=aurl+'#page=1',label='Selmer Bringsjord · AAAI · 2005 · I',hint='PDF 1쪽 Argument #1에서 We로 시작해 마지막 정책 판단으로 끝나는 단락. 2쪽의 도식과 비판은 별도로 대조합니다.'),
            dict(k='appendix',url=aurl+'#page=5',label='Selmer Bringsjord · AAAI · 2005 · II',hint='PDF 5쪽 First let us postulate에서 6쪽 참고문헌 바로 앞까지. 같은 문헌의 첫 쪽과 분리하여 기록합니다.')])
+ details={r['id']:r['url'] for r in load('external_sources.csv')+load('additional_sources.csv')}
+ d.extend([dict(k='Messerly',url=details['Messerly'],label='John Messerly · Reason and Meaning · 2016',hint='Joy traces로 시작하는 문단과 다음 If we choose 문단까지 읽습니다. 앞뒤 논평은 구분합니다.'),
+           dict(k='Marti',url=details['Marti']+'#page=43',label='Stefan Marti · 2001',hint='PDF 43쪽 조이 독서노트에서 [Theodore로 시작하는 항목 전체. 다음 [Hans 항목 전까지 읽습니다.'),
+           dict(k='Moen',url=details['Moen']+'#page=3',label='Ole Martin Moen · Bioethics · 2019',hint='저자 공개본 PDF 3쪽 Kaczynski thinks technological progress로 시작하는 문단부터 각주 13을 단 인용문 끝까지. 인용 전후의 문장을 구별해 기록합니다.')])
  return d
 def build():
  import embed
- s=(ROOT.parent/'reception/reader.in').read_text().replace('E ·','F ·').replace('E-02-','F-01-').replace("+'/6'","+'/12'").replace('n!==6','n!==12')
- s=s.replace('인용문의 경계와 필자의 주장','발화자와 권한의 범위').replace('먼저 글의 인용 범위와 필자 자신의 설명을 구분해 읽으세요.', '문헌 11편의 지정 구간 12곳을 판독합니다. 먼저 구간 안의 문장과 주위 해설을 구분하세요. 원문을 옮기지 않아도 됩니다.')
+ s=(ROOT.parent/'reception/reader.in').read_text().replace('E ·','F.2 ·').replace('E-02-','F-02-').replace("+'/6'","+'/'+docs.length").replace('n!==6','n!==docs.length')
+ s=s.replace('인용문의 경계와 필자의 주장','발화자와 권한의 범위').replace('먼저 글의 인용 범위와 필자 자신의 설명을 구분해 읽으세요.', '문헌 14편의 지정 구간 15곳을 판독합니다. 먼저 구간 안의 문장과 주위 해설을 구분하세요. 원문을 옮기지 않아도 됩니다.')
  s=s[:s.index('const fields')]+"""const fields=[['where','열람일과 판본, 증거 문단과 문장 위치'],['voice','누구의 견해인가요? 인용·재서술·필자의 평가를 분리하세요.'],['what','누가 무엇을 결정하고 누구에게 무엇이 남나요? 명시되지 않으면 그렇게 적으세요.'],['how','조건, 가능성, 예측, 의무를 구분하고 진술 사이의 관계를 서술하세요.'],['use','이 대목의 기능',uses],['why','가장 강한 다른 해석과 근거 위치']]
 const opt=['','명시되지 않음','둘 이상 또는 판정 보류']
 const second=[

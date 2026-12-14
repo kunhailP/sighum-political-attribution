@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "gpu": "NVIDIA L40",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "tokens": 694872,
+  "peak": 1102,
+  "inputs": 2544,
+  "seconds": 65.7,
+  "design": "8b26ddac2087a5ba5996da67713d3a8bfb09a2e74d28bba6cc69fefed056a1ce",
+  "inference": "8e309a870b92c78ec4bf9dc921bdda098eedadca31efe8a60ebe3392dda3ce5b"
+}

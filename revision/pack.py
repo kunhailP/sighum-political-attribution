@@ -10,7 +10,7 @@ def build_all():
  build()
  p={r['doc']:r for r in load('../study/history/results/pages.csv')}
  sources=[]
- for x in docs():
+ for x in docs()[:12]:
   k=x['k'];spec=p.get(k)
   sources.append(dict(id=k,title=x['label'],url=x['url'],location=(str(regions[k][0])+'..'+str(regions[k][1]-1) if spec else 'PDF p. 1' if k=='body' else 'PDF pp. 5–6'),sha256=(spec['sha256'] if spec else '6a3f72ac7255cb2e949017ec8f06a51db4f3113e4585c08b985a79913aa877d2')))
  sources.extend([dict(id='critique',title='Bringsjord · Inference schema',url=aurl+'#page=2',location='PDF p. 2',sha256=sources[-1]['sha256']),dict(id='footnote',title='Bringsjord & Govindarajulu · Notes',url=p['sep_2019']['source']+'notes.html#note-44',location='Note 44',sha256='00c393c818f0974debab9736befcdb47f1244ff0c36a472ce8c51f45e7deb111')])

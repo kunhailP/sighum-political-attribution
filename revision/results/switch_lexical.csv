@@ -1,0 +1,7 @@
+group,subset,displays,exact,individual,questions
+long,all,8,8,16,16
+long,different,8,8,16,16
+short,all,8,8,16,16
+short,different,8,8,16,16
+balanced,all,72,8,48,144
+balanced,different,48,0,32,96

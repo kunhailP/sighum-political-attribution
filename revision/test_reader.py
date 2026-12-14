@@ -10,14 +10,14 @@ with sync_playwright() as p,TemporaryDirectory() as tmp:
   page=ctx.new_page();page.set_default_timeout(3500)
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:d.accept())
   page.goto((Path(__file__).resolve().parent/('Reader-'+who+'.html')).as_uri())
-  assert page.locator('section').count()==12 and page.locator('#next').is_disabled()
+  assert page.locator('section').count()==15 and page.locator('#next').is_disabled()
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not page.locator('#source a').count()
   def fld(key):return page.locator('[data-key='+key+']').first
   fld('access').select_option(index=1)
   for key in ['where','voice','what','how','why']:fld(key).fill('TEST')
   fld('use').select_option(index=1)
-  for i in range(1,12):page.locator('[data-key=access]').nth(i).select_option(index=3)
+  for i in range(1,15):page.locator('[data-key=access]').nth(i).select_option(index=3)
   with page.expect_download() as evt:page.locator('#next').click()
   f=Path(tmp)/(who+'-1.json');evt.value.save_as(f)
   assert json.loads(f.read_text())['phase']==1
@@ -39,4 +39,6 @@ with sync_playwright() as p,TemporaryDirectory() as tmp:
   assert not errors,errors
   print('smoke passed',who,width)
   ctx.close()
+ from compare import run
+ run(Path(tmp)/'A-2.json',Path(tmp)/'B-2.json')
  browser.close()
