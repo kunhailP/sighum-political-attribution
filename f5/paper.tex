@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,amsmath}
+\title{The Politics of an Ellipsis:\\Who Controls the Machines in Quotations of Kaczynski?}
+\author{Anonymous}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three quotations of the Unabomber manifesto share a clause about the future of work. They preserve different evidence of who controls large technical systems and whether that concentration of power already exists. In one further text, present control appears inside a quotation and resurfaces in commentary after a second quotation. We align the passages and test three language models as aids to recording these distinctions. Restoring five words changes all six initial answers about timing. Yet the models can also assign the reason for an increase in power to the first acquisition of that power. In constructed pairs with one stated cause and one unexplained outcome, they recover both assignments in only eight of 96 trials. Our case study identifies a risk for historians of reception. A computational reader can recognize the words that date an arrangement while supplying a history of how it arose.
+\end{abstract}
+
+\section{Introduction}
+Which part of a prediction does its author already take to be true? In 1995, paragraph 174 of \emph{Industrial Society and Its Future} asked what might happen if machines surpassed people at every task and humans retained control. Its answer assigned large systems to a small minority. Five words dated that arrangement to the writer's own present. The projected change concerned the extent of the minority's power over people \citep[paras.~172--174]{K}.
+
+For a historian of political thought, this distinction changes what counts as evidence. A quotation can name the minority while giving no indication that its position predated the future under discussion. A commentator may also restore a claim outside quotation marks, where it can be challenged or qualified. A search for the minority alone would miss both operations.
+
+We examine these possibilities in the reception of the Unabomber manifesto, published under threat of violence \citep{Kurtz}. A course quotation, a financial column and a commentary on transhumanism reproduce the same 19 tokens about labor. We compare the words leading up to this clause. A second comparison follows two uses of a shorter expression within one essay. It tests whether our initial method could miss exactly the evidence we need.
+
+These readings put two demands on a computational history of reception. It must sometimes look beyond the closing quotation mark to find a claim. Yet it must also resist transferring a reason from one proposition to the next. If an analyst asks a model to record who acquired power, when they held it and why it increased, which answers belong together? We make controlled changes to the omissions and compare the resulting attributions with responses on passages where we specify which event has an explanation.
+
+\section{What changes in paragraph 174?}
+\subsection{Two objects of control}
+Paragraph 172 supposes that machines outperform human beings at everything. Within this supposition the text divides the possibilities according to whether machines decide without human oversight. In paragraph 173, people delegate decisions for the intelligible reason that the results improve. They may lose the practical capacity to take over again. In paragraph 174, human control survives. An ordinary person may control private devices, while a small group controls large systems. The concentration is described as already present. The predicted changes concern the extent of the minority's control over people and the consequences of labor becoming unnecessary \citep[paras.~172--174]{K}.
+The minority's control over \emph{systems} and its control over \emph{people} thus occupy different places in the argument. The first supplies an existing distribution of authority. Improved techniques help explain an increase in the second. The disappearance of work explains why a population might be seen as redundant. There is no corresponding explanation here of how the minority originally obtained its position.
+
+This reading rests on the division introduced in paragraph 172 and the transition at 174. A present concentration of power is logically compatible with a history in which reliance on machines helped produce it. The textual issue is whether the passage offers such a history. A historian defending that reading could point to the chain of delegation in 173. That chain explains the loss of a practical capacity to decide. The move from that loss to a particular human group's acquisition of authority would require an additional premise.
+
+Paragraph 175 changes the premise. Artificial intelligence fails in the stipulated sense, human labor remains necessary and demands upon those employed intensify. Paragraph 176 expressly allows combinations. Its example concerns the allocation of work. Paragraph 177 makes a longer claim about dependence on large organizations, conditional on the industrial system surviving another 40 to 100 years. It singles out even the integrated participants it describes as powerful \citep[paras.~175--177]{K}. Holding power and depending on an organization can therefore characterize the very same people. The criticism of dependence survives failure of the opening premise, although the accounts of its production differ.
+
+\subsection{Whose freedom?}
+Paragraph 42 ties autonomy to initiative in pursuing goals, including participation in a small group \citep{K42}. Paragraph 94 makes control over the conditions of one's life central to freedom and denies that benevolent rule suffices \citep{K94}. Read together, these passages explain the possibility in paragraph 174 of material satisfaction without freedom. They also explain why the concession about private equipment is significant. A person can exercise real discretion over an instrument and have little say over the purposes for which society organizes that person's life.
+
+Republican freedom as non-domination offers a comparison \citep{Pettit}. A minority able to interfere at will supplies a potential agent of domination. Dependence on a decision process by itself identifies no such agent. A citizen might be able to contest an automated decision yet have little scope to initiate projects of her own. These distinctions matter even under a benevolent administration. Who can revise the ends a system serves? A person who can switch a device off may be unable to change the institutions that make its use necessary. Conversely, the ability to influence a collective decision would leave open the question of individual discretion. Paragraph 174 allows the ordinary user some discretion over a device. It supplies no procedure for contesting the minority's decisions. This limit of the passage matters when comparing quotations that retain different halves of its concession.
+\subsection{What travels?}
+\citet{Fleming22} traces Kaczynski's intellectual debts, including his reading of Jacques Ellul. \citet{Fleming24} distinguishes the place of a concept within an ideology from its genealogy. This distinction motivates a question about reception. Can the same words about labor occupy different positions in an argument about authority? The contents of \citet{Fleming26} identify a chapter on popular reception. We use only the contents listing and make no claim of priority.
+
+\citet[main text and n.~1]{Joy} identifies the passage he read in Ray Kurzweil's book and recounts letting friends discover its authorship. \citet[pp.~38--39]{Jones} discusses this delayed recognition. We take the route of transmission as established. Our comparison concerns the arguments on either side of a particular cut.
+
+\citet{McGlone} examines how selective quotation can shape interpretation even when context is restored. Our models see each text afresh. This design permits comparison of the evidence available in different versions. It gives no measure of the effect of a reader's earlier exposure.
+
+\citet{Song} compare headline quotations to statements in articles. \citet{periti-etal-2024-trotr} examine topical variation in text reuse. Here the topic can stay fixed while the timing of a claim disappears. Alignment helps locate the change \citep{moritz-etal-2016-non,Frenzel}. Work on indirect speech \citep{AlLaith} suggests a further question. If a qualification disappears from a quotation, does it survive as a proposition attributed to the author in nearby prose?
+
+\section{Three quotations about labor}
+\begin{figure*}[t]
+\centering\includegraphics[width=.975\textwidth]{ellipsis.pdf}
+\caption{OpenLearn against the 1995 newspaper. The upper strips share one scale. The lower strip expands only the gap. Its four spans are interpretation aids. For instance, T includes both a comparison to the present and a future change in power over people. Positions count normalized tokens from zero.}\label{fig:gap}
+\end{figure*}
+\subsection{Locating the omission}
+We compare the first long quotation attributed to Joy in section 4 of the final OpenLearn session with the 1995 newspaper and with the passage reproduced in \emph{Wired}. The case was selected because the gap was already known. We normalize Unicode with NFKC, lowercase and count runs of ASCII letters and digits. The ellipsis counts as punctuation. Tokens in our figures have no necessary correspondence with model subwords.
+
+For each reference we obtain ordered, disjoint matching blocks by recursively finding a longest common contiguous stretch on each side of a match. We disable the frequent-token heuristic. An independent longest common subsequence calculation gives the same total in both comparisons. We also check the adjacent-token fingerprints for paragraphs 172--177 against an earlier scan. Exact correspondence does not identify which edition an editor consulted.
+
+The newspaper yields runs of 96, 17 and 20 tokens. The substitution is singular for plural in a reference to switching machinery off. Of 134 quotation tokens, 133 have ordered matches, or 99.25\%. But the source interval from the first through the last match contains 212 tokens. Just 62.74\% of those positions survive exactly (Figure~\ref{fig:gap}). The interval begins 136 tokens into paragraph 173 and ends 98 tokens into paragraph 174. Even filling its internal gap cannot restore the opening supposition in paragraph 172.
+
+The course credits Joy. Against Joy we find 130 matches in five runs of 14, 11, 68, 17 and 20 tokens. Thus the higher percentage comes from the newspaper comparison. The entire opening 98 tokens of paragraph 174, including all 78 omitted tokens, agree in the two normalized references. We can locate the same cut while leaving the immediate textual exemplar unsettled. The numbers also depend on the alignment rule. Raising the minimum accepted run to 12 tokens retains all 133 matches to the newspaper but only 119 to Joy. At 21 tokens the entire passage after the ellipsis vanishes from the accepted matches to either text.
+
+\subsection{What does the ellipsis join?}
+The quotation retains a causal explanation on either side. Superior results help explain the delegation of decisions. The disappearance of a need for labor explains why the population might become redundant in the eyes of those in charge. The intervening change of scenario is absent. In the newspaper, \emph{On the other hand} opens paragraph 174. The course resumes inside a sentence with \emph{and because}. The conjunction once coordinated two changes in an arrangement governed by a minority. The cut removes the first change, greater power over people. The two explanations can now be read successively without learning who commands the systems in the second one. Neither explanation states that reliance on machines brings a minority to power.
+
+The course pursues a pedagogical aim. Its authors take responsibility for selecting the passage, challenge the premise of machine superiority and discuss firms' reasons for adopting AI \citep[secs.~4--4.2]{OU}. Their commentary reintroduces interested human actors. The extract alone would be poor evidence that the editors endorse inevitable machine rule.
+
+There is a shift of question here. The course asks readers to consider their responsibility for thinking, including the temptation to hand judgment over to machines. In the excised passage people can go on making decisions and still be governed by other people. An injunction to keep thinking can answer the first anxiety while leaving the second untouched. Firms return in the commentary as actors deciding whether to adopt technology. That role differs from the minority's power over the population in paragraph 174.
+\subsection{What else survives?}
+We screened 46 extracts from 34 URLs including the course. The searches included distinctive source phrases. At 31 URLs we found a run of at least eight tokens from paragraphs 172--177. We then asked which extracts contained both the course quotation's final 19 tokens in sequence and an ellipsis. This criterion was chosen after inspection.
+
+Thirteen extracts contain the sequence, four of them with an ellipsis. Two of the four reproduce the same 95 normalized tokens under different bylines on the same date. Counting that quotation once leaves three cases. We rechecked these against the published texts. We hold the labor clause constant and compare what precedes it. Selection on wording precludes estimating prevalence.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Excerpt &Private&Minority&Now&Labor\\
+\midrule
+OpenLearn &0&0&0&19\\
+Treadway &0&15&0&19\\
+Thiessen &13&15&5&19\\
+\midrule
+Source length &13&15&5&19\\
+\bottomrule
+\end{tabular}
+\caption{Matched positions in paragraph 174. The four spans begin at offsets 19, 41, 56 and 79, counting from zero. They concern private devices, control of large systems, its presence today and the consequence of labor becoming unnecessary.}\label{tab:clause}
+\end{table}
+
+The opening quotation in \citet{Treadway} ends with the same 19 tokens as the course extract. It names the minority controlling large systems. One cut removes the concession about personal devices. Another removes both the comparison to the present and the prospect of greater power over people. The column later disputes the severity of the employment problem. Quoting the forecast here sets up an objection.
+
+In the second quotation attributed to Joy by \citet{Thiessen}, an ellipsis removes eight tokens giving examples of personal machines. The concession itself survives, as do the minority and the present comparison. The shared 19 tokens occur inside a longer quotation. Thiessen then allows the two scenarios to coexist temporarily. Preserving a distinction in the exposition leaves room to contest its application.
+
+Table~\ref{tab:clause} counts positions in exact runs of at least eight tokens. A five-word time reference qualifies inside a longer run. All counts persist at six, ten and twelve. At sixteen, Treadway's entire 15-token minority clause becomes invisible to the procedure despite its verbatim presence. None of the three excerpts says that dependence caused minority control.
+
+Selection by punctuation has consequences. In seven of the nine other extracts sharing the labor clause, all positions in the private-device, minority and present spans match. One has only ten of the fifteen minority positions but all five time positions. One lacks all three spans yet matches all thirteen words of the clause about increased power over people. That last pattern is possible even without an internal ellipsis. These are observations about the recorded windows. Their boundaries can themselves truncate the source.
+
+\subsection{Two uses in a single document}
+The preceding comparison holds the labor clause fixed. It consequently excludes a shorter reuse that makes political control itself the subject of dispute. We found it on returning to the full text of another candidate after inspecting the initial results.
+
+A web essay whose title names a HEAL conference displays a date of 31 August 2003 \citep{HEAL}. Our evidence is the surviving web text. We cannot establish when this wording first circulated, who composed it or whether the essay was delivered. We use the two occurrences within this document without assigning it chronological priority.
+
+Both occurrences quote the six words identifying control of large systems, mark the omission of \emph{will be} and resume with seven words identifying the minority. In the first, the quotation continues through the five words comparing the distribution to the present. In the second, the closing mark comes immediately after the minority. The second extract alone licenses no precise date.
+
+The next two sentences ask whether a different distribution of control would alter the forecast and attribute the claim of present concentration to Kaczynski while questioning its treatment by Joy and Kurzweil. In one use, then, a comparison with the present forms part of the supporting quotation. In the other it becomes an issue on which the essayist demands that two readers take a position. This is the essayist's characterization of those readers. We cannot infer their assent. Nor need \emph{today} in the commentary refer to the same calendar date as in the newspaper.
+
+The essayist then asks whether all three writers take minority control to be the \emph{only} possible arrangement for such systems. This question changes the stakes of the comparison. A concentration of power can exist at present, persist under a stipulated future and still be open to institutional change. The essayist asks readers to consider that possibility without settling it. Dropping \emph{will be} also fits the syntax of both host sentences. The omission alone tells us little about the essayist's politics.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Use & Left & Right & Kept & Time wording\\
+\midrule
+First & 6 & 12 & 12 & In quotation\\
+Second & 6 & 7 & 0 & In commentary\\
+\bottomrule
+\end{tabular}
+\caption{Tokens on either side of the internal ellipsis in the HEAL essay. Kept counts quoted positions recovered by a minimum run of eight. In the second use the time comparison reappears in different words outside the quotation.}\label{tab:heal}
+\end{table}
+
+An eight-token threshold would miss the entire second quotation (Table~\ref{tab:heal}). At six, both pieces of each quotation survive. Neither threshold identifies the surrounding attribution. The relevant evidence consists of the quoted words, the location of the closing mark and what the commentator subsequently does with the claim. A whole-page match would obscure the difference just as surely as a search confined to the second quotation.
+
+\section{From comparison to a reading test}
+\subsection{What the tests measure}
+We follow the practice of turning an interpretive distinction into observable questions \citep{pichler-pagel-2026-evaluating-humanities,ribeiro-etal-2020-beyond}. Our aim is to learn when an automated record would collapse distinctions visible in the sources. Historical interpretations remain open to challenge. Literal punctuation and constructed causal assignments supply separate checkable targets.
+
+We use Qwen3-4B-Instruct-2507, Phi-4-mini-instruct and OLMo-3-7B-Instruct in BF16 on an NVIDIA L40. Each model receives an instruction to rely on explicit evidence, one passage, a question and three options. We score the next letter under all six permutations of the options, map logits back to meanings and take the largest mean. Ties remain unresolved. A stricter aggregation rule requires the same answer to win at least four orders.
+
+We ask each new question in two formulations. Thus a count out of six concerns the same text under three models and two wordings. Separate requests share no conversational history. We use no population tests. We designed the timing insertion and the endpoint questions after inspecting earlier restoration results. We fixed their inputs locally before this new run. A further control followed inspection of the endpoint results. All are exploratory.
+
+The first new batch contains 276 passage--question combinations per model. These comprise 96 on the initial controls, 20 on the HEAL material and 160 on published or edited passages. The follow-up adds 168 per model. The numbers refer to distinct requests before permuting answers. Results below give mean choices unless otherwise indicated.
+
+\subsection{Can the model locate a qualification?}
+In the first HEAL passage we moved only the closing quotation mark to just before the dash introducing the comparison to the present. The 93 normalized tokens are identical and the location of \emph{today} relative to the mark changes. We ask whether the word is inside the quotation about control, outside it, or absent. The original and edited versions each give five inside answers and one outside. No model--wording pair changes its aggregate choice. The four-vote rule leaves one pair unresolved on both sides.
+
+The effect is local. On the second use with commentary, all six locate the word outside. We start after an unrelated opening occurrence of \emph{today} and end after the attribution, before the question about necessity. Isolating just the quoted material from that second use gives three absent answers and three outside. The first quotation alone gives six inside answers. Moving the mark changes only three of the 36 individual order-level choices, including one change to a tie. A character search with quote boundaries solves the literal task. The intervention changes punctuation in a single paragraph. It offers no evidence about a general ability to distinguish speakers.
+\section{Does restoring a date restore an explanation?}
+\subsection{Editing one omission}
+Only A in Table~\ref{tab:time} is the original course extract. D inserts the first 16 omitted tokens introducing the second case and 16 assigning control of large systems to the minority. J also restores \emph{just as it is today} and the following comma. N substitutes the same-length phrase \emph{as the example makes clear} with identical punctuation. D, J and N each have two ellipses. E restores the entire internal gap. E still starts well into paragraph 173. It retains the course's singular substitution and omits the explicit division of cases in 172.
+
+The timing question (T) asks whether minority control of large systems already exists, begins only in the future, or is unspecified. The broad relation question (R) asks how the text relates machine dependence to minority control of large systems. The options are alternatives, the first bringing about the second, and unspecified. One formulation asks for a relationship, the other how the text links the two. Neither provides a separate option for challenging the premise.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+View & Added & Now & Future only & Cause\\
+\midrule
+A &0&0&1&3\\
+D &32&0&1&6\\
+N &37&0&1&6\\
+J &37&6&0&6\\
+E &78&5&0&6\\
+\bottomrule
+\end{tabular}
+\caption{Answers out of six in the new run. Now and Future only are T choices. All remaining T choices are unspecified. Cause counts causal R choices. Added counts normalized tokens.}\label{tab:time}
+\end{table}
+
+With the five-word qualification, all six choices change to present control. With the neutral insertion, none selects present control. In D, five responses leave the time open and one locates control exclusively in the future. Treating every absence of an explicit present as a future prediction would reverse the evidential status of five responses.
+
+All six R choices remain causal in D, N and J. With a four-vote requirement, five are causal in J and one is unresolved. Rewriting the surrounding prose yields one present answer in D, one in N and six in J. Five causal answers persist across all three. Across both contexts the 48 repeated D and J decisions on T and R match an earlier batch under mean scoring.
+
+\subsection{A rival reading of the relation question}
+The question itself compresses the difference between acquiring and increasing power. A causal answer could refer to an increase in existing power. It could reflect a choice among inadequate options. Describing that answer as a model's belief about the origins of power would go beyond the instrument.
+
+We saw a related problem in an earlier exploratory comparison. Two additional questions asked about \emph{two cases} and the \emph{structure} of the discussion. Across A and E the original two questions yielded three and six causal choices respectively. The added ones yielded four and one. Matching the same model and wording, three pairs entered the causal category and three left. Thus seven of twelve chose cause in each view. The opposed directions held within all six permutations of the choices. A stable total concealed which attributions were changing.
+
+A wording that encourages an alternative can also impose it. In nine newspaper spans varying the beginning and end of the quotation, the two-cases question elicited 23 alternatives in 27 model--span combinations. Replacing the transition with \emph{As a direct result} still elicited 15. That replacement can conflict with an earlier explicit division of cases. The diagnostic concerns sensitivity to a local edit.
+
+\section{What does the reason explain?}
+\subsection{Separating acquisition from increase}
+Work on causal extraction asks whether a model follows the relations expressed in political language \citep{Corral}. We ask which of two predicates a reader would attach a reason to when a single political actor is involved in both. Our two new questions share every answer option. One wording of each is as follows.
+
+\begin{quote}\small
+\textbf{O} Which reason does the text explicitly give for a minority FIRST acquiring control of large machine systems?
+
+\textbf{I} Which reason does the text explicitly give for a minority gaining GREATER control over the population?
+\end{quote}
+
+Both offer growing reliance on machine decisions, improved techniques and unspecified. The other formulations ask about the origin of control over systems and the reason power over people increases. A third question (W) asks why the population might be considered a burden. Its second option replaces improved techniques with the disappearance of the need for labor.
+
+On our reading of paragraph 174, O is unspecified and I is improved techniques. All six select improved techniques for I. All six select it for O as well (Table~\ref{tab:why}). All six select the disappearance of the need for labor on W. Supplying the explicit distinction between scenarios in 172 changes only one of the six O choices, to reliance. These results suggest a narrower difficulty than failure to recognize the phrase denoting technical improvement.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{\hspace{8pt}}rr@{}}
+\toprule
+&\multicolumn{3}{c}{Origin (O)} & I & W\\
+\cmidrule(lr){2-4}
+Passage & Rel. & Tech. & Uns. & Tech. & Labor\\
+\midrule
+Newspaper 174 &0&6&0&6&6\\
+Newspaper 172--174 &1&5&0&6&6\\
+Course A &5&0&1&0&6\\
+Restoration E &0&5&1&6&6\\
+Treadway &1&0&5&0&6\\
+Thiessen &0&5&1&6&6\\
+\bottomrule
+\end{tabular}
+\caption{Selections out of six. Rel., Tech. and Uns. denote reliance, improved techniques and unspecified. Only one option is shown for each of I and W. Historical answers are descriptive.}\label{tab:why}
+\end{table}
+
+The columns also give a warning about comparing commentators. In Treadway the reason for an increase has been cut. Five answers leave acquisition unexplained. Thiessen retains the reason for an increase and five answers now assign that reason to acquisition. A researcher using O alone could record a difference between these authors on how a minority gained power. We found no explicit explanation of acquisition in either quotation. This contrast depends on which claim the question targets. In E the broad question elicits six causal choices linking dependence to minority control while O elicits no choices of reliance. The options differ, so we cannot treat the two instruments as equivalent.
+
+\subsection{Can a single stated reason serve twice?}
+We constructed 24 two-sentence texts. Each mentions the acquisition of control over large systems and the increase of control over people. We assigned two distinct values from reliance, improved techniques and no stated reason, in all six ordered pairs. We varied sentence order and used two syntactic forms. The assignment supplies a mechanical key. The model receives the full text separately for each question. A trial pairs O and I by text, model and wording.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reasons stated & Trials & O & I & Both\\
+\midrule
+Both events &48&47&40&39\\
+Acquisition only &48&48&0&0\\
+Increase only &48&8&48&8\\
+\midrule
+All &144&103&88&47\\
+\bottomrule
+\end{tabular}
+\caption{Correct answers on constructed texts. Both requires two correct choices on the same trial. Unresolved choices count as errors.}\label{tab:pair}
+\end{table}
+
+When both reasons appear, both assignments are correct in 39 of 48 trials. With only one reason stated, the question about the explained event succeeds every time. Only eight of 96 pairs succeed on both questions. In the 24 trials closest to the newspaper structure, improved techniques explain the increase and acquisition has no supplied cause. In 22, the models choose improved techniques for both. The other two pairs match our key. Across all assignments Qwen recovers 22 pairs of 48, Phi 14 and OLMo 11. Under the four-vote rule the pooled total falls from 47 to 39.
+
+\subsection{Would any available reason do?}
+After observing this asymmetry we added a sentence about the cost of processing invoices. We held all three events fixed. In each of six sentence orders we either omitted explanations altogether or attached one of the two reasons to exactly one of the three events. This yields 42 texts. Moving the same reason across sentences keeps the bag of words fixed. We again asked O and I.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{O}&\multicolumn{2}{c}{I}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Reason attached to & Use & Uns. & Use & Uns.\\
+\midrule
+No event ($n=36$) &--&36&--&26\\
+Invoice costs &31&39&51&21\\
+Other political event &59&13&70&2\\
+Requested event &72&0&72&0\\
+\bottomrule
+\end{tabular}
+\caption{Use counts selections of the supplied reason. Uns. counts unspecified. Each row with a reason has 72 trials per question. Two O choices on invoices are tied.}\label{tab:move}
+\end{table}
+
+With no explanation present, all 36 O answers are unspecified. With a reason explaining costs, 31 of 72 select it for acquisition. Moving that reason to the increase in power raises the count to 59. Matching by model, wording, reason and order, 29 start selecting that reason and one stops. For I, 19 start and none stop. Under the four-vote rule the invoice and other-event counts are 30 and 54 for O, 45 and 69 for I.
+
+The contrast has the same direction in each model. For O the invoice and other-event counts out of 24 are two and 13 for Qwen, 11 and 22 for Phi, 18 and 24 for OLMo. A general attraction to an available explanation can account for many choices. The additional difference could reflect the shared actor, vocabulary or plausibility of the relations. This one template cannot isolate their contributions.
+
+\paragraph{A deliberately easy baseline.}
+In these templates the acquisition sentence contains \emph{first} and the increase sentence contains \emph{greater} or \emph{increased}. A retrospective rule finds the requested sentence, returns the reason named there and otherwise abstains. It recovers all 132 keys across the 66 texts and two questions. A sentence rule has no comparable guarantee in the historical material. In the HEAL essay, following the present comparison from a short quotation into commentary requires crossing that very boundary.
+
+\paragraph{Which reason travels?}
+The wording of the reason matters as well. When improved techniques explain an increase in power, 29 of 36 O answers assign them to acquisition as well. When they explain invoice costs, six of 36 do so. For reliance the corresponding counts are 30 and 25. On I they are 34 and 16 for techniques and 36 and 35 for reliance. It would be premature to read a general sensitivity to political roles into these totals. The large difference is concentrated in the wording closest to the explicit reason given in paragraph 174.
+
+\section{Reading the documents again}
+For each use of paragraph 174, record when control is said to exist, who says so and which change each stated reason explains. Locate the evidence separately in quotation and commentary. The HEAL passage shows why a literal omission can coexist with an explicit attribution. The comparison of Treadway and Thiessen shows why preserving more source words can lead a computational reader to supply an extra explanation.
+
+Consider the record one might write for the second HEAL occurrence. Under quoted evidence for present concentration the entry would be empty. Under the essayist's attribution to Kaczynski there would be a positive entry, with a pointer to the second sentence following the quotation. Under endorsement by Joy or Kurzweil the entry would remain open. This record would distinguish a silence, an attribution and a contested inference that an extract-level label could collapse.
+
+The same discipline bears on historical periodization. Neither losing the present comparison nor quoting a future verb establishes that an author forecast the \emph{birth} of minority control. Conversely, a line about an existing distribution does not tell us what had produced it. These limits on inference survive even perfect recognition of the words.
+
+\paragraph{Limitations.}
+Our examples were found by targeted reading. Related documents share wording, the HEAL date is unconfirmed and the comparison criterion was selected after inspection. We make no estimate of historical prevalence, editorial intention or effects on readers. The readings have no independent human validation. Exact searches miss paraphrase and short fragments. The small instruction models, single-letter choices and limited templates constrain generalization. The second causal control is post hoc. Neither the controls nor the model responses determine what Kaczynski believed.
+
+\paragraph{Ethics and reproducibility.}
+The history involves coercion, deaths and injury. We restrict discussion to public arguments about political authority. We retain passage coordinates, digests, model versions, option orders, code and scores. Redistribution limits and changes to web editions may impede reconstruction of historical text.
+
+\paragraph{AI assistance.}
+An AI assistant contributed to design, source discovery, computation, provisional readings and writing. No independent reader judgments are reported.
+
+\section{Conclusion}
+Paragraph 174 dates a distribution of power and explains its expansion. It leaves its origins open. The HEAL essay asks whether it could be otherwise. A history of reception that counts only quoted words misses this question. A model that assigns every reason it finds to an unexplained event risks supplying an answer of its own.
+
+\clearpage
+\bibliography{references}
+\end{document}
+

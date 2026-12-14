@@ -1,0 +1,16 @@
+id,url,private_input,locator,local_bytes_sha256
+K117,https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-5-of-10/a1333b4b-000a-4485-bc2e-224407169733/,s117.txt,"§117, entire paragraph",5521b12f61a1af74c7aa7699af5c5258aaee4ff931afe94faac273b2c1aaa154
+K117,https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-5-of-10/a1333b4b-000a-4485-bc2e-224407169733/,s121.txt,"§121, entire paragraph",12a939ff3f8b2fb936e8b8833658e8d26e3a1a000a70c5f62c9640753b1475f1
+K,https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-7-of-10/6fef6e18-5a7d-401b-bfac-410749b75b9e/,s163.txt,"§163, entire paragraph",8088e5832944be8ee8c6be76bf73904019a0bca879f61070d3b11b255613ebba
+K,https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-7-of-10/6fef6e18-5a7d-401b-bfac-410749b75b9e/,Post172.txt,§§172–177 embedded in newspaper extract,ad830720095a1812700d4ecf25cfde847811593bda3a168e01572a2be8d8ef09
+Joy,https://www.wired.com/2000/04/joy-2/,Joy.html,"p tags via design.history, reading block",59b7f49bc43484fc6c960fe606398f233aba1f6b5c0f007987cdacfa8bff93b4
+P01,https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4,OpenLearn.txt,"Session 8, section 4, first long quotation",b18687159a4c6cf3f937b0ec24e8190ec4a7a9790447c7250189796d09835c53
+P01,https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4,courseFrame.txt,Immediately preceding lead paragraph,07da31ea151b30b26b29c2ced32fa3ca63c018e27f3ff87c0ad4f28d76c15c8a
+P10,https://pandata.org/transhumanism-and-the-philosophy-of-the-elites/,PAN.html,"p[47:50], includes p[48]",39f01498dca1b9d02b9b9f910c332efc7cb6fe0de1b57cd195a732d75e9056ef
+P31,https://seed.hyper.media/hm/z6Mkm8Uq6nbJDcA5ZyQCAhocWcL6KFfJkC7fFe465ZsMa6tw/essay-for-heal-conference-los-angeles-2003,heal2003.html,"p[10], p[16:18] as recorded in frames.py",4cf22bb47cb7d85996c19e116ddd214923823c2a557d7ce934cd678128a91ea8
+Ray,https://www.thekurzweillibrary.com/pdf/RayKurzweilReader.pdf,RKR.txt,"printed 224, viewer 223, block following One observer wrote",1dd8b94b255c34e37f3ae23822fd31c226d28e90f82579b7d5c3f64b46960537
+Ray,https://www.thekurzweillibrary.com/pdf/RayKurzweilReader.pdf,RKRcomment.txt,next three sentences immediately after the quotation,4e65e9f8988203fbfb0583d719d6de9b9d070a875066c6d5a238b925d95384ab
+P01,https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4,quotations/P01_1.txt,P01_1,67d302866f770bf2164039a63480881a6ef486a358c5d0e3e0ddcd1ed1f68443
+P28,https://www.investing.com/analysis/really-brave-new-world-203088,quotations/P28_1.txt,P28_1,93c2cce2537515d14e8e4d5cabc36a250ba1b456a58b48adcbb954905670d62d
+P10,https://pandata.org/transhumanism-and-the-philosophy-of-the-elites/,quotations/P10_2.txt,P10_2,c8c6cd64666da2105d96ee10a0682b36f4ba4478bf7c05d81fe933df7e4558cc
+P29,https://bronx.com/really-brave-new-world/,quotations/P29_1.txt,P29_1,7e02db696bb08db08f155a1eeaf124e9f2af7eefcd5ca9f5e79fac9cb7426a03

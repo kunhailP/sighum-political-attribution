@@ -1,71 +1,48 @@
 # The Politics of an Ellipsis
 
-**Research branch · Working paper F.4**　[Paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 대화형 검토서](revision/Review.html)
+**Who Controls the Machines in Quotations of Kaczynski?**
 
-Three quotations share the same 19 tokens about labor. One leaves out who controls large systems, another names a minority, and a third also says this concentration already exists. On one quotation, restoring a missing passage leaves the total number of causal answers at seven of twelve. Eight individual answers change.
+Working paper F.6 · 14 December 2026 · Exploratory research
 
-[Quotation comparison](revision/results/quotation_regions.csv) · [Matched responses](revision/results/restoration_pairs.csv) · [Selection and replication](revision/screen/README.md) · [Source checks](revision/source-audit.csv)
+[Read the paper](f6/paper.pdf) · [LaTeX](f6/paper.tex) · [Reproduce the results](F6-REPRODUCTION.md) · [Source register](sources-F6.csv)
 
-Run `python revision/check.py` from this directory. This branch reports exploratory readings and model responses. There are no independent human labels. The author materials and repository history identify the project and should stay separate from the anonymous manuscript.
+**한국어 자료**　[수정 내용과 모의 심사서](f6/Review-KO.pdf) · [원문 검토표 29개 항목](F6-review-KO.csv)
 
-Earlier studies are retained below.
+When a writer quotes Kaczynski twice, five words about the present disappear the second time. The commentary brings the claim back and asks whether only a small elite could control large systems. Recording that question as an assertion would turn a dispute into apparent agreement.
 
----
+We trace the difference between a quotation, a reported claim and a writer’s own commitment. A second comparison asks which event a reason explains. Did a minority first gain control of machines, or did it gain more control over people?
 
-# Where the Quotation Ends
+## Evidence in the paper
 
-**Research branch · Working paper E**　[Read the new paper](reception/article/paper.pdf) · [Evidence and checks](reception/README.md) · [한국어 사료 검토](reception/Interpretation.ko.md)
+| Read | Inspect | Main question |
+| --- | --- | --- |
+| §§2–3 · Political argument and textual alignment | [Quotation spans](revision/results/quotation_regions.csv) · [Two uses in the HEAL essay](revision/results/focus_witness.csv) | Which qualification survives inside quotation marks? |
+| §4 · Attribution | [Speech and necessity](revision/results/frames_summary.csv) · [Kurzweil comparison](revision/results/goal_summary.csv) | Who asks, reports or endorses the claim? |
+| §5 · Causes of political change | [Matched passages](revision/results/frames_pairs.csv) · [Context checks](revision/results/coda_summary.csv) | Does a stated reason for an increase get assigned to the origin of power? |
+| §5 · Four-event controls | [Design](revision/square-plan.md) · [Results](revision/results/square_summary.csv) · [Evidence reminder](revision/results/guard_summary.csv) | How often are all four records correct together? |
 
-Study E follows a single historical paragraph across six quotations. To verify it from this checkout, run `python reception/check.py`. The material below describes the separate baseline study on the main branch.
+In the constructed passages with a single stated reason, three models selected it for the correct event in **1,147 of 1,152** comparisons. Just **84 of those 1,152** sets were correct on all four questions. The other three answers needed to leave a cause unspecified. The counts combine repeated readings of controlled texts. They do not estimate the prevalence of historical interpretations.
 
----
+## Verify the archive
 
-# Who Decides What?
+From the repository root with Python 3.10 or later, run
 
-**Testing the Attribution of Control in the Reception of the Unabomber Manifesto**
-
-[Read the paper](paper/paper.pdf) · [Reproduce the results](docs/Reproduction.md) · [Inspect the evidence](review/Sources.csv) · [한국어 안내](docs/Korean.md)
-
-An algorithm decides a housing application. A board sets the rules. Who controls the outcome, and what power does the applicant have? A reader can correctly identify both decision makers and still miss the applicant’s dependence.
-
-This project studies how later writers interpret two scenarios in a 1995 political text. One concerns the loss of a practical ability to take decisions back from machines. The other asks which people retain control over large systems. We trace how five writers quote, combine and summarize those possibilities, then test what five NLP systems preserve when the speaker or the decision changes.
-
-> **Research status** · Working paper, December 2026. The controlled experiments are complete. The historical interpretations await independent human assessment. No publication or acceptance is claimed.
-
-## What the models miss
-
-In 512 controlled passages, two speakers each describe an individual decision and the rule governing future decisions. Exactly half the time, a speaker assigns those two powers to different actors. All five systems recover a smaller share.
-
-![Share of cases assigned to different actors by each model. Estimates span 22.7 to 45.5 percent. The designed share is 50 percent.](docs/authority.svg)
-
-Qwen3 answers **94.7%** of individual questions correctly. Yet when we keep the question and its answer fixed, changing that speaker’s other claim flips **72 of 1,024** answers. Changing the other speaker’s claim about the same decision flips **106 of 1,024**. The interventions test sensitivity to context on a constructed grid. They cannot establish how often writers misrepresent historical sources.
-
-[Five-model results](scope/summary.csv) · [Design and tie rules](scope/design.md) · [Adviser-first check](scope/front.csv)
-
-## A case for close reading
-
-A 2026 [Boston Globe column](https://www.bostonglobe.com/2026/05/10/opinion/unabomber-ted-kaczynski-cult-hero/) has no eight-token match with [paragraph 174](https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-7-of-10/6fef6e18-5a7d-401b-bfac-410749b75b9e/). A shorter quotation still names the elite. The harder question is whether the writer links delegation to increased dependence on existing controllers, or simply juxtaposes two risks. Each reading has different implications for the history of the argument.
-
-The [source map](study/history/results/pages.csv), [overlap counts](study/history/results/sweep.csv) and [Korean reading notes](theory/Close-reading-ko.md) make that interpretation open to inspection.
-
-## Reproduce locally
-
-From a clean checkout with Python 3.12 and GNU Coreutils, run the following command. It checks the study files, recomputes paired results from saved scores and rebuilds the tables and blank reading forms. This path runs offline without a GPU or API key.
-
-```bash
-python scripts/check.py
+```sh
+sha256sum --check --quiet SHA256SUMS
+python3 check_f6.py
+python3 summary_f6.py
 ```
 
-| Research question | Materials |
-| --- | --- |
-| When do models conflate two speakers? | [2,304 passages](study/README.md) · [Paired results](study/results/overview.csv) |
-| Can a question change the measured rate of disagreement? | [Paired and direct questions](study/results/all_interfaces.csv) |
-| When do models conflate two decisions? | [512 passages](scope/generate.py) · [Per-item margins](scope/results) |
-| What can the historical examples establish? | [Source audit](review/Sources.csv) · [Protocol](reading/README.md) |
-| How was the manuscript built? | [LaTeX](paper/paper.tex) · [References](paper/references.bib) · [Build instructions](docs/Reproduction.md) |
+The core checks use stored logits and the Python standard library. To inspect the PDF as well, install PyMuPDF and run `python3 check_f6.py --pdf`. The [reproduction guide](F6-REPRODUCTION.md) separates these checks from the optional source and GPU runs.
 
-## Research integrity
+**Research status.** F.6 is an AI-assisted working paper. The Korean review is a self-review. The historical readings await independent assessment. The HEAL web edition does not establish a date of first circulation. The discussion of Fleming’s *Anti-Tech* uses its contents listing. No private reader responses, full source articles, credentials or model weights are included.
 
-The historical readings are provisional. The examples were selected after inspection. The analyses do not estimate audience beliefs, a film’s influence or the prevalence of a reading in the press. The project examines political texts critically and does not endorse violence.
+The archived input manifests, plans and programs retain their original bytes so the recorded SHA-256 digests can be verified.
 
-Only blank forms are distributed. Keep responses private. The release excludes third-party articles, recordings, book chapters, model weights and reader data. See [data and attribution notes](docs/Reproduction.md#data-and-attribution) for provenance, limits and AI assistance.
+## Earlier versions
+
+- [F.5 manuscript](f5/paper.pdf) and [pilot methods](PILOT-F5.md)
+- [F.4 manuscript](revision/article/paper.pdf), [overview](revision/Overview.pdf) and [reproduction guide](revision/README.md)
+- [Study E](reception/article/paper.pdf) and [baseline study](paper/paper.pdf)
+
+[Earlier project documentation](docs/Research-history.md)

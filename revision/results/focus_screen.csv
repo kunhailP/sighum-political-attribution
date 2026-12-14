@@ -1,0 +1,14 @@
+window,marked,private,minority,time,power
+P01_1,True,0,0,0,0
+P10_2,True,13,15,5,13
+P11_4,False,13,15,5,13
+P12_2,False,13,15,5,13
+P14_1,False,13,15,5,13
+P15_1,False,13,15,5,13
+P23_3,False,13,15,5,13
+P28_1,True,0,15,0,0
+P29_1,True,0,15,0,0
+P33_1,False,13,15,5,12
+P34_1,False,13,15,5,13
+P41_1,False,0,0,0,13
+P42_1,False,0,10,5,13

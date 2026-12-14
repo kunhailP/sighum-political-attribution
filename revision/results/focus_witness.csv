@@ -1,0 +1,3 @@
+doc,paragraph_index,block_tokens,quote_start,quote_end,today,left_run,right_run,source_left,source_right,block_sha,quote_sha
+first,10,93,5,23,22,6,12,41:47,49:61,72ee9261c896e7e628317261e3f936c722e0cbeeb3fc832fd1a72672b79219ea,262afb1f6db4916aa0280bab25e388efbef6a7726bafca62ce84291478995803
+second,17,105,45,58,101,6,7,41:47,49:56,93f399971c46ef55786a4790210af18fd8d32623f42c026c01d865dab639e85e,fefe54a4f8890e02171f5eb966c76aaa655883d0d0a87f053460b582029edd8e

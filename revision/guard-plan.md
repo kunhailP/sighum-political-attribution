@@ -1,0 +1,4 @@
+# Specificity of the evidence reminder
+
+Added while running the square and passage experiments and before evaluating their choices. F uses a different wording and explicitly instructs abstention. Compare with exactly the historical O interface on all 108 minority records of the four-event grid. The historical questions name the minority and the initial control of machine systems. They do not apply to the council or the other three targets. Group by site as in the grid. Compare the two instruments within the same passage, model and wording index. Report correct stated reasons when acquisition is explained and abstentions separately when another event is explained and when no reason is present. Check both directions of the transitions. Never call a uniform shift to unspecified a successful repair. This is a sensitivity diagnostic. There is no new historical validation set.
+
