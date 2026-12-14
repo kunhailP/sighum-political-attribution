@@ -33,7 +33,8 @@ tex=(ROOT/'article/paper.tex').read_text()
 bib=(ROOT/'article/references.bib').read_text()
 refs=set(x for z in re.findall(r'\\cite[tp](?:\[.*?\])?\{(.*?)\}',tex) for x in z.split(','))
 assert len(refs)==27 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
-assert 'AI assistance' in tex and 'kunhail' not in tex.lower()
+assert 'AI assistance' in tex and r'\author{Anonymous}' in tex
+assert not re.search(r'noreply\.github|github\.com/|/home/|/root/',tex,re.I)
 assert len(load('sources.csv'))==14
 if '--source' in sys.argv:
  import extra,factor,cut
@@ -53,6 +54,6 @@ if '--pdf' in sys.argv:
  assert len(doc)==9 and not doc.metadata.get('author')
  assert 'References' in doc[8].get_text() and 'Conclusion' in doc[7].get_text()
  assert 'AI assistance' in doc[7].get_text()
- assert all('??' not in p.get_text() and 'kunhail' not in p.get_text().lower() for p in doc)
+ assert all('??' not in p.get_text() and 'github.com/' not in p.get_text().lower() for p in doc)
  print('8 body pages, 1 reference page. 27 keys.')
 print('Checks passed for 5,364 new aggregate choices and 8,640 previous paired comparisons.')
