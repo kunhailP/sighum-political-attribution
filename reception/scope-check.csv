@@ -1,0 +1,7 @@
+id,choice_tail,full_choice,welfare_verbatim,welfare_reordered,option_elsewhere,most_tokens_in_order
+Joy,1,1,0,1,0,247
+hex,1,1,0,0,0,150
+MK,1,0,0,0,0,131
+persaud,1,1,0,0,1,183
+levine_2026,0,0,0,0,0,128
+film_2026,1,1,0,0,0,250

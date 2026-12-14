@@ -1,0 +1,14 @@
+{
+  "elapsed": 5.160912990570068,
+  "device": "NVIDIA L40",
+  "memory_GB": 8.697412608,
+  "max_tokens": 185,
+  "n_unique": 512,
+  "total_tokens": 67392,
+  "model": "phi",
+  "style": 0,
+  "sha": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "script": "bde6a955c9ec46327853b719cd38ff82e76e6ce280d374a47843774dbfb12ba4",
+  "inputs": "2c606a8e5da4cf5ad91324e383a1bad25f2ce2e8bc0fd0d398f6f0276e62b8a6",
+  "interface": "9ddc12deeb75e0d8eaccd38ebf78a520c7f1a3dfed6d0be890ef1aeca8924402"
+}
