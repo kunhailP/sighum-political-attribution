@@ -23,8 +23,8 @@ for i,(m,label) in enumerate(labels.items()):
     end = 184 + values[m]*13
     svg.extend([
         f'<text x="28" y="{y+6}" font-size="18">{label}</text>',
-        f'<rect x="184" y="{y-9}" rx="4" width="{end-184:.3f}" height="18" fill="#10685f"/>',
-        f'<text x="{end+9:.3f}" y="{y+6}" font-weight="bold" font-size="16">{values[m]:.1f}%</text>'
+        f'<rect x="184" y="{y-13}" rx="4" width="{end-184:.3f}" height="26" fill="#10685f"/>',
+        f'<text x="{end-11:.3f}" y="{y+5.5}" text-anchor="end" fill="#ffffff" font-weight="bold" font-size="16">{values[m]:.1f}%</text>'
     ])
 svg.append('<path d="M834 85V305" stroke="#b5532c" stroke-width="3" stroke-dasharray="6 4"/></g></svg>')
 (root / 'docs/authority.svg').write_text(chr(10).join(svg)+chr(10))
