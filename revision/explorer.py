@@ -16,4 +16,5 @@ def html():
  for i in range(4):
   row=next(r for r in draws if r['model']=='pool' and r['method']=='mean' and r['subset']=='style'+str(i))
   out['questions'].append([int(row[k]) for k in ('source_alt','source_cause','source_unspec','flip','consequence_alt')])
+ out['pairs']=[{k:r[k] for k in ('model','wording','A','E','rule')} for r in load('results/restoration_pairs.csv') if r['rule'] in ('mean','majority')]
  return (ROOT/'explorer.in').read_text().replace('EXPERIMENT_DATA',json.dumps(out))

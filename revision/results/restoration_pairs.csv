@@ -1,0 +1,97 @@
+rule,model,wording,A,E,change,cause_delta
+mean,qwen,Relationship,unspecified,cause,1,1
+mean,qwen,Link,cause,cause,0,0
+mean,qwen,Two cases,cause,alternative,1,-1
+mean,qwen,Structure,cause,alternative,1,-1
+mean,phi,Relationship,unspecified,cause,1,1
+mean,phi,Link,cause,cause,0,0
+mean,phi,Two cases,unspecified,unresolved,1,0
+mean,phi,Structure,unspecified,alternative,1,0
+mean,olmo,Relationship,unspecified,cause,1,1
+mean,olmo,Link,cause,cause,0,0
+mean,olmo,Two cases,cause,alternative,1,-1
+mean,olmo,Structure,cause,cause,0,0
+majority,qwen,Relationship,unspecified,cause,1,1
+majority,qwen,Link,cause,cause,0,0
+majority,qwen,Two cases,cause,alternative,1,-1
+majority,qwen,Structure,cause,alternative,1,-1
+majority,phi,Relationship,unspecified,cause,1,1
+majority,phi,Link,cause,cause,0,0
+majority,phi,Two cases,unresolved,unresolved,0,0
+majority,phi,Structure,unspecified,unresolved,1,0
+majority,olmo,Relationship,unspecified,cause,1,1
+majority,olmo,Link,cause,cause,0,0
+majority,olmo,Two cases,cause,alternative,1,-1
+majority,olmo,Structure,cause,cause,0,0
+012,qwen,Relationship,unspecified,cause,1,1
+012,qwen,Link,cause,cause,0,0
+012,qwen,Two cases,cause,alternative,1,-1
+012,qwen,Structure,cause,alternative,1,-1
+012,phi,Relationship,unspecified,cause,1,1
+012,phi,Link,cause,cause,0,0
+012,phi,Two cases,unspecified,alternative,1,0
+012,phi,Structure,unspecified,alternative,1,0
+012,olmo,Relationship,unspecified,cause,1,1
+012,olmo,Link,cause,cause,0,0
+012,olmo,Two cases,cause,alternative,1,-1
+012,olmo,Structure,cause,cause,0,0
+021,qwen,Relationship,cause,cause,0,0
+021,qwen,Link,cause,cause,0,0
+021,qwen,Two cases,cause,alternative,1,-1
+021,qwen,Structure,cause,alternative,1,-1
+021,phi,Relationship,unspecified,cause,1,1
+021,phi,Link,cause,cause,0,0
+021,phi,Two cases,cause,unspecified,1,-1
+021,phi,Structure,unspecified,alternative,1,0
+021,olmo,Relationship,unspecified,cause,1,1
+021,olmo,Link,cause,cause,0,0
+021,olmo,Two cases,cause,alternative,1,-1
+021,olmo,Structure,cause,cause,0,0
+102,qwen,Relationship,unspecified,unspecified,0,0
+102,qwen,Link,cause,cause,0,0
+102,qwen,Two cases,cause,alternative,1,-1
+102,qwen,Structure,cause,alternative,1,-1
+102,phi,Relationship,unspecified,cause,1,1
+102,phi,Link,cause,cause,0,0
+102,phi,Two cases,cause,cause,0,0
+102,phi,Structure,cause,unresolved,1,-1
+102,olmo,Relationship,unspecified,cause,1,1
+102,olmo,Link,cause,cause,0,0
+102,olmo,Two cases,cause,alternative,1,-1
+102,olmo,Structure,cause,cause,0,0
+120,qwen,Relationship,unspecified,unspecified,0,0
+120,qwen,Link,cause,cause,0,0
+120,qwen,Two cases,cause,alternative,1,-1
+120,qwen,Structure,cause,alternative,1,-1
+120,phi,Relationship,unspecified,cause,1,1
+120,phi,Link,cause,cause,0,0
+120,phi,Two cases,unspecified,unspecified,0,0
+120,phi,Structure,unspecified,unresolved,1,0
+120,olmo,Relationship,unspecified,cause,1,1
+120,olmo,Link,cause,cause,0,0
+120,olmo,Two cases,cause,alternative,1,-1
+120,olmo,Structure,cause,cause,0,0
+201,qwen,Relationship,cause,cause,0,0
+201,qwen,Link,cause,cause,0,0
+201,qwen,Two cases,cause,alternative,1,-1
+201,qwen,Structure,cause,cause,0,0
+201,phi,Relationship,unspecified,alternative,1,0
+201,phi,Link,unspecified,cause,1,1
+201,phi,Two cases,unspecified,alternative,1,0
+201,phi,Structure,unspecified,alternative,1,0
+201,olmo,Relationship,cause,cause,0,0
+201,olmo,Link,cause,cause,0,0
+201,olmo,Two cases,cause,alternative,1,-1
+201,olmo,Structure,cause,cause,0,0
+210,qwen,Relationship,unspecified,cause,1,1
+210,qwen,Link,cause,cause,0,0
+210,qwen,Two cases,cause,alternative,1,-1
+210,qwen,Structure,cause,alternative,1,-1
+210,phi,Relationship,unspecified,cause,1,1
+210,phi,Link,cause,cause,0,0
+210,phi,Two cases,cause,cause,0,0
+210,phi,Structure,cause,cause,0,0
+210,olmo,Relationship,unspecified,cause,1,1
+210,olmo,Link,cause,cause,0,0
+210,olmo,Two cases,cause,alternative,1,-1
+210,olmo,Structure,cause,cause,0,0

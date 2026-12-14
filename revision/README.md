@@ -2,7 +2,7 @@
 
 [Anonymous manuscript](article/paper.pdf) · [One-page overview](Overview.pdf) · [한국어 대화형 검토서](Review.html) · [Author worksheet](author-check.csv)
 
-F.3, 14 December 2026. This AI-assisted research draft examines reception of a public political text. All historical readings are interpretations offered for author review. There are no human annotations or estimates of inter-reader agreement. Some linked documents discuss harm. Do not circulate the review guide or hypotheses to prospective independent readers.
+F.4, 14 December 2026. This AI-assisted research draft examines reception of a public political text. All historical readings are interpretations offered for author review. There are no human annotations or estimates of inter-reader agreement. Some linked documents discuss harm. Do not circulate the review guide or hypotheses to prospective independent readers.
 
 ## Reproduce the results
 
@@ -15,33 +15,41 @@ cd revision/article
 tectonic paper.tex
 ```
 
-The PDF uses the ACL review style. There are eight pages of body text including ethics, limitations and disclosure, then two pages with 37 cited works. Run `python revision/ellipsis_figure.py` and `python revision/overview.py` with matplotlib to rebuild Figure 1 and the separate overview. The earlier figure.py reconstructs the F.2 chart.
+The PDF uses the ACL review style. There are eight pages of body text including ethics, limitations and disclosure, then two pages with 38 cited works. Run `python revision/ellipsis_figure.py` and `python revision/overview.py` with matplotlib to rebuild Figure 1 and the separate overview. The earlier figure.py reconstructs the F.2 chart.
+
+## F.4 changes
+
+The shared-clause comparison, citizen cross-tabulation and A/E pairing are exploratory analyses devised after inspection of the historical material and scores. The two added questions were already part of the F.3 follow-up. No model was run again for this revision. Only the comparison of wordings uses the four-question follow-up. The citizen intervention uses the initial two wordings. The policy experiment remains available for replication outside the paper.
+
+[contrasts.py](contrasts.py) checks the new comparisons. [The reference log](source-audit.csv) records the scope of the bibliographic checks. [The author worksheet](author-check.csv) remains blank by design. The new quotations have a separate [local source check](screen/README.md).
 
 ## Source audit
 
-The supplied research note identified the ellipsis and proposed length-matched interventions. The quoted material was re-examined at [OpenLearn 4](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4), [4.1](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4.1) and [4.2](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4.2). [Course metadata](https://www.open.edu/openlearn/digital-computing/digital-thinking-tools-better-decision-making) give 18 July 2019 and a 27 April 2020 update. The HTML artifact mentioned in the note was unavailable in the workspace. The new interactive review is rebuilt from these results. The course text comes from the rendered web page. We have no frozen HTML for this additional page.
+The supplied research note identified the ellipsis and proposed length-matched interventions. The quoted material was re-examined at [OpenLearn 4](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4), [4.1](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4.1) and [4.2](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4.2). [Course metadata](https://www.open.edu/openlearn/digital-computing/digital-thinking-tools-better-decision-making) give 18 July 2019 and a 27 April 2020 update. The course text comes from the rendered web page. We have no frozen HTML for this additional page.
 
 The 134-token quotation alone is the measured object. It credits [Joy, 2000](https://www.wired.com/2000/04/joy-2/). His main text and note 1 establish the connection to Kurzweil. The ordered match count against Joy is 130. Against the [1995 newspaper](https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-7-of-10/6fef6e18-5a7d-401b-bfac-410749b75b9e/) the count is 133. Both lose the identical stretch of 78 source tokens. The 99.25% figure measures the quotation against the newspaper. It cannot establish which copy the editors consulted. The standalone OpenLearn example is outside the original ten-page count.
 
-The user reported an unpaginated search snippet in [Google Books](https://books.google.com/books?id=SPPvEQAAQBAJ) about Joy encountering the work via Kurzweil. We could not locate that snippet independently by page or chapter. The [contents](https://www.degruyterbrill.com/document/doi/10.1515/9781501790997-toc/html) give a chapter on popular reception. [Chapter 6](https://doi.org/10.1515/9781501790997-010) spans pp. 121–148, and its full text remains unread. No quotation or research gap is attributed to it. The status in the earlier Fleming worksheet is unchanged. This study requires no assertion of priority.
+An unpaginated search snippet was reported in [Google Books](https://books.google.com/books?id=SPPvEQAAQBAJ) about Joy encountering the work via Kurzweil. We could not locate that snippet independently by page or chapter. The [contents](https://www.degruyterbrill.com/document/doi/10.1515/9781501790997-toc/html) give a chapter on popular reception. [Chapter 6](https://doi.org/10.1515/9781501790997-010) spans pp. 121–148, and its full text remains unread. No quotation or research gap is attributed to it. The status in the earlier Fleming worksheet is unchanged. This study requires no assertion of priority.
 
 ## Table and data guide
 
 | Result | Public files in results | Interpretation |
 |---|---|---|
 | Figure 1 | ellipsis_matches.csv, ellipsis_references.csv, ellipsis_rates.csv | Matching blocks and two denominators. Post starts at §173 position zero, Joy at paragraph 172 in his quotation. All offsets start at zero, ends exclusive. |
-| Table 1 | ellipsis_pages.csv, ellipsis_counts.csv | Union of positions in the earlier run index by document, source paragraph and minimum length. This calculation is separate from the course alignment. |
-| Table 2 | ellipsis_edits.csv, ellipsis_answers.csv, ellipsis_changes.csv | Filter course, mean, pool. Each H/S/V/T column counts option 0. R reports 0 and 1. Zero affirmative answers can combine denial and silence. |
-| Table 3 | boundary_votes.csv, boundary_trials.csv, boundary_summary.csv, boundary_repeat.csv | Filter mean, pool, style0–3. Flip requires alternative on the alternative edit and consequence on the consequence edit. Fixed means the same resolved answer on both, including unspecified. |
-| Table 4 | ellipsis_metrics.csv | Filter mean, pool, gold0–2 and all. The target is mechanical only for the constructed passages. |
-| Earlier policies | ellipsis_policy.csv, interfaces.csv, pairs.csv | Use swapped, with reviewer naming the adviser first. Rates exclude ties. Fair totals split each tie equally. For Qwen 30/576 and 541.5/576 yield 5.2% and 94.0%. |
+| Table 1 | quotation_screen.csv, quotation_regions.csv | [Selection procedure](screen/README.md). Three focal quotations and one duplicate. Offsets are relative to paragraph 174. |
+| Table 2 | ellipsis_pages.csv, ellipsis_counts.csv | Union of positions in the earlier run index by document, source paragraph and minimum length. This calculation is separate from the course alignment. |
+| Table 3 | ellipsis_edits.csv, ellipsis_answers.csv, ellipsis_changes.csv | Filter course, mean, pool. Each H/S/V/T column counts option 0. R reports 0 and 1. Zero affirmative answers can combine denial and silence. |
+| Table 4 | boundary_votes.csv, boundary_trials.csv, boundary_summary.csv, boundary_repeat.csv | Filter mean, pool, style0–3. Flip requires alternative on the alternative edit and consequence on the consequence edit. Fixed means the same resolved answer on both, including unspecified. |
+| Table 5 | ellipsis_metrics.csv | Filter mean, pool, gold0–2 and all. The target is mechanical only for the constructed passages. |
+| Table 4, right | restoration_pairs.csv, restoration_summary.csv | Pair A and E within the follow-up batch. The first two groups of rows use mean and four-vote scoring. The six permutations are diagnostic. |
+| Earlier policies, archived separately | ellipsis_policy.csv, interfaces.csv, pairs.csv | Use swapped, with reviewer naming the adviser first. Rates exclude ties. Fair totals split each tie equally. For Qwen 30/576 and 541.5/576 yield 5.2% and 94.0%. |
 | Individual choices | ellipsis_votes.csv, ellipsis_decisions.csv, gap_*.csv, boundary_*.csv | Original scores, question-specific decisions and per-batch hardware metadata. All generated historical labels use a dash rather than a gold judgment. |
 
 [cue_check.py](cue_check.py) adds a post hoc lexical reference using the known template vocabulary. The rule requires elite and distinct alternative or consequence cues. It fits all 72 construction keys and 18 edited cue directions. It cannot distinguish elite control of people from elite control of systems in the citizens edit. [Outputs](results/ellipsis_cues.csv) include transcript fingerprints for verification. Only the constructed keys and intended edit directions are scored.
 
 The [initial specification](ellipsis-plan.md) preceded the new run. [The exploratory check](boundaries-plan.md) followed inspection of the first model. No external registration is implied. [ellipsis.py](ellipsis.py) defines H, S, V, T, L and R in full. [boundaries.py](boundaries.py) gives all four relation questions. In the intervention on the ellipsis, A alone is authentic, B supplies [0,16), C [40,56), D both, E [0,78). F supplies [0,56), G leaves out [16,40), J adds [56,61) to D, M joins [0,16) and [65,78). The two sensitivity displays B2 and C2 force matching punctuation. All intervals refer to §174. A rewrite, two counterfactual edits and a blank are distinguished by the group and doc columns. Option 2 is unspecified and ? denotes an unresolved decision. The composed response is unresolved if either component is unresolved. Otherwise it takes L for an elite holder, and unspecified in every other case.
 
-Two input batches contain 756 and 144 decisions per model respectively, or 2,700 decisions in three models including repeats. Six answer orders are mapped to semantic logits, never counted as independent observations. In the second batch the unedited newspaper spans, controlled cue variants and historical extracts are tagged separately. The numbers for A–E in the article are from the first batch. The secondary run changed one B answer. The total of 10,260 decisions verified by check.py includes the 7,560 choices in earlier studies. No inferential sampling claim follows.
+Two input batches contain 756 and 144 decisions per model respectively, or 2,700 decisions in three models including repeats. Six answer orders are mapped to semantic logits, never counted as independent observations. In the second batch the unedited newspaper spans, controlled cue variants and historical extracts are tagged separately. The A–E scores in Table 3 are from the first batch. Table 4 pairs A and E in the second batch. The secondary run changed one B answer. The total of 10,260 decisions verified by check.py includes the 7,560 choices in earlier studies. No inferential sampling claim follows.
 
 ## Optional re-extraction and scoring
 
@@ -60,7 +68,7 @@ Use the local environment documented below. Do not overwrite a saved input manif
 
 ## Author and reader roles
 
-Make a private copy of author-check.csv to record the responsible author's source review. It maps each of the 37 sources to line numbers in paper.tex. The blank template is generated with author.py. No completed worksheet was used. Independent annotation is optional for this case study. The original scope-01 packet covers seven documents. F-01 covers 12 windows and F-02 covers 15. They are different protocols. None covers the new OpenLearn passage. The F-02 blank forms remain available for earlier material and should never be represented as completed validation.
+Make a private copy of author-check.csv to record the responsible author's source review. It maps each of the 38 sources to line numbers in paper.tex. The blank template is generated with author.py. No completed worksheet was used. Independent annotation is optional for this case study. The original scope-01 packet covers seven documents. F-01 covers 12 windows and F-02 covers 15. They are different protocols. None covers the new OpenLearn passage. The F-02 blank forms remain available for earlier material and should never be represented as completed validation.
 
 ## Earlier experiments
 

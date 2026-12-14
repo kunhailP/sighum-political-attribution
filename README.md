@@ -1,8 +1,12 @@
 # The Politics of an Ellipsis
 
-**Research branch · Working paper F.3**　[Paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 대화형 검토서](revision/Review.html)
+**Research branch · Working paper F.4**　[Paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 대화형 검토서](revision/Review.html)
 
-A course extract matches 133 of its 134 tokens to a newspaper passage. The omitted interval changes who commands the systems under discussion. [See the cut](revision/article/ellipsis.png), [inspect the responses](revision/results/ellipsis_answers.csv) and [compare question wordings](revision/results/boundary_summary.csv). Run `python revision/check.py` from this directory. Historical interpretations are case readings. The study reports no independent human labels.
+Three quotations share the same 19 tokens about labor. One leaves out who controls large systems, another names a minority, and a third also says this concentration already exists. On one quotation, restoring a missing passage leaves the total number of causal answers at seven of twelve. Eight individual answers change.
+
+[Quotation comparison](revision/results/quotation_regions.csv) · [Matched responses](revision/results/restoration_pairs.csv) · [Selection and replication](revision/screen/README.md) · [Source checks](revision/source-audit.csv)
+
+Run `python revision/check.py` from this directory. This branch reports exploratory readings and model responses. There are no independent human labels. The author materials and repository history identify the project and should stay separate from the anonymous manuscript.
 
 Earlier studies are retained below.
 

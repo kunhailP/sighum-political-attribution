@@ -38,7 +38,7 @@ assert [int(r['imported']) for r in rows('redactions') if r['model']=='total' an
 tex=(ROOT/'article/paper.tex').read_text()
 bib=(ROOT/'article/references.bib').read_text()
 refs=set(x for z in re.findall(r'\\cite[tp](?:\[.*?\])?\{(.*?)\}',tex) for x in z.split(','))
-assert len(refs)==37 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
+assert len(refs)==38 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
 assert 'AI assistance' in tex and r'\author{Anonymous}' in tex
 assert not re.search(r'noreply\.github|github\.com/|/home/|/root/',tex,re.I)
 assert len(load('sources.csv'))==14
@@ -107,6 +107,12 @@ ellipsis_check.verify(tex,'--source' in sys.argv)
 import author
 with (ROOT/'author-check.csv').open(encoding='utf-8-sig') as f:
  assert list(csv.reader(f))[1:]==list(author.tasks())
+scope_log=load('source-audit.csv')
+assert len(scope_log)==len(refs) and {r['key'] for r in scope_log}==refs
+assert all(r['locator_and_limit'] and r['review_scope'] for r in scope_log)
+assert next(r for r in scope_log if r['key']=='Fleming26')['review_scope']=='contents only'
+source_links={row[1].split(' · ')[0]:row[4] for row in author.tasks()}
+assert all(r['url']==source_links[r['key']] for r in scope_log)
 import compare
 assert len(compare.docs())==15
 # Exercise the reader scorer in memory with the provisional text codes only.
@@ -140,8 +146,10 @@ if '--pdf' in sys.argv:
  import pymupdf
  doc=pymupdf.open(ROOT/'article/paper.pdf')
  assert len(doc)==10 and not doc.metadata.get('author')
+ assert not any('github.com/' in l.get('uri','').lower() for p in doc for l in p.get_links())
+ assert all(chr(65533) not in p.get_text() for p in doc)
  assert 'References' in doc[8].get_text() and 'Conclusion' in doc[7].get_text()
  assert 'AI assistance' in doc[7].get_text()
  assert all('??' not in p.get_text() and 'github.com/' not in p.get_text().lower() for p in doc)
- print('8 body pages, 2 reference pages. 37 keys.')
+ print('8 body pages, 2 reference pages. 38 keys.')
 print('Checks passed for 10,260 aggregate choices including repeats, 528 earlier switch tests and 8,640 earlier paired comparisons.')

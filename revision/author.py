@@ -5,12 +5,14 @@ def tasks():
  bib=(ROOT/'article/references.bib').read_text()
  items=re.split(r'(?m)^@\w+\{',bib)[1:]
  refs={r.split(',',1)[0]:r for r in items}
- assert len(refs)==37
+ assert len(refs)==38
  def source(r):
   return re.search(r'\burl\s*=\s*[\{"](https?://[^}"]+)',r,re.I)[1].replace(chr(92)+'&','&')
  def row(kind,subj,where,check,link):
   return [kind,subj,where,check,link,'미검토','','','','']
  checks={
+ 'Treadway':'기사 도입부의 인용과 뒤의 기술적 실업 비판을 나누어 읽는다. 다른 바이라인의 Bronx 게재본과 중복 여부를 확인한다.',
+ 'Thiessen':'조이에 귀속한 두 번째 인용의 개인 장치 예시, 현재 시점 표현, 인용 뒤 일시적 공존 논의를 각각 확인한다.',
  'OU':'§4의 첫 장문 인용, 출처 표시와 말줄임표, §§4.1–4.2의 비판·기업 논의를 함께 확인한다. 주어와 접속사가 바뀌는 위치를 기록한다.',
  'Song':'기사 제목과 본문의 의미 대응을 다룬 선행연구와 동일 주제 안의 관계 변화가 어떻게 다른가?',
  'Joy':'본문에서 커즈와일의 책을 지인에게 보여 준 대목과 주 1의 출처를 직접 확인한다. 인용문 130토큰 및 78토큰 공백을 대조한다.',
@@ -39,7 +41,7 @@ def tasks():
   yield row('문헌',k+' · '+title,'paper.tex 행 '+', '.join(lines),checks.get(k,'저자명·서명·일자·판본과 원고에서 인용한 논지를 원자료에 대조한다.'),source(r))
 def main():
  data=list(tasks())
- assert len(data)==37
+ assert len(data)==38
  with open(ROOT/'author-check.csv','w',encoding='utf-8-sig',newline='') as f:
   csv.writer(f,lineterminator='\n').writerows([['구분','대상','원고 위치','확인할 질문','링크','상태','검토 판본과 쪽·각주','확인한 근거를 자기 말로','가장 강한 다른 독해','수정할 문장과 이유']]+data)
 if __name__=='__main__':main()

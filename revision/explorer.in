@@ -33,6 +33,9 @@
 <h3>질문 표현을 바꾸면</h3>
 <div class="line"><label for="wording">질문 초점</label><select id="wording"><option value="0">명시한 관계</option><option value="1">어떻게 연결하는가</option><option value="2">두 경우에 맞는 설명</option><option value="3">논의의 구조</option></select></div>
 <div id="wordScore"></div>
+<h3>같은 질문에서 복원으로 바뀐 응답</h3>
+<p>위 질문과 채점 기준을 바꾸면 교재 A와 복원본 E를 비교할 수 있습니다. 같은 인용문을 대상으로 한 후속 실험입니다.</p>
+<div id="pairedRows" aria-live="polite"></div>
 <small>신문판 시작점 3개와 끝점 3개를 조합한 지문 9개에 모델 3종을 적용했습니다. 질문에 따라 답이 달라지는 정도와 두 편집 방향을 모두 따라가는 정도를 구분하세요. 시뮬레이션은 저장된 출력만 읽습니다.</small>
 </section>
 <script>
@@ -55,6 +58,15 @@ function draw(){
  el('relation').textContent='관계 문항에서 미명시 '+r[6]+'건, 집계 보류 '+r[7]+'건입니다.';
 }
 function word(){const [a,c,u,f,y]=D.questions[el('wording').value];el('wordScore').innerHTML='<p>신문판 그대로 읽으면 <b>대안 '+a+'건</b>, 인과 '+c+'건, 미명시 '+u+'건입니다.</p><p>첫 네 단어를 바꿔 대안 또는 인과를 표시한 두 편집본에서 <b>두 방향을 모두 따른 경우는 '+f+'/27</b>입니다. 인과로 바꾼 뒤에도 대안을 택한 경우는 '+y+'건입니다.</p>'}
+function pairs(){
+ const q=['Relationship','Link','Two cases','Structure'][Number(el('wording').value)];
+ const rows=D.pairs.filter(r=>r.wording===q && r.rule===el('scoreType').value);
+ const names={qwen:'Qwen',phi:'Phi',olmo:'OLMo'};
+ const label={cause:'인과',unspecified:'미명시',alternative:'대안',unresolved:'미결정'};
+ const body=rows.map(r=>'<tr><td>'+names[r.model]+'</td><td>'+label[r.A]+'</td><td>'+label[r.E]+'</td></tr>').join('');
+ el('pairedRows').innerHTML='<table><thead><tr><th>모델</th><th>교재 A</th><th>복원 E</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+el('scoreType').addEventListener('change',pairs);el('wording').addEventListener('change',pairs);pairs();
 el('threshold').oninput=redraw;el('scoreType').onchange=draw;el('wording').onchange=word;draw();redraw();word();
 })();
 </script>

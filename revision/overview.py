@@ -12,7 +12,7 @@ def tx(x,y,s,size=11,color=navy,b=False,align='left'):
 def rect(x,y,w,h,col=pale):
  a.add_patch(Rectangle((x,y),w,h,facecolor=col,edgecolor='none'))
 def line(y):rect(44,y,1010,1.3)
-tx(44,33,'SIGHUM    /    EVIDENCE SUMMARY     •     F.3',10,green,True)
+tx(44,33,'SIGHUM    /    EVIDENCE SUMMARY     •     F.4',10,green,True)
 tx(1055,33,'HISTORY OF POLITICAL IDEAS     /     NLP',10,green,True,'right')
 tx(44,80,'The Politics of an Ellipsis',26,navy,True)
 tx(45,122,'What survives when Kaczynski is quoted on AI? A course excerpt joins two claims across a change of scenario.',11.6,grey)
@@ -44,14 +44,14 @@ for i,(key,title) in enumerate(zip('ABCDE',['Course extract','Human control   +1
   for h in range(6):rect(x+13*h,y-7,10,14,(green if j<4 else rust) if h<n else pale)
   tx(x+89,y,str(n),10.5,navy,True)
 line(649)
-tx(44,681,'03    A question can make a relation easier to find and harder to revise',14.4,navy,True)
-tx(45,714,'Alternative answers in 27 trials per question, across nine continuous passages from the newspaper and three models.',10.1,grey)
+tx(44,681,'03    Seven causal answers before and after restoration. Which answers changed?',14.4,navy,True)
+tx(45,714,'Each wording pairs the same three models across A and E. Three answers enter the causal category and three leave.',10.1,grey)
 for j,title in enumerate(['Relationship','Link','Two cases','Structure']):
- r=next(r for r in load('results/boundary_summary.csv') if r['method']=='mean' and r['model']=='pool' and r['subset']=='style'+str(j))
+ r=next(r for r in load('results/restoration_summary.csv') if r['rule']=='mean' and r['wording']==title)
  x=45+j*253
  tx(x,751,title,11,navy,True)
- tx(x,778,r['source_alt']+' / 27 original',10.4,green,True)
- tx(x,803,r['consequence_alt']+' / 27 after causal edit',10.2,rust)
+ tx(x,778,'A     '+r['A_causal']+' / 3 causal',10.4,green,True)
+ tx(x,803,'E     '+r['E_causal']+' / 3 causal',10.2,rust)
 tx(45,856,'Only A is the course quotation. Edits are research interventions. These repeated prompts are not independent observations.',9.8,grey)
 f.savefig(ROOT/'Overview.pdf',metadata={'Author':'','Creator':'Matplotlib','CreationDate':None})
 f.savefig(ROOT/'Overview.png',dpi=120)

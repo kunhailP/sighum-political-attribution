@@ -23,6 +23,11 @@ with sync_playwright() as p:
   pg.locator('#scoreType').select_option('mean')
   pg.locator('#wording').select_option('2')
   assert '대안 23건' in pg.locator('#wordScore').inner_text()
+  assert pg.locator('#pairedRows tbody tr').count()==3
+  assert pg.locator('#pairedRows tbody tr').first.locator('td').all_text_contents()==['Qwen','인과','대안']
+  pg.locator('#scoreType').select_option('majority')
+  assert pg.locator('#pairedRows tbody tr').nth(1).locator('td').all_text_contents()==['Phi','미결정','미결정']
+  assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
   pg.locator('#experiment').screenshot(path='/tmp/kexpl'+str(width)+'.png')
   print('Explorer passed',width)
