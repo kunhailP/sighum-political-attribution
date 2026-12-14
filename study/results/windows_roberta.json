@@ -1,0 +1,13 @@
+{
+  "elapsed": 0.573103666305542,
+  "device": "NVIDIA L40",
+  "memory_GB": 1.665063936,
+  "max_tokens": 212,
+  "n_unique": 24,
+  "total_tokens": 2740,
+  "model": "roberta",
+  "style": 0,
+  "sha": "2a8f12d27941090092df78e4ba6f0928eb5eac98",
+  "data_sha": "5b5bf6e0ca218ac113a63bf4aaa80708705bf9099c7ce2944b92c1eae2550c66",
+  "inference_sha": "e650b4ccf0d58284aa29ba1414bf589adc056e8c7f6534434a4567779ecdc019"
+}

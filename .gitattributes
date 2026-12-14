@@ -1,0 +1,7 @@
+* -text
+*.jsonl linguist-generated=true
+**/results/* linguist-generated=true
+*.pdf binary
+*.png binary
+*.bst linguist-vendored=true
+*.sty linguist-vendored=true

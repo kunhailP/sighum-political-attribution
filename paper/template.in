@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,amsmath}
+\newcommand{\sectp}[1]{\S#1}
+\newcommand{\sectps}[1]{\S\S#1}
+\newcommand{\pct}[1]{#1\%}
+\title{Who Decides What? Testing the Attribution of Control\\
+in the Reception of the Unabomber Manifesto}
+
+\author{Anonymous}
+\begin{document}
+\maketitle
+\begin{abstract}
+A person can lose control of a decision even when a human institution still controls the system making it. We study how five readings of a 1995 political text organize these two claims. One account links them despite little verbatim overlap with the passage on concentrated power. To test what an automated comparison would preserve, we vary the speaker and the object of authority independently. Across 512 controlled passages, changing a different decision attributed to the same speaker flips 7.0--23.4\% of focal answers. In a separate experiment on 2,304 passages, five systems undercount disagreements. On a subset with varied syntax, asking directly about disagreement reverses the error. Four models also recover both local referents in three authentic passages. The experiments locate errors in comparing explicit claims. They leave open how frequently historical commentators changed the argument.
+\end{abstract}
+
+\section{Introduction}
+
+Who is in control if a board sets eligibility rules, an algorithm determines an applicant's outcome and the applicant cannot challenge either? An archive organized around a single controller could legitimately return the board or the algorithm. Neither answer tells us how much power the applicant has over her own circumstances.
+
+Consider two readings of Theodore Kaczynski's \emph{Industrial Society and Its Future}, published under a threat of violence \citep{Kurtz}. \citet{Hewitt} links reliance on machine decisions to dependence on the people who control the systems. \citet{Phillipson} explicitly distinguishes alternative futures, then closes a discussion of artificial intelligence by stressing reliance on machines. Counting which actor occurs in each account misses the difference between a sequence, an alternative and a summary.
+
+A historian first has to establish that the claims concern the same decision under comparable conditions. Even given this alignment, can a model tell which speaker assigns authority to which actor? Consider a constructed example.
+
+\begin{quote}\small
+The author writes that the allocation algorithm makes the final decision on housing applications, while the agency board only advises. The reviewer writes that the agency board makes the final decision on housing applications, while the allocation algorithm only advises.
+\end{quote}
+
+Changing which voice the researcher asks about changes the answer. Exchanging the two actors in just the second sentence should leave the answer about the author unchanged. These interventions separate sensitivity to relevant evidence from interference by another voice. Both leave the document's word counts intact.
+
+We trace how an argument about dependence travels through quotation and paraphrase. We then separate two measurement errors. A model can assign another speaker's view to the speaker under study. It can also import a claim about a different exercise of power described by the very same speaker. We test both and compare their consequences for counting disagreement.
+
+\section{The historical distinction}
+
+\subsection{Who controls what?}
+
+\citet{Fleming22,Fleming24} distinguish the provenance of ideas from the way concepts fit together. We ask a related question about reception. Can a reader preserve the actors of an argument while changing the relation between its propositions? A sequence and a pair of alternatives can share nearly every noun.
+
+Paragraph 42 of the newspaper text allows a small joint undertaking to satisfy a need for autonomy. A collective decision can fail that test when the individual's role is negligible \citep{K42}. Paragraph 94 ties freedom to effective control of one's circumstances, even when those with power over one are generous. Paragraph 96 distinguishes formal access to publication from a practical ability to be heard \citep{K94}. The circumstances of publication make this a claim by an interested party, whose account of his own visibility requires particular scrutiny.
+
+The objection to benevolent dependence invites comparison with republican non-domination \citep{Pettit,Lovett}. The comparison has a limit. Dependence on an indispensable process need not show that another person can exercise uncontrolled power. Conversely, an overseer might have such power without once intervening. An institutional guarantee against arbitrary decisions would still leave open the author's further demand for meaningful activity. We use this contrast analytically and infer no intellectual lineage.
+
+The later scenarios put this distinction to work \citep{K}. Under the premise of paragraph 172, people may lose the capacity to resume delegated decisions (173). Alternatively, people retain control (174). Which people? The ordinary user may direct a private device while a few control large systems, an arrangement described as already present. Even the benevolent variant ends with subjects who could be happy yet unfree, echoing paragraph 94. Paragraph 175 relaxes the premise about machine capability. Paragraph 176 allows mixtures, illustrated through work, without asserting a causal link between 173 and 174. Fleming discusses delegation in an interview \citep[approx.\ 8:10--9:15]{KPCW}. His book addresses popular reception \citep{Fleming26}.
+
+\subsection{Five readings of two possibilities}
+
+A historical drama prompted renewed coverage \citep{DiLillo,Juul}. We selected three texts published on 28 September 2026 for variation in genre and quotation, and two earlier examples that juxtapose the actors. Selection followed inspection. The five are among ten pages screened for reuse. We make no claim about exposure to the film.
+
+A review reproduces the possibility of human control and part of the dependence account \citep{Persaud}. An opinion column quotes the latter via Ray Kurzweil \citep{Levine}. The film feature includes both scenarios \citep{Phillipson}. A much earlier essay also includes both \citep{Joy}.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Text & \sectp{172} & \sectp{173} & \sectp{174} & \sectp{175}\\
+\midrule
+Source tokens &79&250&284&325\\
+Joy (2000) &79&248&280&0\\
+Hewitt (May) &0&24&0&0\\
+\midrule
+Persaud &79&183&0&0\\
+Levine &0&121&0&0\\
+Phillipson &0&250&57&137\\
+\bottomrule
+\end{tabular}
+\caption{Distinct positions in each 1995 paragraph covered by runs of at least eight identical tokens. The last three texts share a publication date. A zero allows for paraphrase.}
+\label{tab:reuse}
+\end{table}
+
+For Table~\ref{tab:reuse} we tokenize lowercased, NFKC-normalized whole pages into runs of ASCII letters and digits. We extend exact bigram matches and count the union of source positions. On the three September pages, paragraph presence is stable at thresholds of 6, 8, 10, 12, 16 and 20. At four, all three match paragraph 174. Length matters too. Restricting the feature to its first 262 matched positions, the review's total, cuts off the clause naming the elite. Three more positions recover it.
+
+\paragraph{A consequential zero.}
+The longest match between \citet{Hewitt} and paragraph 174 is four tokens. Yet a three-word quotation, \emph{a tiny elite}, preserves concentrated power. The participle \emph{leaving} connects lost decision capacity to dependence on this group. Reading it as a result clause makes delegation deepen exposure to existing controllers. It need not explain how they acquired power. This matters because paragraph 174 locates their control in the author's present. A weaker reading treats the sentence as compressed juxtaposition. Neither warrants coding the zero as omission. The film feature explicitly marks alternatives, though its closing summary may concern only one.
+
+Attribution also matters for reused commentary. \citet{Persaud} links to \citet{Safi}. The longest shared run (30 tokens) carries survivor Gary Wright's words, while two shorter runs (16 and 22) carry Fleming's explanation of the text's appeal. A count of shared words cannot identify whose view the review endorses.
+
+\paragraph{A decision rule for close reading.}
+Separate speaker, decision, controller, modal force and scope. A shift from an allocation to control of the infrastructure changes the object. One cannot count a change of controller until comparable decisions and conditions are established.
+
+\section{Related work and research questions}
+
+Framing theory links selection and salience to problem definition \citep{Entman}. NLP work decomposes narrative frames \citep{otmakhova-frermann-2025-narrative}, aligns news and response frames \citep{guida-etal-2026-retain}, and represents a causal claim's source, modality and responsibility target \citep{zhao-etal-2026-reframing}. Quote attribution links speakers to spans \citep{zhang-liu-2022-directquote,zhong-etal-2024-said}. Our target is the error made in comparing two attributed relations, including when both individual answers are plausible in the same text.
+
+Behavioral testing and lexical controls can expose reasoning shortcuts \citep{mccoy-etal-2019-right,ribeiro-etal-2020-beyond}. Related work tests entity binding \citep{dai-etal-2024-representational}, inference from connectives \citep{brubaker-etal-2026-wugnectives}, and the effect of phrasing on belief judgments \citep{nguyen-salim-2026-whether}. We make no inference about internal representations. Our evidence is behavioral.
+
+For political science, the prevalence of a category can be more important than individual classification accuracy \citep{Hopkins,card-smith-2018-importance}. Recent studies of political codebooks and populism document the challenge of operationalization and transfer \citep{Codebook,chalkidis-etal-2026-identifying}. Following theory-driven testing in computational humanities \citep{pichler-pagel-2026-evaluating-humanities}, we turn a limited interpretive distinction into observable tests.
+
+\paragraph{RQ1.} When only a second voice's assertion changes, how often does the model change its answer about the first?
+\paragraph{RQ2.} When both voices are read from the same text, how much disagreement does the resulting instrument recover?
+\paragraph{RQ3.} Can a claim about a different decision interfere even when the speaker stays fixed?
+
+\section{Design and identification}
+
+\subsection{The paired estimand}
+
+Let $A,R\in\{0,1\}$ denote which of two actors the author and reviewer, respectively, assign final decision rights. For a paired unit define $D=\mathbf{1}[A\ne R]$ and its measured counterpart $\widehat D$. This binary target measures a difference in assigned authority. It does not measure the intention to distort a source, the ideological distance between writers, or a change over historical time.
+
+Let $f=P(\widehat D=1\mid D=0)$ and $s=P(\widehat D=1\mid D=1)$. At true prevalence $\pi$, the measured proportion is
+\begin{equation}
+q=f+(s-f)\pi .
+\label{eq:mis}
+\end{equation}
+Equation~\ref{eq:mis} is the law of total probability. The empirical object here is the \emph{paired} error process. Let $E_A,E_R$ indicate errors in the two answers. In a binary task the comparison is wrong precisely when one answer is wrong:
+\begin{gather}
+P(\widehat D\ne D\mid D=d)=e_{Ad}+e_{Rd}-2j_d,\\
+j_d=P(E_A=1,E_R=1\mid D=d),
+\end{gather}
+where $e_{vd}$ denotes a marginal error rate. Marginal accuracy cannot recover $j_d$. Two wrong answers can preserve a difference while reversing its direction. We therefore report recovery of disagreement, correct orientation, and false agreement separately.
+
+\subsection{Crossed interventions}
+
+The synthetic grid uses no historical quotations. It covers twelve allocations including housing applications, work schedules and school placements. Each has three possible actors: a machine (M), an institutionally concentrated body (E), and an assembly associated with affected people (P). We compare ME, MP and EP. These are labels for explicit noun phrases. No assumption of actual representativeness attaches to P. E and P instantiate different human decision makers, a distinction lost by reducing the task to human versus machine.
+
+For each domain and actor pair we use eight forms covering direct and indirect reporting, different grammatical positions for the deciding actor, and contrasts between decision and advice. Within an item both voices use the same form. We cross both actor assignments, both sentence orders, and both query targets. Thus $12\times3\times8\times4\times2=2{,}304$ passages produce 4,608 decisions. The two voices differ in half the passages by construction. These are repeated interventions on 288 domain--form--pair combinations.
+
+All four assignments preserve the word multiset within each order and target. A deterministic bag-of-words reader with a fixed query therefore attains exactly 50\% balanced accuracy. We check multiset equality and pair identity in code. A flip of the non-target claim can be tested with the focal claim, query, and sentence order fixed. We distinguish any answer flip from the net loss in accuracy. A drop under conflict can reflect both interference and a tendency to choose one sentence regardless of the question.
+
+\subsection{Checks at different levels of evidence}
+
+\paragraph{News materials.}
+We retain DirectQuote paragraphs with one named speaker, one oriented quote, no unknown attribution, 15--70 tokens, an 8--30 token quote and a two- or three-part capitalized name \citep{zhang-liu-2022-directquote}. After deduplication, repetition and sensitive-term filters, we shuffle and pair 452 paragraphs, substituting Arden or Blair at marked spans. Both orders and both queries yield 904 decisions. We supply the quoted string and resample 226 pairs 10,000 times for descriptive intervals.
+
+\paragraph{Historical clauses in constructed contexts.}
+We take two clauses from the feature aligned to paragraphs 173 and 174, respectively at zero-based, end-exclusive source positions $[213,223)$ and $[41,56)$. We vary the actor in an invented gloss independently across eight phrasings, both orders and both queried roles. The 128 decisions include 32 conflicting passages from only two anchors. The glosses are experimental.
+
+\section{Models and comparisons}
+
+\paragraph{Scoring.}
+All inference runs locally on one NVIDIA L40. The two inference encoders are RoBERTa-large-MNLI and DeBERTa-v3-base trained on MNLI, FEVER and ANLI. Given the passage as premise, we compare the log probabilities of entailment for the two hypotheses, each assigning authority to a candidate in the requested voice. The news hypotheses instead attribute the quotation to a candidate speaker. We run these encoders in FP32.
+
+For the instruction models we use Phi-4-mini-instruct, Qwen3-4B-Instruct-2507 and OLMo-3-7B-Instruct in BF16, with their local chat templates. We score the next-token logit margin for A versus B. We reverse the mapping of candidates to letters and average margins after reversing the sign of the second. We use no decoding samples or external inference service. The artifact records exact revisions and prompt strings. The comparisons cover these model--task interfaces. Differences across families cannot be attributed to architecture, training data or scale individually.
+
+Changing option order changes the selection or tie status on 7.9\% of Qwen3, 15.5\% of Phi-4 and 16.7\% of OLMo 3 items. Ties receive half credit. Paired rates average independent fair tie breaks. A strict pass requires every margin to be correct and nonzero. We report the finite grid, with variation across forms. Repeated renderings do not supply independent evidence about an archive.
+
+\begin{table*}[t]\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & All & Agreement & Conflict & Other-voice flip & Target only\\
+\midrule
+\input{t_main}
+\bottomrule
+\end{tabular}
+\caption{Controlled decisions (\%). All, agreement, conflict and target only report single-query accuracy. Other-voice flip reports a strict change in the predicted answer when only the non-target voice's controller is exchanged. Column differences may reflect ties.}
+\label{tab:a}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{measurement.pdf}
+\caption{Panel A reweights the observed agreement and conflict cells without changing their conditional composition. The diagonal denotes exact recovery. Panel B shows detection of genuine disagreement by grammatical form (small circles) and pooled over forms (diamonds). The model colors are shared. These are design contrasts, not estimates for a media population.}
+\label{fig:dist}
+\end{figure*}
+
+\paragraph{Baselines and probes.}
+A rule locating the requested role in either sentence identifies its segment perfectly. We use that segment alone as an evidence control. Narrative scope would require additional interpretation.
+
+We fit logistic classifiers on TF--IDF word 1--5 grams with focus and other markers for the voices. We test surface names, candidate markers, and marked candidates in the target segment. Four pairs of adjacent forms crossed with four topic groups (index modulo four) give 16 splits. Each excludes both test topics and test forms from training, with 2,592 train and 288 test decisions. A local plan preceded main inference with the two encoders and Qwen3. Phi-4 and OLMo 3 were added later. Paired prevalence analysis, further probes and repairs are exploratory. There was no public preregistration.
+
+\section{Results}
+
+\subsection{Agreement hides interference}
+
+Agreement accuracy exceeds 96\% in all five systems (Table~\ref{tab:a}). An instrument that always follows the first assertion could also succeed on every agreement item. The more informative question is what happens to the focal answer when only the other voice changes. It flips outright in one tenth of Qwen3 decisions and more than two fifths of RoBERTa decisions. The corresponding net losses in accuracy from agreement to conflict are 9.0 and 37.9 percentage points. A flip in the wrong-to-right direction contributes to instability but offsets a loss in average accuracy.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & ME & MP & EP & First & Last\\
+\midrule
+\input{t_actor}
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on conflict items by actor contrast and by position of the queried statement. Each actor contrast averages over both orders.}
+\label{tab:actor}
+\end{table}
+
+The direction of the positional effect varies (Table~\ref{tab:actor}). RoBERTa does much better when the queried voice comes first. OLMo 3 does better when it comes last. The gap between positions is larger than the range across actor pairs for each model. The data give weak grounds for a general claim that distinguishing human institutions is intrinsically harder than distinguishing people from machines. A methodological error in a political task need not arise from a political preference.
+
+\subsection{How much disagreement survives?}
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & $f$ & $s$ & Both & Rev. & $q$\\
+\midrule
+\input{t_orient}
+\bottomrule
+\end{tabular}
+\caption{Paired comparison (\%). $f$ is false disagreement and $s$ is recovered disagreement. Both and Rev. partition $s$ into correctly oriented and reversed pairs. Each conditional rate uses 1,152 passages. $q$ uses all 2,304. True prevalence is 50\%.}
+\label{tab:paired}
+\end{table}
+
+Every system undercounts the true 50\% rate (Table~\ref{tab:paired}). RoBERTa estimates under one fifth of the designed amount. For Qwen3, 94.6\% marginal accuracy coexists with a shortfall of 8.6 points in estimated prevalence. The gap arises because errors are much more frequent under disagreement. Even when a difference survives, its direction can be wrong. For Phi-4, 7.8\% of conflicting passages are scored as reversed. In those cases the aggregate indicator records a difference while a history of who attributed authority to whom would run backwards.
+
+The sign is conditional. At fixed error rates, Equation~\ref{eq:mis} gives $q<\pi$ only for $\pi> f/(1-s+f)$ when the denominator is positive. The crossing points are 1.6--4.6\% across systems (Figure~\ref{fig:dist}A). At 1\% all five would overcount. These rates describe the constructed mix within each class.
+
+\paragraph{Where the variation lies.}
+For Phi-4 the net conflict penalty varies from 0 to 77.1 points across forms. Dropping one form at a time leaves a positive pooled penalty between 17.5 and 28.5 points. For Qwen3 the analogous leave-one-form-out range is 7.3--10.3. A broad pattern can persist while the choice of wording matters considerably. The surface sparse classifier achieves 49.7\% overall accuracy, candidate marking 53.1\%, and target-only marking 50.0\%. The design deliberately denies these baselines the usual lexical correlations.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+System & Full & Order avg. & Isolated & All four\\
+\midrule
+\input{t_order}
+\bottomrule
+\end{tabular}
+\caption{Strict passes (\%). First three columns require two correct non-tied answers on each conflicting passage. All four requires every assignment to pass for one query role at fixed form, position, topic and actor pair.}
+\label{tab:order}
+\end{table}
+
+\subsection{Evidence boundaries}
+
+Averaging margins across sentence orders improves strict paired success throughout Table~\ref{tab:order}. This is justified by construction. Editing historical prose may change its meaning. Isolation helps more but presumes known boundaries.
+
+\subsection{When a speaker describes two powers}
+
+A second, exploratory grid crosses the author and a commentator with two objects. Let $C(v,o)$ denote the actor that voice $v$ assigns to object $o$. Changing $C(v,o')$ while querying $C(v,o)$ tests interference from the other object without changing speaker. Changing $C(v',o)$ instead tests interference from the other voice. We score a strict flip when the two margins have opposite signs. In housing the objects are deciding an application and setting rules for future applications. In scheduling they are assigning a shift and setting rules for future shifts. We use ME and EP actors, active and passive constructions, both voice orders, and both object orders within each voice. The sixteen binary allocations of the four claims produce $2\times2\times2\times2\times2\times16=512$ passages. We ask four role-and-object questions per passage with the same scoring interfaces. Rule setting is our tractable analogue for a distinct power. It need not entail ownership or effective control of infrastructure.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System&Own&Object&Voice&Both&Split\\
+\midrule
+\input{t_scope}
+\bottomrule
+\end{tabular}
+\caption{Strict answer flips (\%) after changing one assignment at a time, based on 1,024 unordered pairs per column. Own changes the queried fact. Object changes the other decision of the same voice. Voice changes the other voice on the same decision. Both changes the remaining fact. Split is the share of within-voice pairs assigned to different actors (true value 50\%).}
+\label{tab:scope}
+\end{table}
+
+In Table~\ref{tab:scope}, changing the other decision of the same speaker flips 72 of 1,024 Qwen3 answers. Changing only the other voice's claim about the same decision flips 106. Target-only answers are invariant to both by construction. For each system the other voice produces more flips in aggregate than the other object. The two effects need not follow the same ordering locally. In the passive form OLMo 3 responds more to the other object (20.7\%) than to the other voice (14.8\%). There is no uniform ranking across forms.
+
+Both forms initially name the decider first. In a post hoc check we front the advisory phrase throughout the housing ME subset (512 queries). Qwen3 accuracy falls from 94.5 to 91.3\%, and its other-object flip rate rises from 6.25 to 14.1\%. All five systems lose accuracy. With the target sentence alone Qwen3 reaches 100\% on the original grid of four claims. Reordering also changes syntax. Neither intervention isolates a cognitive mechanism.
+
+\subsection{Can we ask about the difference directly?}
+
+We keep housing, scholarships and library acquisitions (domain indices 0, 4, 8, chosen by regular spacing), all three actor contrasts and both orders. There are 576 passages per condition. For each we compare the paired estimator with a direct choice between the same actor and different actors. Encoders rank the corresponding hypotheses. This single choice cannot reveal the direction of a change.
+
+\begin{table*}[t]\centering\small
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{6}{c}{\textbf{Estimated disagreement} (true value 50\%)}&\multicolumn{6}{c}{\textbf{Decision accuracy} (perfect 100\%)}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+&\multicolumn{2}{c}{Same}&\multicolumn{2}{c}{Aligned}&\multicolumn{2}{c}{Opposite}&\multicolumn{2}{c}{Same}&\multicolumn{2}{c}{Aligned}&\multicolumn{2}{c}{Opposite}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+System &Pair&Direct&Pair&Direct&Pair&Direct&Pair&Direct&Pair&Direct&Pair&Direct\\
+\midrule
+\input{t_interfaces}
+\bottomrule
+\end{tabular}
+\caption{Pair compares two role-specific answers. Direct asks whether the actors coincide. Same uses a common form. Aligned and Opposite vary the form while preserving or reversing the decider's position. Each condition uses 576 passages. In the Opposite condition, Qwen3 reports 94.0\% disagreement directly with just 53.6\% accuracy.}
+\label{tab:ask}
+\end{table*}
+
+In the original grid both speakers use one form. Now we keep the author's wording and change only the reviewer's form. In each group of four forms the decider alternates between first and second mention. We pair template $i$ with $i+4$ modulo eight. This preserves the decider's position among the two candidates. After inspecting initial results, we swap adjacent partners in the second form assignment, reversing that position. Each speaker's marginal form distribution stays fixed. The intervention changes the pairing of constructions as well as the relative position.
+
+For example, keep the author sentence from Section~1. The following two reviewer statements preserve the board's final authority but differ in the position of its name.
+
+\begin{quote}\small
+``The agency board settles the issue of housing applications after consulting the allocation algorithm,'' the reviewer states.
+
+``The allocation algorithm can recommend changes to housing applications, but the agency board alone can decide,'' says the reviewer.
+\end{quote}
+
+Two rules reveal how easy the initial comparison is. Deleting the role names and testing literal sentence equality achieves 100\% accuracy in the original condition and 50\% in both changed conditions. Comparing the first actors mentioned in the two sentences scores 100, 100 and 0\%, respectively. That final rule yields the correct aggregate of 50\% while getting \emph{every} comparison wrong.
+
+Qwen3's direct accuracy falls from 100 to 59.8 and 53.6\% (Table~\ref{tab:ask}). On the very same opposite-position passages, the paired method reports 5.2\% disagreement and the direct method 94.0\%. The former misses most differences (10.4\% sensitivity). The latter labels 90.5\% of agreeing pairs as different. Asking directly changes the sign of the error. All five systems undercount in the paired format and overcount in the direct format for both sets of differing forms. OLMo 3 calls every aligned, different-form pair a disagreement when asked directly. Neither rule alone describes Qwen3's pattern. We cannot identify the models' internal strategies.
+
+\subsection{Retrieval and contextual interference}
+
+The recombined news check reaches 97.2--99.6\% accuracy. Qwen3 scores 99.6\% (pair-bootstrap percentiles 99.1--99.9). The task supplies an exact string. Its success says little about attributing control or resolving the scope of a later summary.
+
+In 32 conflicting passages built on two historical clauses, Qwen3 detects four differences after correcting agreement in the English stimuli (two before correction). It answers seven of 32 excerpt queries and 29 of 32 gloss queries correctly. Calling the two accounts amber and indigo instead yields 29 detections. The referent of \emph{excerpt} may itself be ambiguous. These are sensitivity checks on two fixed anchors. The constructed glosses are never assigned to real journalists.
+
+\subsection{Checking the readings in context}
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+&Joy&Hewitt&Phillipson\\
+\midrule
+\input{t_real}
+\bottomrule
+\end{tabular}
+\caption{Actor choices in three contiguous passages. Before the slash are choices from the full window, after it from the local spans. M denotes machines and E a small elite. Our reading is ME for each pair of questions.}
+\label{tab:real}
+\end{table}
+
+We selected three passages juxtaposing both actors. We ask whom people allow to make more decisions, then who controls the large systems. The options are the machines and a tiny elite. We preserve case and punctuation inside whole-page token windows $[771,943)$ for Joy, $[751,803)$ for Hewitt and $[732,901)$ for Phillipson. We also restrict each question to the local clause or sentences licensing our reading. In the same order, the two local windows per page are $[771,815)$ and $[882,943)$, $[751,769)$ and $[769,803)$, and $[732,779)$ and $[846,901)$. We fixed the six expected choices before scoring. They have no independent adjudication.
+
+Four systems recover all six referents in context. RoBERTa chooses the elite twice in both texts containing long overlapping quotations. Restricting the evidence recovers both referents (Table~\ref{tab:real}). This is positive evidence for a narrower skill. The questions distinguish two actions in a passage, whereas our first grid fixes the action and varies the voice. Three successful local readings would still leave the scope of the commentary open.
+
+\paragraph{Where the distinction matters.}
+Index the large systems and all three windows return E. Index the delegation of decisions and all three return M. Both indices lose the relation between the propositions. Even a perfect retrieval of both actors cannot establish that the author or a later commentator thought one form of dependence caused the other.
+
+\section{Implications for a reception archive}
+
+An archive can preserve each claim as a relation between a speaker, an actor and a specified exercise of power. Record a source and receiving span along with the modality. Relate the claims through selection, juxtaposition, alternatives or an asserted sequence. Preserve unresolved links.
+
+In Hewitt, coding the apparent actor change as disagreement collapses two objects of power. In Phillipson, coding the final summary as agreement with a single alternative assumes its scope. Both judgments would inflate the number of comparable cases. The honest comparison may have no eligible cases.
+
+For a defined frame of comparable pairs, let $c$ be the fraction resolved and $\pi_r$ the disagreement rate among them. Allowing either outcome on unresolved cases gives $[c\pi_r,c\pi_r+1-c]$. These bounds do not cover omitted documents or incomparable claims.
+
+\section{Conclusion}
+
+A human overseer can coexist with an individual's loss of control. An archive that records a human in charge may therefore erase the objection it seeks to trace. Comparing attributions requires recovering both the object of power and the relation a later text asserts between claims.
+
+\section*{Limitations}
+
+The grids exclude joint control and implicit claims. The additional grid operationalizes two explicit powers. An assembly label establishes neither meaningful participation nor freedom from domination \citep{Cohen}. Three selected passages share material and have no independent human labels. We make no inference about audience beliefs, prevalence in media or effects of watching a film.
+
+The news check favors explicit English names and may include pretraining material. We selected further tests after seeing model outputs. The interview was consulted via automatic transcription and the book via publisher description and contents. We claim no priority over its historical analysis.
+
+\section*{Ethics and reproducibility}
+
+Interpretation implies no endorsement of violence. Our records include synthetic stimuli, margins, hashes and offsets for 14 December 2026 snapshots. Offsets may drift. We exclude third-party texts, recombined news and audio. Replacing speakers leaves other entities intact. Source materials require separate access.
+
+\paragraph{Replication pointers.}
+We used \href{https://huggingface.co/FacebookAI/roberta-large-mnli}{RoBERTa-large-MNLI}, \href{https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli}{DeBERTa-v3-base-MNLI-FEVER-ANLI}, \href{https://huggingface.co/microsoft/Phi-4-mini-instruct}{Phi-4-mini-instruct}, \href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{Qwen3-4B-Instruct-2507} and \href{https://huggingface.co/allenai/Olmo-3-7B-Instruct}{Olmo-3-7B-Instruct}. We use Transformers 4.57.3 and PyTorch 2.8.0. The news pairing and pair bootstrap seed is 20261214. Passage positions are indexed from zero. Sparse models use inverse regularization $C=2$. 
+
+Direct options ask if both voices grant final authority to the same actor or to different actors. We reverse the options for instruction models and test each hypothesis for encoders. Both sentences remain visible.
+
+\section*{Use of AI}
+OpenAI Codex assisted with design, code, data, source review, interpretation and writing. Qwen3 and OLMo 3 commented on earlier drafts. These checks provide no independent review or human labels.
+\clearpage
+\bibliography{references}
+\end{document}

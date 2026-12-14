@@ -1,0 +1,16 @@
+model,doc,full,local
+roberta,Joy,EE,ME
+roberta,hewitt_2026,ME,ME
+roberta,film_2026,EE,ME
+deberta,Joy,ME,ME
+deberta,hewitt_2026,ME,ME
+deberta,film_2026,ME,ME
+phi,Joy,ME,ME
+phi,hewitt_2026,ME,ME
+phi,film_2026,ME,ME
+qwen,Joy,ME,ME
+qwen,hewitt_2026,ME,ME
+qwen,film_2026,ME,ME
+olmo,Joy,ME,ME
+olmo,hewitt_2026,ME,ME
+olmo,film_2026,ME,ME

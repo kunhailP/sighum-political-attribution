@@ -1,0 +1,7 @@
+form,method,n,f,s,q,balanced_accuracy
+matched,first,576,0,1,0.5,1.0
+matched,literal,576,0,1,0.5,1.0
+mixed,first,576,0,1,0.5,1.0
+mixed,literal,576,1,1,1,0.5
+swapped,first,576,1,0,0.5,0.0
+swapped,literal,576,1,1,1,0.5

@@ -1,0 +1,12 @@
+doc,url,candidate,screen,p_chars,snapshot_sha256,lineage
+N01,https://www.theguardian.com/technology/2026/jun/07/anti-ai-tech-extremism-violence,1,200,9371,9a585af79487f8e59693098e1bdc01fba6605cb5a2b55a340cc9f8746009ada3,unchecked
+N02,https://www.wired.com/story/how-data-centers-broke-american-politics/,1,200,29874,97259e8ebe39d2ea46084bb494554b885cccb266be9f3daf6a575e4ce30a4cb7,unchecked
+N03,https://www.lowyinstitute.org/the-interpreter/when-technology-becomes-target-political-violence,1,200,8462,d60d3982d423f62fca18e4a3253bd32215061f60e66dd69986e918d0bc14b7ae,unchecked
+N04,https://www.thenationalnews.com/future/technology/2026/07/29/technology-news-ai-evangelism-extremism/,1,200,5796,d269c7f7a2a80c5a12d934b3d4ac4d33560f9fc645aec9104845128d6143e994,unchecked
+N05,https://www.rogerebert.com/reviews/unabomber-jacob-tremblay-russell-crowe-netflix-movie-review-2026,0,403,0,,unchecked
+N06,https://www.houstonchronicle.com/entertainment/movies_tv/article/unabomber-netflix-review-22449185.php,0,200,36,32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea,Chronicle
+N07,https://www.sfchronicle.com/entertainment/movies-tv/article/unabomber-ted-kaczynski-cia-22426536.php,0,200,36,32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea,Chronicle
+N08,https://www.thewrap.com/creative-content/movies/unabomber-review-netflix-jacob-tremblay-shailene-woodley-russell-crowe/,1,200,5248,7c00c673c5a02776ef1ad6aba8bbb20193211222eab458b91c12bdee98e0a123,unchecked
+N09,https://www.whats-on-netflix.com/interviews/unabomber-netflix-janus-metz-interview-ted-kaczynski-harvard-files/,1,200,13588,3ba308973787cb209b66c428b33d94ae5ae52932d80e979f464203f0cf4585b3,unchecked
+N10,https://www.washingtonpost.com/obituaries/2023/06/10/ted-kaczynski-dead-unabomber/,0,ReadTimeout,0,,unchecked
+N12,https://abc17news.com/news/ap-national-news/2023/06/11/ted-kaczynski-known-as-the-unabomber-died-of-suicide-ap-sources/,1,200,4431,49734cc309836eb90de7d130c010ed55de9c2e821572cec50c24bca3d028b234,unchecked

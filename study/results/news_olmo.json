@@ -1,0 +1,13 @@
+{
+  "elapsed": 135.47439098358154,
+  "device": "NVIDIA L40",
+  "memory_GB": 15.23476992,
+  "max_tokens": 241,
+  "n_unique": 2712,
+  "total_tokens": 463104,
+  "model": "olmo",
+  "style": 0,
+  "sha": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "data_sha": "d96fc48b4dc7b601873ab78ae76cb7f321e82bd8e9817b7007ad1e16969a5f37",
+  "inference_sha": "e650b4ccf0d58284aa29ba1414bf589adc056e8c7f6534434a4567779ecdc019"
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 354" width="920" height="354" role="img" aria-labelledby="title desc">
+<title id="title">How often did two decisions go to different actors?</title>
+<desc id="desc">All five models estimate a share below the designed 50 percent in the controlled passages. Values include fair tie breaking.</desc>
+<rect width="920" height="354" rx="16" fill="#f5f7f8"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#152c3a">
+<text x="28" y="40" font-size="23" font-weight="bold">Two different decision makers</text>
+<text x="28" y="68" font-size="16" fill="#425866">Estimated share within each speaker · 1,024 paired answers per model</text>
+<text x="878" y="40" text-anchor="end" font-size="18" font-weight="bold" fill="#9c431d">Actual share  50%</text>
+<path d="M184 96V302" stroke="#ced7db" stroke-width="1"/>
+<text x="184" y="331" font-size="15" text-anchor="middle" fill="#415767">0%</text>
+<path d="M314 96V302" stroke="#ced7db" stroke-width="1"/>
+<text x="314" y="331" font-size="15" text-anchor="middle" fill="#415767">10%</text>
+<path d="M444 96V302" stroke="#ced7db" stroke-width="1"/>
+<text x="444" y="331" font-size="15" text-anchor="middle" fill="#415767">20%</text>
+<path d="M574 96V302" stroke="#ced7db" stroke-width="1"/>
+<text x="574" y="331" font-size="15" text-anchor="middle" fill="#415767">30%</text>
+<path d="M704 96V302" stroke="#ced7db" stroke-width="1"/>
+<text x="704" y="331" font-size="15" text-anchor="middle" fill="#415767">40%</text>
+<path d="M834 96V302" stroke="#ced7db" stroke-width="1"/>
+<text x="834" y="331" font-size="15" text-anchor="middle" fill="#415767">50%</text>
+<text x="28" y="121" font-size="18">RoBERTa</text>
+<rect x="184" y="106" rx="4" width="294.531" height="18" fill="#10685f"/>
+<text x="487.531" y="121" font-weight="bold" font-size="16">22.7%</text>
+<text x="28" y="163" font-size="18">DeBERTa</text>
+<rect x="184" y="148" rx="4" width="406.250" height="18" fill="#10685f"/>
+<text x="599.250" y="163" font-weight="bold" font-size="16">31.2%</text>
+<text x="28" y="205" font-size="18">Phi-4 mini</text>
+<rect x="184" y="190" rx="4" width="579.541" height="18" fill="#10685f"/>
+<text x="772.541" y="205" font-weight="bold" font-size="16">44.6%</text>
+<text x="28" y="247" font-size="18">Qwen3</text>
+<rect x="184" y="232" rx="4" width="591.602" height="18" fill="#10685f"/>
+<text x="784.602" y="247" font-weight="bold" font-size="16">45.5%</text>
+<text x="28" y="289" font-size="18">OLMo 3</text>
+<rect x="184" y="274" rx="4" width="390.381" height="18" fill="#10685f"/>
+<text x="583.381" y="289" font-weight="bold" font-size="16">30.0%</text>
+<path d="M834 85V305" stroke="#b5532c" stroke-width="3" stroke-dasharray="6 4"/></g></svg>

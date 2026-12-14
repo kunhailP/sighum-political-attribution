@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>역사 사료 대조 · 저자용 D</title><style>
+*{box-sizing:border-box}body{background:#f5f3ed;color:#142e31;margin:auto;max-width:805px;font:16px/1.7 system-ui,sans-serif;padding:18px}h1,h2{line-height:1.35;letter-spacing:-.04em}h2{font-size:20px;margin:0}small{font-weight:700;color:#745224}section{padding:22px;background:white;margin:16px 0;border:1px solid #d9d7cf;border-radius:8px}input,textarea,select,button,.load{font:inherit;border:1px solid #9dafac;border-radius:6px;background:#fbfcfc;padding:7px;color:inherit;max-width:100%}textarea,input{display:block;width:100%}textarea{min-height:95px}label{margin-top:10px;display:block}a{display:inline-block;color:#035f65;margin-right:16px}header{position:sticky;top:0;background:#f5f3ed;padding:6px 0;border-bottom:1px solid #d9d7cf}button,.load{display:inline-block;cursor:pointer;background:#154846;color:#fff;font-size:14px;margin:2px 0} #status{font-size:14px} strong{font-weight:700} @media print{header{display:none}}
+</style><body><small>SIGHUM 2027　/　저자 검토　/　D</small>
+<h1>권한이 옮겨갔나, 질문이 달라졌나</h1>
+<p>먼저 원문과 수용 문헌을 직접 읽고 판단을 남기세요. 이 기록은 연구 설계를 알고 있는 저자의 검토로 분류합니다. 독립 판독자에게는 A와 B 화면만 전달하세요. 외부 기사에는 폭력과 피해에 대한 서술이 있습니다.</p>
+<p>공개 링크를 열 때만 해당 사이트에 접속합니다. 원문을 복사하지 말고, 단락 번호·판본·쪽수와 본인의 말로 쓴 근거를 적으세요. 응답은 자동 전송되지 않습니다. 브라우저의 임시 저장에만 의존하지 말고 JSON을 받아 비공개로 보관하세요.</p>
+<header><strong id="count"></strong>　<button id="save">JSON 저장</button> <label class="load">불러오기<input type="file" id="openFile" accept=".json" hidden style="display:none"></label>
+<div role="status" id="status"></div></header><main></main><script>
+const tasks=TASKS_HERE, key='author-D-01', options=['미검토','근거 충분','표현 축소','해석 기각','판단 보류','미열람'], by=id=>document.getElementById(id)
+const fields=['verdict','loc','evidence','counter']
+const blank=()=>Object.fromEntries(tasks.map(t=>[t.id,{verdict:options[0],loc:'',evidence:'',counter:''}]))
+let entries=blank()
+function read(raw){
+ const obj=JSON.parse(raw)
+ if(obj.version!==key || !tasks.every(t=>{const e=obj.entries[t.id];return e&&options.includes(e.verdict)&&fields.every(k=>typeof e[k]==='string')})) throw Error()
+ return Object.fromEntries(tasks.map(t=>[t.id,Object.fromEntries(fields.map(k=>[k,obj.entries[t.id][k]]))]))
+}
+function serial(){return JSON.stringify({version:key,entries},null,2)}
+function update(){
+ const a=Object.values(entries),ok=a.filter(e=>[1,2,3,4].includes(options.indexOf(e.verdict))&&e.loc.trim()&&e.evidence.trim()&&e.counter.trim()).length
+ by('count').textContent='근거 작성 '+ok+' / '+a.length+' · 미열람 '+a.filter(e=>e.verdict==='미열람').length
+ try{localStorage.setItem(key,serial());by('status').textContent='이 브라우저에 임시 저장됨'}catch{by('status').textContent='임시 저장을 쓸 수 없습니다. JSON으로 저장하세요.'}
+}
+function add(parent,type,value){const el=document.createElement(type);el.textContent=value;parent.append(el);return el}
+function render(){
+ const m=document.querySelector('main');m.replaceChildren()
+ for(const t of tasks){
+  const s=add(m,'section',''),e=entries[t.id]
+  add(s,'small',t.id);add(s,'h2',t.title);add(s,'p',t.q)
+  for(const [k,url] of Object.entries(t.links)){const a=add(s,'a',k+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+  for(const [i,f] of fields.entries()){
+   const l=add(s,'label',['저자 판단　','판본과 위치 · 열람일','판단 근거','가능한 반론과 원고 수정안'][i])
+   const x=add(l,i===0?'select':i===1?'input':'textarea','')
+   if(!i)options.forEach(v=>add(x,'option',v))
+   x.value=e[f];x.oninput=()=>{e[f]=x.value;update()}
+  }
+ }
+ update()
+}
+try{const raw=localStorage.getItem(key);if(raw)entries=read(raw)}catch{}
+render()
+by('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serial()],{type:'application/json'}));a.download='author-D.private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+by('openFile').onchange=async ev=>{const file=ev.target.files[0];if(!file)return;try{const n=read(await file.text());if(confirm('현재 작성 내용을 불러온 파일로 교체할까요?')){entries=n;render()}}catch{by('status').textContent='D 저자 검토 파일이 아닙니다.'}ev.target.value=''}
+</script></body></html>

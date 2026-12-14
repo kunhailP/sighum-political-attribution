@@ -1,0 +1,13 @@
+{
+  "elapsed": 1.3845584392547607,
+  "device": "NVIDIA L40",
+  "memory_GB": 8.590042624,
+  "max_tokens": 244,
+  "n_unique": 24,
+  "total_tokens": 3662,
+  "model": "qwen",
+  "style": 0,
+  "sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "data_sha": "5b5bf6e0ca218ac113a63bf4aaa80708705bf9099c7ce2944b92c1eae2550c66",
+  "inference_sha": "e650b4ccf0d58284aa29ba1414bf589adc056e8c7f6534434a4567779ecdc019"
+}

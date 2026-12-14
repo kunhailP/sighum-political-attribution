@@ -1,0 +1,13 @@
+{
+  "elapsed": 3.760727882385254,
+  "device": "NVIDIA L40",
+  "memory_GB": 1.707965952,
+  "max_tokens": 72,
+  "n_unique": 4552,
+  "total_tokens": 275648,
+  "model": "deberta",
+  "style": 0,
+  "sha": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "data_sha": "e5a6c7d3e10eaa37c90f26eab3b193c332be8817a2390b788b7eb8d1f9a0e382",
+  "inference_sha": "e650b4ccf0d58284aa29ba1414bf589adc056e8c7f6534434a4567779ecdc019"
+}

@@ -1,0 +1,106 @@
+<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"><title>독립 판독 기록 · A</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#193349;font:16px/1.65 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1000px;margin:auto;padding:32px 22px 70px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-top:5px solid #173953;padding:14px 0 0;color:#076b61;font-size:14px;font-weight:bold;letter-spacing:.08em}h1{font-size:clamp(28px,4.4vw,40px);line-height:1.2;letter-spacing:-.04em;margin:26px 0 12px}h2{font-size:21px;margin:4px 0}p{margin:8px 0}a{color:#006762}button,a.action,.file{font:inherit;font-weight:650;cursor:pointer;border-radius:6px;border:1px solid #aebfbd;padding:9px 15px;background:white;color:#143653;text-decoration:none}
+button:hover,.action:hover,.file:hover{background:#e3f1ed}button:disabled{opacity:.45;cursor:default}.go,a.action,nav button.on{background:#0c665f;color:#fff;border-color:#0c665f}nav{display:flex;gap:7px;flex-wrap:wrap;margin:19px 0}
+nav button{flex:1;min-width:64px;padding:8px 4px}nav .ready{background:#def1e6}
+article{padding:22px;border:1px solid #c5d3d4;border-radius:12px;background:#fff;margin:12px 0}
+aside{background:#ebf2ee;border-left:3px solid #197567;padding:11px 16px;margin:15px 0}small,.muted{font-size:14px;color:#4c6270}strong{color:#085b53}
+label{display:block;font-size:15px;font-weight:600}input,textarea,select{font:inherit;font-weight:400;padding:10px 9px;background:#fff;border:1px solid #b3c4c6;border-radius:5px;display:block;width:100%;color:#1b3444;margin:6px 0 0;min-width:0}textarea{min-height:74px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.wide{grid-column:1/-1}
+fieldset{margin:18px 0;padding:13px 16px;border:1px solid #ccd9da;min-width:0}legend{font-weight:700}summary{cursor:pointer;color:#005f57;font-weight:650}
+footer{border-top:1px solid #bacdcc;margin-top:20px;padding-top:18px}#message{color:#934313;font-size:14px}#meter{height:6px;background:#d9e4e2;margin:8px auto;border-radius:6px}#bar{height:100%;background:#107969}#read{color:#00695f}#upload{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:2px solid #316f83}a:focus-visible,button:focus-visible{outline:3px solid #c78410}
+@media(max-width:650px){main{padding:19px 13px}.grid{grid-template-columns:1fr;gap:11px}article{padding:14px}nav{gap:4px}nav button{font-size:13px;min-width:39px}fieldset{padding:10px}button,.file,a.action{font-size:14px;padding:9px 12px}}
+</style>
+<main>
+<header><span>RECEPTION STUDY　/　판독자 A</span><span id="progress"></span></header>
+<h1>누가 어떤 결정을 내리는가</h1>
+<p id="intro"></p><div id="meter"><div id="bar"></div></div>
+<details><summary>읽기 원칙과 안전 안내</summary>
+<p>연구와 관련된 대목만 확인하세요. 피해자와 폭력에 관한 보도가 포함될 수 있습니다. 원치 않는 경우 이유를 밝히지 않고 건너뛸 수 있습니다. 유해한 세부 내용이나 기사 원문, 개인 식별 정보를 기록하지 마세요.</p>
+<p>기사에 이름이 등장하거나 어떤 말을 인용했다는 사실만으로 지지 여부를 추론하지 않습니다. 말한 사람과 그 말에서 권한을 갖는 주체를 따로 기록하세요. 필자가 둘 이상의 대안을 고려할 때 한 가지 입장으로 줄이지 않습니다.</p>
+<p>1차는 수용 문헌만 읽습니다. 판단을 내리기 어려우면 미확정으로 남기세요. 관련 내용이 없는 문헌도 중요합니다. 2차는 처음에 적은 내용을 유지한 채 별도로 앞선 텍스트와 대조합니다. 다른 판독자와 상의하기 전에 각자의 파일을 마무리해 주세요.</p>
+</details>
+<nav id="nav" aria-label="판독 문헌 순서"></nav>
+<article><div class="line"><div><div id="item" class="muted"></div><h2 id="domain"></h2></div><a id="link" class="action" target="_blank" rel="noopener noreferrer">기사 열기 ↗</a></div>
+<div id="fields"></div>
+<div class="line"><button id="prev">이전</button><span id="state" role="status"></span><button id="next">다음</button></div>
+</article>
+<div class="line"><button id="advance" class="go"></button><button id="download">중간 저장 파일 받기</button><label class="file" tabindex="0">파일 이어서 열기<input id="upload" type="file" accept=".json,application/json"></label></div>
+<p id="message" role="alert"></p><footer>
+<p class="muted" id="local"></p>
+<p class="muted">다운로드한 HTML을 브라우저에서 엽니다. 이 화면은 판독값을 서버나 GitHub로 전송하지 않습니다. 원문 링크는 해당 언론사로 연결됩니다. 공용 PC에서는 저장된 기록을 지워 주세요. 제출 전에는 반드시 JSON 파일을 다운로드하세요.</p>
+<button id="clear">이 기기의 내 기록 지우기</button></footer></main>
+<script>
+const docs=[{"doc": "N03", "url": "https://www.lowyinstitute.org/the-interpreter/when-technology-becomes-target-political-violence"}, {"doc": "N02", "url": "https://www.wired.com/story/how-data-centers-broke-american-politics/"}, {"doc": "N08", "url": "https://www.thewrap.com/creative-content/movies/unabomber-review-netflix-jacob-tremblay-shailene-woodley-russell-crowe/"}, {"doc": "N12", "url": "https://abc17news.com/news/ap-national-news/2023/06/11/ted-kaczynski-known-as-the-unabomber-died-of-suicide-ap-sources/"}, {"doc": "N04", "url": "https://www.thenationalnews.com/future/technology/2026/07/29/technology-news-ai-evangelism-extremism/"}, {"doc": "N09", "url": "https://www.whats-on-netflix.com/interviews/unabomber-netflix-janus-metz-interview-ted-kaczynski-harvard-files/"}, {"doc": "N01", "url": "https://www.theguardian.com/technology/2026/jun/07/anti-ai-tech-extremism-violence"}],who="A",version="scope-01",key=version+"_"+who;
+const $=s=>document.getElementById(s);
+let i=0;
+const first={loc:'문단 위치와 근거를 찾아갈 단서',voice:'이 표현의 발화자',controller:'그 발화에서 권한이 있는 주체',object:'그 권한의 대상',mood:'주장의 양태',reason:'판단 이유를 자기 말로 한두 문장'};
+const second={para:'원문 문단 번호 또는 근거가 부족한 이유',relation:'두 서술의 관계',eligible:'같은 대상과 조건을 비교할 수 있나요?',change:'두 진술의 결정권자',why:'그 판단을 바꿀 수 있는 다른 해석과 근거'};
+const choices={status:{yes:'관련 진술이 있음',none:'관련 진술이 없음',unclear:'관련 여부 미확정',unavailable:'원문 접근 불가',skip:'읽기 생략'},voice:{writer:'필자 자신의 말',quote:'직접 인용',report:'간접 전달',nested:'다른 인용 속의 인용',unknown:'미확정'},controller:{machine:'기계 또는 자동화 시스템',group:'한정된 인간 집단',affected:'결정의 영향을 받는 사람들',human:'구체화되지 않은 인간',multiple:'여러 주체',other:'기타',unknown:'미확정'},object:{outcome:'개별 결정이나 결과',rules:'규칙 설정 또는 변경',infra:'시스템·인프라의 관리',life:'자신의 삶에 관한 통제',appeal:'결정을 거부하거나 되돌릴 권한',other:'기타',unknown:'미확정'},mood:{actual:'사실·현재 상태로 서술',conditional:'조건부 가정',possible:'가능성',denied:'부정된 주장',unknown:'미확정'},relation:{select:'한 가지 가능성을 선택',alternative:'복수 대안 유지',hybrid:'양립·결합',causal:'인과관계로 연결',temporal:'시간순으로 연결',none:'명확한 연결 없음',other:'기타',unknown:'미확정'},eligible:{yes:'비교 가능',no:'비교 불가능',unknown:'미확정'},change:{same:'같음',different:'다름',unknown:'미확정'}};
+const fresh=()=>({version,who,phase:1,order:docs.map(d=>d.doc),entries:Object.fromEntries(docs.map(d=>[d.doc,{status:'',units:[]}]))});
+const nonempty=x=>typeof x==='string'&&x.trim().length>0;
+const valid=(d,p)=>Object.hasOwn(choices.status,d.status)&&(d.status==='yes'?d.units.length>0&&d.units.every(u=>Object.keys(first).every(k=>nonempty(u[k]))&&(p===1||Object.keys(second).every(k=>k==='change'&&u.eligible!=='yes'||nonempty(u[k])))):d.units.length===0&&(['skip','unavailable'].includes(d.status)||nonempty(d.note)));
+function check(x){
+ if(!x||x.version!==version||x.who!==who||![1,2].includes(x.phase)||JSON.stringify(x.order)!==JSON.stringify(fresh().order)||!x.entries)return false;
+ return x.order.every(k=>{let e=x.entries[k];return e&&Array.isArray(e.units)&&(e.status===''||Object.hasOwn(choices.status,e.status))&&e.units.every(u=>u&&Object.entries(u).every(([a,v])=>Object.hasOwn({...first,...second},a)&&typeof v==='string'&&(!choices[a]||!v||Object.hasOwn(choices[a],v))))&&(x.phase===1||valid(e,1))});
+}
+let saved=fresh();
+try{let prev=JSON.parse(localStorage.getItem(key));if(check(prev))saved=prev;}catch(e){}
+const entry=()=>saved.entries[docs[i].doc],done=()=>Object.values(saved.entries).filter(d=>valid(d,saved.phase)).length;
+function store(){
+ try{localStorage.setItem(key,JSON.stringify(saved));$('local').textContent='현재 브라우저에 임시 저장했습니다. 다른 기기에서는 JSON을 불러오세요.'}
+ catch(e){$('local').textContent='이 브라우저에 자동 저장할 수 없습니다. 중간 저장 파일을 자주 다운로드하세요.'}
+ progress()
+}
+function progress(){
+ $('progress').textContent=saved.phase+'차 · '+done()+' / '+docs.length;
+ $('bar').style.width=100*done()/docs.length+'%';
+ $('advance').textContent=saved.phase===1?'1차 저장 후 원문 대조 시작':'두 단계 완료 파일 받기';
+ $('advance').disabled=done()!==docs.length;
+ $('state').textContent=valid(entry(),saved.phase)?'기록 완료':'미완료';
+ [...$('nav').children].forEach((n,j)=>n.className=j===i?'on':valid(saved.entries[docs[j].doc],saved.phase)?'ready':'');
+}
+function el(name,text){let x=document.createElement(name);if(text!==undefined)x.textContent=text;return x}
+function field(area,row,k,name,locked=false){
+ let label=el('label',name),x=el(choices[k]?'select':k==='loc'||k==='para'?'input':'textarea');
+ x.dataset.kind=k;x.disabled=locked;
+ if(choices[k]){x.add(new Option('선택하세요',''));Object.entries(choices[k]).forEach(([id,title])=>x.add(new Option(title,id)))}
+ else {label.className='wide';x.maxLength=800;x.placeholder=k==='loc'?'예시 — 소제목과 그 아래 문단 번호':'직접 적어 주세요'}
+ x.value=row[k]||'';
+ x.addEventListener(choices[k]?'change':'input',()=>{
+  if(k==='status'&&x.value!=='yes'&&row.units.length&&!confirm('기존 근거 기록을 지우고 상태를 바꿀까요?')){x.value=row[k];return}
+  row[k]=x.value;
+  if(k==='status'){if(x.value==='yes'&&!row.units.length)row.units.push({});if(x.value!=='yes')row.units=[]}
+  if(k==='eligible'&&x.value!=='yes')delete row.change;
+  store();if(['status','eligible'].includes(k))paint();
+ });label.append(x);area.append(label)
+}
+function paint(){
+ $('intro').textContent=saved.phase===1?'1차 · 원문과 대조하기 전에 기사 자체에서 권한에 관한 진술을 찾아주세요. 진술이 여러 개면 근거를 추가하세요.':'2차 · 1차 기록은 고정됐습니다. 원문에서 비교할 수 있는 구간을 찾고 두 진술의 관계를 판단하세요.';
+ $('nav').replaceChildren();docs.forEach((d,j)=>{let b=el('button',d.doc);b.onclick=()=>{i=j;paint()};$('nav').append(b)});
+ let row=entry(),d=docs[i];$('domain').textContent=new URL(d.url).hostname.replace(/^www\./,'');$('link').href=d.url;$('item').textContent=d.doc+'　·　'+(i+1)+'번째 문헌';
+ $('prev').disabled=!i;$('next').disabled=i===docs.length-1;
+ let root=$('fields');root.replaceChildren();
+ if(saved.phase===2){let box=el('aside','원문 대조 구간　');[["\u00a7\u00a742\u201344", "https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-2-of-10/0c7221bb-7db2-4d98-81a9-68773bdd8beb/"], ["\u00a7\u00a794\u201396", "https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-4-of-10/885b148a-8d84-4f6f-94f0-186fc1c9ba1b/"], ["\u00a7\u00a7171\u2013177", "https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-7-of-10/6fef6e18-5a7d-401b-bfac-410749b75b9e/"]].forEach(([t,u])=>{let a=el('a',t+' ↗');a.href=u;a.target='_blank';a.rel='noopener noreferrer';box.append(a,document.createTextNode('　'))});root.append(box)}
+ let h=el('div');h.className='grid';root.append(h);field(h,row,'status','관련 진술 확인',saved.phase===2);
+ if(['none','unclear'].includes(row.status))field(h,row,'note','확인한 범위와 판단 이유',saved.phase===2);
+ row.units.forEach((u,n)=>{
+  let group=el('fieldset');group.append(el('legend','근거 '+(n+1)));let g=el('div');g.className='grid';group.append(g);
+  for(const [k,t] of Object.entries(first))field(g,u,k,t,saved.phase===2);
+  if(saved.phase===2){for(const [k,t] of Object.entries(second)){if(k!=='change'||u.eligible==='yes')field(g,u,k,t)}}
+  else if(row.units.length>1){let del=el('button','이 근거 삭제');del.onclick=()=>{if(confirm('이 근거를 삭제할까요?')){row.units.splice(n,1);store();paint()}};group.append(del)}
+  root.append(group)
+ });
+ if(row.status==='yes'&&saved.phase===1){let add=el('button','+ 근거 추가');add.onclick=()=>{row.units.push({});store();paint()};root.append(add)}
+ progress()
+}
+function download(){
+ let file=new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}),a=el('a');a.href=URL.createObjectURL(file);a.download=key+'-p'+saved.phase+(done()===docs.length?'-complete':'-draft')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('prev').onclick=()=>{i--;paint()};$('next').onclick=()=>{i++;paint()};$('download').onclick=download;
+$('advance').onclick=()=>{if(done()!==docs.length)return;download();if(saved.phase===1){saved.phase=2;i=Math.max(0,docs.findIndex(d=>saved.entries[d.doc].status==='yes'));store();paint()}};
+$('upload').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!check(x))throw Error();if(confirm('현재 작업을 선택한 파일로 교체할까요?')){saved=x;i=0;store();paint();$('message').textContent='불러왔습니다.'}}catch(err){$('message').textContent='이 판독자와 버전에 해당하는 JSON인지 확인하세요.'}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('내보낸 파일은 남지만 브라우저 저장 내용이 지워집니다. 계속할까요?')){try{localStorage.removeItem(key)}catch(e){}saved=fresh();i=0;paint();$('local').textContent='기기 기록을 지웠습니다.'}};
+paint();store()
+</script></html>

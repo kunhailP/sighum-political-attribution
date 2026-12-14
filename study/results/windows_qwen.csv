@@ -1,0 +1,7 @@
+id,cell,topic,frame,kind,focus,gold,other,order,full_v0,full_v1,full_support,full,isolate_v0,isolate_v1,isolate_support,isolate
+Joy0,Joy,0,0,documentary,0,0,1,0,25.125,-24.5,1.0,24.8125,27.375,-25.625,1.0,26.5
+Joy1,Joy,0,0,documentary,1,1,0,1,-13.125,0.0,0.9999885560391694,-6.5625,-24.375,26.125,1.0,-25.25
+hewitt_20260,hewitt_2026,1,0,documentary,0,0,1,0,24.625,-23.875,1.0,24.25,26.625,-26.5,1.0,26.5625
+hewitt_20261,hewitt_2026,1,0,documentary,1,1,0,1,-25.0,23.625,1.0,-24.3125,-26.625,27.0,1.0,-26.8125
+film_20260,film_2026,2,0,documentary,0,0,1,0,26.5,-25.125,1.0,25.8125,27.25,-25.5,1.0,26.375
+film_20261,film_2026,2,0,documentary,1,1,0,1,-12.5,-2.25,0.9999713903271105,-5.125,-24.25,26.625,1.0,-25.4375
