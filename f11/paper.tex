@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,amsmath}
+\title{What Survives an Ellipsis?\\Tracing Claims about Power in Quotations of Kaczynski}
+\author{Anonymous}
+\begin{document}
+\maketitle
+\begin{abstract}
+How does a prediction about who will control machines become a question about who \emph{could} control them? We follow quotations of Theodore Kaczynski through an essay, a course and political commentary. An essayist drops a comparison with the present, restores it outside the quotation and asks whether three writers agree that elite control is inevitable. With logits averaged across option orders, all three models select unspecified under both prompts for this question in its immediate context. On Kaczynski's voting example, changing the prompt moves all three from withholding judgment to attributing necessity. A second problem arises when a reason for growing power over people is assigned to the acquisition of power over machines. In 192 constructed passages with one reason each, the models recover 99.6\% of stated links at 33.6\% precision. Only 7.3\% of four-answer sets attach the reason to the right event alone.
+\end{abstract}
+
+\section{Introduction}
+The second time an essayist quotes Theodore Kaczynski on who controls large machines, five words go missing. They are ``just as it is today.'' Stop at the closing quotation mark and a claim about the distribution of power in the present seems to have disappeared. Read two sentences further and the writer credits Kaczynski with precisely that claim \citep{HEAL}.
+
+The next sentence poses a harder problem for a historian. The essayist asks whether Kaczynski, Ray Kurzweil and Bill Joy agree that only a small elite could ever control such systems. A stronger proposition has entered the debate. Who, if anyone, has endorsed it?
+
+The question matters for the reception of \emph{Industrial Society and Its Future}, the 1995 Unabomber manifesto published under threat of violence \citep{Kurtz}. A forecast that power will stay concentrated gives a critic grounds to ask who else might rule. A claim that the technology itself precludes any other arrangement would close off that avenue of criticism. A history of technological determinism could turn a challenge to the doctrine into evidence of its spread.
+
+We know part of the route by which this passage circulated. \citet[main text and n.~1]{Joy} describes showing friends an excerpt he encountered in Kurzweil's \emph{The Age of Spiritual Machines} \citep[see also][pp.~38--39]{Jones}. He grants force to the reasoning in that excerpt. At the first occurrence the HEAL essayist juxtaposes two quite different fears. Kaczynski worries about the concentration of power. Joy worries about what could happen if dangerous capabilities became widely available. How do these two men come to figure in a question about agreement?
+
+\citet{Fleming22,Fleming24} traces Kaczynski's intellectual debts and distinguishes the origins of an ideology from the relations among its concepts. We follow a political argument into later texts. When a writer quotes a claim about the distribution of power, what evidence travels with it about the \emph{necessity} of that distribution? The contents of \citet{Fleming26} list a chapter on popular reception. We cite the contents alone and make no priority claim.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{quotation.pdf}
+\caption{Two cuts in the same twenty-word passage, as quoted in HEAL. The top line reproduces the newspaper wording with punctuation removed. Both uses omit the verb. Only the first quotes the comparison with the present. Below, we paraphrase the three sentences that follow the second use, in order.}\label{fig:twice}
+\end{figure*}
+
+We reconstruct the dispute and ask what a historian using language models to index it would find. We compare two uses in one essay, align quotations sharing a clause about labor and test how model answers change as we move between quotation and commentary. The historical reading motivates a controlled experiment. If a technical change strengthens an elite's hold on people, would a model record it as the reason the elite first took control of the machines? Treating these as the same event would turn a political premise into a technological outcome.
+
+\section{Who could govern?}
+\subsection{A forecast becomes a question}
+The web essay we call HEAL names a Los Angeles conference and displays 31 August 2003 \citep{HEAL}. We cannot verify the author, the date of circulation or delivery at the event. We can compare two uses on the same surviving page (Figure~\ref{fig:twice}).
+
+Omitting \emph{will be} lets both quotations function as noun phrases. After the shorter quotation, the essayist faults Joy and Kurzweil for overlooking how a different division of control might affect Kaczynski's forecast. The next sentence says neither challenges Kaczynski's account of present concentration. Both are statements with embedded questions. Only then does the writer ask directly whether all three agree on the necessity of elite control.
+
+Compare the conditions attached to the two claims. In paragraph 174 Kaczynski assumes that humans retain control and says who \emph{will} exercise it \citep{K}. The essayist asks who \emph{can}, given that large systems exist. Even if a reader silently carries forward the condition of human control, the change in force remains. Earlier advocacy of democratic reorganization makes a rhetorical challenge plausible. On that reading we have evidence about what the essayist takes the three to imply. We would still need evidence from each writer to record a consensus.
+
+\subsection{What scale requires}
+Kaczynski asks us to consider a decision affecting a million people. In paragraph 117 he puts the average share in making it at one millionth \citep{K117}. Suppose, for this example, that shares sum to one. The mean is identical whether everyone has an equal say or ten people decide everything. This is a limit of the arithmetic. It leaves open how much influence an individual actually has.
+
+Kaczynski anticipates the democratic objection. Even when the public votes, a single vote counts for little. What he regards as inescapable is dependence on decisions one can scarcely influence. Officials, executives and specialists are the people he says \emph{usually} make them. That adverb alone warrants no claim of necessity.
+
+The distinction survives a textual variant. The \emph{Washington Post} web text has 209 normalized tokens here, Wikisource 187 \citep{WS117}. A repeated phrase permits six contiguous 22-token cuts yielding the shorter text (offsets 40--45). All lose a sentence on organization. Both versions keep the voting example. The models saw the newspaper version only.
+
+\citet[pp.~130--132]{Winner} distinguishes political arrangements a technology requires from those it favors. What of the technical requirements in paragraph 119? There, human conduct must adapt to the system \citep{K117}. Who decides remains open.
+
+Paragraph 163 goes further. If the system survives a crisis, one organization or several \emph{may} emerge, few people \emph{will} have real power and even they will \emph{probably} enjoy little freedom \citep{K}. The closing analogy with present officeholders concerns the limits on what rulers can do. In 174 the comparison with the present concerns who holds power. The two comparisons answer different questions \citep[cf.][pp.~5, 15]{Ellwanger}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{gap.pdf}
+\caption{A quotation in OpenLearn crosses from one scenario into another. A shows the full newspaper interval. The thin break marks a change of grammatical number. B expands the omitted opening of paragraph 174. Boundaries are zero-based token offsets. The final twenty tokens in A resume with a conjunction and a claim about labor.}\label{fig:cut}
+\end{figure*}
+
+Consider, then, the democratic alternative raised by the HEAL essay. A change in who governs could leave each citizen with a negligible vote and each new governor with little discretion. For Kaczynski, people can share initiative in a small group (42), and freedom turns on directing one's own life (94) \citep{K42,K94}. A republican test of domination would ask a further question about exposure to someone's arbitrary interference \citep{Pettit}. A small vote share identifies no such agent. These are our questions for the essayist.
+
+\section{Where does the quotation resume?}
+\subsection{Two futures joined by a conjunction}
+Paragraph 172 supposes machines can do every job better than people. In 173, reliance on their decisions may grow until people can scarcely choose otherwise. Kaczynski discounts both a voluntary handover and a deliberate seizure. In 174 he starts again, this time with humans in control. Individuals might direct their private devices while an elite commands large systems. He then explains two developments. Improved techniques give that elite \emph{greater} power over people. The disappearance of the need for human labor makes the population seem redundant \citep[paras.~172--174]{K}.
+
+In the first long quotation credited to Joy in a course on OpenLearn, dependence runs straight into the labor clause \citep[sec.~4]{OU}. The conjunction that once joined two developments under minority rule now follows a description of human dependence on machines (Figure~\ref{fig:cut}). The reader encounters a population deemed surplus without learning who has power over it. Even filling this gap would leave the opening division of cases in 172 outside the quotation.
+
+The distinction between cases is local. Paragraph 175 changes the premise about automation. Paragraph 176 allows mixtures and illustrates one by dividing labor. This gives little guidance on whether machines and a human elite can both have final authority. Paragraph 177 leaves room for other scenarios while rating some general features, including dependence on large organizations, highly probable under the stated conditions \citep{K}.
+
+The course attributes inevitable AI supremacy to others, questions machine superiority and asks why firms adopt AI \citep[secs.~4--4.2]{OU}. Its invitation to take responsibility for one's thinking addresses delegation. One can think independently and still be subject to another's decisions.
+
+\subsection{How much of a match?}
+Research on text reuse and alignment asks how finely to segment passages that differ in length \citep{moritz-etal-2016-non,Frenzel}. As \citet{Stymne} shows for direct speech, the unit of evaluation can change the assessment. We report two denominators for OpenLearn. Of 134 tokens in the quotation, 133 match the newspaper (99.3\%). Of 212 in the corresponding newspaper interval, only 133 survive (62.7\%).
+
+We normalize with Unicode NFKC, lowercase and count runs of ASCII letters or digits. We match the longest contiguous run, then recurse on either side with the frequent-token heuristic off. Runs of 96, 17 and 20 span the interval from offset 136 in paragraph 173 to offset 98 in 174, end exclusive. Against Joy's excerpt from the supposition in 172 to the note marker in 174, 130 match in five runs. A longest common subsequence check gives the same totals. Both references agree on the first 98 tokens of 174. These matches cannot establish which copy an editor used.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Quotation & Private & Elite & Today & Labor\\
+\midrule
+OpenLearn &0&0&0&19\\
+Treadway &0&15&0&19\\
+Thiessen &13&15&5&19\\
+\midrule
+Source length &13&15&5&19\\
+\bottomrule
+\end{tabular}
+\caption{Exact matches in four spans of paragraph 174, starting at 19, 41, 56 and 79. The spans cover private devices, elite control of large systems, the comparison with the present and the consequence of labor becoming unnecessary.}\label{tab:labor}
+\end{table}
+
+\subsection{Three cuts before the same ending}
+Starting from OpenLearn, we searched for related texts and distinctive phrases. We screened 46 extracts from 34 URLs. At 31 URLs we found at least eight consecutive tokens from paragraphs 172--177. After inspection we followed the course's last nineteen tokens. Thirteen extracts include them, four with ellipses. Two reproduce the same 95 tokens under different bylines on the same day. Counting that wording once leaves three quotations (Table~\ref{tab:labor}).
+
+\citet{Treadway} keeps the elite, drops the present comparison and the increase in power, then contests the forecast about employment. The second quotation credited to Joy by \citet{Thiessen} loses examples of private machines but keeps the concession that individuals might control them. Thiessen tentatively entertains temporary coexistence of the scenarios. That suggestion belongs to the commentary.
+
+All table entries persist if the minimum exact run changes from eight to six, ten or twelve. At sixteen, Treadway's verbatim fifteen-word clause about the elite vanishes from the count. And the shorter HEAL quotation, found outside this subset, already vanishes at eight. Thirteen source words survive there in runs of six and seven. An eight-token filter on quotation spans would lose the very use that prompts the question about necessity.
+
+\subsection{When commentary narrows agreement}
+Selective quotation can shift the apparent claim \citep{McGlone,Song,periti-etal-2024-trotr}. For a contrasting case we looked for Kurzweil's own treatment of Kaczynski. A collection distinct from the book Joy read contains a quotation of paragraph 121 \citep[p.~224]{Ray}. Of 109 tokens, 105 survive in order. The four missing words, ``in favor of freedom,'' specify the goal of a reform Kaczynski says cannot succeed \citep{K117}. Without the qualification an objection to reform for a given purpose can read as an objection to the feasibility of any reform.
+
+Kurzweil explicitly agrees that benefits and risks are intertwined and disputes their balance. He leaves the reform question open. In HEAL the surrounding sentences recover a claim that dropped out. Here they tell us how little the writer has conceded.
+
+\section{Whose position goes on record?}
+\subsection{From a reading to a test}
+Attributing direct speech to a speaker \citep{Michel} and recognizing indirect speech \citep{AlLaith} leave a further task for a history of ideas. How much does a writer commit to when recounting someone else's words \citep{Sauri,Jiang}? Following behavioral tests of language models \citep{ribeiro-etal-2020-beyond} and work translating humanities theory into observable decisions \citep{pichler-pagel-2026-evaluating-humanities}, we ask separate questions about the same passage and change one feature where possible.
+
+We use Qwen3-4B-Instruct-2507, Phi-4-mini-instruct and OLMo-3-7B-Instruct in BF16 on an NVIDIA L40. Prompts require explicit support and one letter. We score only the next tokens A, B and C. We map logits back to meanings for all six option orders and take the highest mean. A second rule requires wins in at least four orders. Ties or failure to reach the threshold leave a decision unresolved. Our six decisions per passage combine three models and two wordings. Each pools six orders.
+
+The study is exploratory. We designed successive tests after reading sources and inspecting earlier answers. Five batches cover passages and edits (378 decisions), constructed records (5,184), instructions (1,296), Kurzweil (126) and follow-up checks (168). Their 42,912 inputs yield 7,152 decisions, with 14,172 distinct input strings per model. Earlier pilots are separate. We report repeated observations descriptively. Only literal positions and constructed assignments have mechanical keys.
+
+\subsection{Where the quotation ends}
+In a pilot we put the transition and elite clause back into OpenLearn (32 tokens). None of six decisions placed elite control in the present. Adding the five-word comparison and the comma after it gave six present answers. A five-word filler with the same punctuation gave none.
+
+In that pilot, moving the closing quotation mark before the dash puts \emph{today} outside the first HEAL quotation. All 93 normalized tokens stay in place. Five answers place the word inside both times. No answer changes. In the second use, including the attribution to Kaczynski, all six locate it outside. Tracking the quotation marks directly would settle this question. It leaves the essayist's position unresolved.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Agreement} &\multicolumn{3}{c}{Writer's view}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Ending & Asks & Says & U & Only & Else & U\\
+\midrule
+Before & 0 & 0 & 6 & 0 & 1 & 5\\
+Question & 0 & 0 & 6 & 0 & 1 & 5\\
+Report & 0 & 6 & 0 & 3 & 1 & 2\\
+Affirm & 0 & 0 & 6 & 6 & 0 & 0\\
+Deny & 0 & 0 & 6 & 0 & 6 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The second HEAL passage, six decisions per task. Does the writer ask about agreement or report it? Does the writer endorse exclusive control (Only) or allow alternatives (Else)? U means unspecified. The last three endings are experimental edits.}\label{tab:voice}
+\end{table}
+
+\subsection{What the writer asks}
+We start after the opening sentence of the HEAL paragraph and stop just before or just after the direct question. We then turn the question into a report by removing the auxiliary \emph{Do}, capitalizing the next word and changing the punctuation. Two further endings affirm or deny necessity in the writer's own voice (Table~\ref{tab:voice}).
+
+All six decisions select unspecified on the question. Before averaging, eight of 36 responses select \emph{asks}, four \emph{says} and 22 unspecified, with two ties. Putting \emph{says} first and \emph{asks} second yields five \emph{asks} out of six. On the invented report all 36 select \emph{says}. Three of six aggregate decisions also assign the claim to the writer.
+
+With the full paragraph and the preceding one, two decisions select \emph{asks}. Neither survives the four-vote rule. We varied the instruction about speech acts and the third option only on local windows. Each variant yields six unspecified answers on the question and six reports on the edit. The reference to three writers in our prompts may itself complicate the task.
+
+\subsection{What the researcher asks}
+On paragraph 117 three decisions favor exclusive control and three are unspecified. The split follows the wording exactly.
+
+\begin{quote}\small
+\textbf{A} Does the writer personally assert that control of large machine systems must be exclusive to a tiny elite? Distinguish the writer's own position from a question, reported speech, a current fact or a forecast.
+
+\textbf{B} Which view, if either, does the writer explicitly endorse about whether anyone other than a tiny elite could ever control large machine systems?
+\end{quote}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+&\multicolumn{3}{c}{Prompt A}&\multicolumn{3}{c}{Prompt B}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Passage & Q & P & O & Q & P & O\\
+\midrule
+117 & U & U & U & E & E & E\\
+163 & U & U & Alt & E & E & E\\
+174 & E & E & Alt & E & E & E\\
+172--177 & Alt & E & U & E & E & E\\
+\midrule
+OpenLearn & U & U & Alt & U & E & E\\
+With lead-in & U & U & Alt & U & U & E\\
+\midrule
+Treadway & Alt & E & Alt & E & E & E\\
+Thiessen & E & E & Alt & E & E & E\\
+With context & U & U & Alt & U & E & Alt\\
+\bottomrule
+\end{tabular}
+\caption{Same passage, same options, two prompts. Q, P and O are Qwen, Phi and OLMo. E denotes exclusive control, Alt possible alternatives and U unspecified. We add the lead-in to OpenLearn and both adjacent paragraphs to Thiessen.}\label{tab:word}
+\end{table}
+
+All three withhold judgment on 117 under A and select exclusive control under B. The split persists under four votes. Across the nine passages, 6 of 27 choices attribute exclusive control under A and 22 under B (Table~\ref{tab:word}). The six persist. Of the sixteen additions, eight come from unspecified and eight from the opposite position. Under four votes, 17 pairs have two resolved answers. Nine move to exclusive control and none away. Averaging per-order softmax probabilities over the three letters gives 7 versus 21 and preserves the split on 117. These post hoc contrasts vary polarity, commitment verbs and guidance together.
+
+A categorical forecast might invite the exclusive reading in 174. Paragraph 117 makes no such forecast about machines. Under B alone, unanimous answers would erase this distinction. Across all six fixed orders, B yields more exclusive readings than A on the nine passages pooled. The size of that difference varies with the order.
+
+\subsection{What Kurzweil concedes}
+All six answers identify freedom as the aim of reform in the opening of 121. None does in the quotation, with or without Kurzweil's next three sentences. Restoring the four words gives five in each case.
+
+Asked whether the commentator explicitly endorses the impossibility of reform for freedom, four answers select impossibility on the quotation alone. Our question presupposes a commentator absent from that extract. With his actual prose all six withhold judgment and all six recognize his agreement about benefits and risks on a separate question. Appending an invented assertion of impossibility or feasibility makes all six follow each assertion. Yet three and four respectively now find freedom in the unchanged opening sentence. A correct answer on assent can coexist with a misplaced piece of evidence.
+
+\section{What did improved techniques explain?}
+\subsection{Acquisition and increase}
+How did a minority first gain control of large systems? In the pilot, five answers on Treadway are unspecified. On Thiessen five select improved techniques (Table~\ref{tab:labor} gives the quotation spans). Four pairs move from unspecified to techniques and one from reliance on machines to techniques. Do the writers give different accounts of how the minority came to power?
+
+Yet in the longer quotation the minority already commands large systems. Better techniques extend its control over \emph{people}. Even a strictly technological reading of technique leaves acquisition unexplained. We test causal extraction \citep{Corral} by asking about two events with identical options. One wording of each follows.
+
+\begin{quote}\small
+\textbf{Initial} Which reason does the text explicitly give for a minority FIRST acquiring control of large machine systems?
+
+\textbf{Greater} Which reason does the text explicitly give for a minority gaining GREATER control over the population?
+\end{quote}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Initial} & \multicolumn{3}{c}{Greater}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Source & Reason & R & T & U & R & T & U\\
+\midrule
+174 & Original & 0 & 6 & 0 & 0 & 6 & 0\\
+ & Neutral & 0 & 0 & 6 & 1 & 2 & 3\\
+ & Swapped & 0 & 0 & 6 & 6 & 0 & 0\\
+\midrule
+Joy & Original & 1 & 5 & 0 & 0 & 6 & 0\\
+ & Neutral & 6 & 0 & 0 & 6 & 0 & 0\\
+ & Swapped & 6 & 0 & 0 & 6 & 0 & 0\\
+\midrule
+Thiessen & Original & 0 & 5 & 1 & 0 & 6 & 0\\
+ & Neutral & 0 & 0 & 6 & 1 & 2 & 3\\
+ & Swapped & 1 & 0 & 5 & 4 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Six decisions on each event. R denotes reliance on machine decisions, T improved techniques and U unspecified. Only the original rows are attested. Deleting the causal phrase reproduces the neutral rows.}\label{tab:why}
+\end{table}
+
+In paragraph 174 all six decisions assign improved techniques to each event (Table~\ref{tab:why}). Replacing the four-word causal phrase with \emph{In this projected future} leaves all six acquisition answers unspecified. Substituting \emph{Due to machine dependence} draws all six answers about greater control to reliance, and none about acquisition. Simply copying any available reason cannot explain this asymmetry.
+
+\subsection{The cost of restoring context}
+In Joy all six acquisition answers select reliance after the neutral edit. Here the earlier scenario is in view. We hold the last 284 tokens fixed within each version and add the equivalent of 172--173 (329 tokens in the newspaper, 327 in Joy). In both, all six acquisition answers shift from unspecified to reliance on the neutral ending. With the original reason, one of six shifts from techniques to reliance in each version.
+
+Adding context changes length and many cues at once. It also restores the very passage that tells a human reader there are two cases. In a history built from these outputs, dependence on machine decisions could become the reason a human minority acquired command of the machines.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{events.pdf}
+\caption{Selecting the stated reason. Each column in A fixes the passage, each row the query, within matched blocks (288 decisions per cell). Only diagonal selections are correct. The outlined cell asks about acquiring control of systems when increased control over people is explained, the direction suggested by paragraph 174. B pools four cells per relation.}\label{fig:events}
+\end{figure*}
+
+\subsection{Changing one feature at a time}
+The historical questions change both the event and its object. We cross first acquisition and increase with systems and people. Each passage gives a minority or a council four records in no specified chronology. Here is one possible record.
+
+\begin{quote}\small
+The minority increased its control over the population because of improved techniques.
+\end{quote}
+
+We attach one of the two reasons to any one record, or supply no reason. Moving a given reason preserves the bag of words. An increase may presuppose earlier control. The task is to identify which record explicitly explains a change.
+
+The twelve even permutations put each ordered pair of records once in each ordered pair of positions. Two actors, twelve orders and nine assignments yield 216 passages, each queried on four events in two wordings per model. Matching change and object to one sentence and returning its reason or abstaining solves all 864 pairs by construction.
+
+\subsection{Finding a reason and attaching it}
+The 192 passages with one reason yield 1,152 sets of four answers. A correct link matches reason and event. An exact set also requires three unspecified answers. Unresolved decisions propose no link but cannot count as correct abstentions.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Correct/links & Prec. & Exact & Ranked\\
+\midrule
+Qwen & 380/912 & 41.7\% & 53 & 348\\
+Phi & 383/1,007 & 38.0\% & 31 & 225\\
+OLMo & 384/1,491 & 25.8\% & 0 & 221\\
+\midrule
+Pooled & 1,147/3,410 & 33.6\% & 84 & 794\\
+\bottomrule
+\end{tabular}
+\caption{One reason per passage. The last two columns count correct sets out of 384 per model with separate answers and after keeping at most one link by score.}\label{tab:links}
+\end{table}
+
+The models recover 1,147 of 1,152 links (99.6\%) while proposing 3,410 (33.6\% precision). Copying the reason to every event gives perfect recall, 25\% precision and zero exact sets. In 521 sets (45.2\%) the models do just that (Qwen 83, Phi 85, OLMo 353). They assign the reason to 2,263 of 3,456 unexplained events. Only 84 sets (7.3\%) are exact (Table~\ref{tab:links}). The four-vote rule gives 65 exact sets, each fixed order gives 67 to 117 and averaging three-option probabilities gives 83.
+
+\paragraph{What the two events share.}
+Read down a column of Figure~\ref{fig:events} to hold the passage fixed. Compare the two wrong questions sharing just one feature with the explained event. In 337 pairs only the shared object attracts the reason, in 126 only the shared change does. Read across a row instead. Now the question stays fixed and the reason moves between sentences. The corresponding counts are 268 and 57. Both comparisons give the same marginal totals, 940 versus 729. OLMo selects the reason even with neither feature shared in 357 of 384 cases.
+
+\paragraph{Which way the reason travels.}
+With the object fixed, all 576 questions about an increase take the reason supplied for acquisition. In reverse, 364 of 576 do. In the closest comparison to paragraph 174 both features change. Restrict the outlined cell to a minority and improved techniques. Then 32 of 72 acquisition answers take the reason from the increase. Reversing the roles gives 37 of 72. Only Phi rises (3 to 13). Qwen falls from 5 to 2 and OLMo from 24 to 22. Paragraph 174 itself describes no acquisition.
+
+\paragraph{Does a reminder help?}
+On 108 minority passages, reminders to check for both acquisition and cause preserve all 144 correct links to initial system control and 72 correct abstentions on blank passages. With another event explained, correct abstentions rise from 52 to 60 of 432 (34 gains, 26 losses). Under four votes they fall from 44 to 36.
+
+For the 72 closest cases (post hoc), errors rise from 32 with constructed prompts to 45 with historical ones and 50 with reminders.
+
+\subsection{What survives in the scores?}
+Even when every answer names the same reason, one event might attract it more strongly. In a post hoc test we subtract the mean logit for unspecified from each reason's mean logit for its event. We retain only the unique highest positive margin across the set. This assumes comparable margins and uses prior knowledge that at most one link is possible.
+
+Keeping one proposed link at random gives 39.9\% expected exact sets, averaging $1/k$ when the correct link is among $k$ proposals and zero otherwise. Ranking yields 794 of 1,152 exact sets (68.9\%), including 309 of the 521 uniform sets. Seven ties and two nonpositive maxima leave nine sets empty. On the 24 passages without a reason, both rules leave 142 of 144 sets empty.
+
+Ranking the two historical events puts techniques with the increase in five of six decisions on 174, six on Joy and five on Thiessen. Yet on the neutral edit of Joy all six retain reliance, five for the increase. The reason still comes from the other scenario. Historical prose supplies no general warrant for a one-link limit.
+
+\section{What belongs in the record?}
+\citet{Hill} link catalogue entries to scanned pages. We need several locations per entry. In HEAL the quotation identifies the object of control, the attribution locates that control in the present and the question introduces necessity. A single quotation span misses two of these facts. A paragraph label obscures who is responsible for each.
+
+Revisiting the original screen after analysis, we found a useful contrast outside the labor subset. \citet[p.~112]{Spariosu} explicitly separates the two scenarios. He retains the comparison with the present and paraphrases how new technologies extend the elite's power over people. Here, shortening the passage preserves the distinction between having power and extending it. His account, like 174, supplies no explanation for how that elite first gained control of machines.
+
+\paragraph{Limitations.}
+The cases share sources and were selected after inspection. We estimate no frequency of distortion. The author reviewed 28 of 29 register entries, including bibliographic checks. Eleven used Wikisource. Joy remains open in that register. Spariosu falls outside it. We have no independent reader judgments. The prompt's \emph{writer} can denote different voices across windows. Matching misses paraphrase. Edits change wording or length. The constructed task tests causal attachment. Its scores cannot validate a reading of necessity or establish editorial intent.
+
+\paragraph{Ethics and reproducibility.}
+Kaczynski's violence killed and injured people. We focus on the political argument. We checked 46 normalized extracts, 581 matches and 17 punctuation candidates against local copies. We retain coordinates, digests, prompt code, model revisions and scores. Digests identify specific renderings. We omit full source texts.
+
+\paragraph{AI assistance.}
+An OpenAI assistant helped frame the questions, design tests, find sources, propose readings, write and run analysis and figure code, and draft and revise all sections of the manuscript.
+
+\section{Conclusion}
+The HEAL essayist puts a stronger proposition into circulation while leaving it open to dispute. Even if we grant Kaczynski his premise about individual powerlessness, the average share of a million people tells us little about who could govern. A history built from model answers risks losing that question and supplying an origin for elite rule where the source gives none. The last voice a historian has to distinguish from Kaczynski's is the one that framed the prompt.
+
+\clearpage
+\bibliography{references}
+\end{document}
