@@ -1,8 +1,8 @@
-# Who Is the Human in Human Control?
+# The Politics of an Ellipsis
 
-**Research branch · Working paper F.2**　[Read the paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 심사 검토](revision/Review.html)
+**Research branch · Working paper F.3**　[Paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 대화형 검토서](revision/Review.html)
 
-Two passages draw on disjoint parts of paragraph 174 to describe who controls machines and who might be exempt from management. [Compare the passages](revision/article/traces.png) and inspect the [paired results](revision/results/switch_summary.csv) when only the requested source changes. Independent readings and a comparison with the full reception chapters in *Anti-Tech* remain open. Run `python revision/check.py` to verify the results in this branch.
+A course extract matches 133 of its 134 tokens to a newspaper passage. The omitted interval changes who commands the systems under discussion. [See the cut](revision/article/ellipsis.png), [inspect the responses](revision/results/ellipsis_answers.csv) and [compare question wordings](revision/results/boundary_summary.csv). Run `python revision/check.py` from this directory. Historical interpretations are case readings. The study reports no independent human labels.
 
 Earlier studies are retained below.
 

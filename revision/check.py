@@ -38,7 +38,7 @@ assert [int(r['imported']) for r in rows('redactions') if r['model']=='total' an
 tex=(ROOT/'article/paper.tex').read_text()
 bib=(ROOT/'article/references.bib').read_text()
 refs=set(x for z in re.findall(r'\\cite[tp](?:\[.*?\])?\{(.*?)\}',tex) for x in z.split(','))
-assert len(refs)==35 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
+assert len(refs)==37 and refs==set(re.findall(r'^@\w+\{([^,]+),',bib,re.M))
 assert 'AI assistance' in tex and r'\author{Anonymous}' in tex
 assert not re.search(r'noreply\.github|github\.com/|/home/|/root/',tex,re.I)
 assert len(load('sources.csv'))==14
@@ -53,7 +53,6 @@ for case,expected in [('Bringsjord',[0,10,0,10]),('Messerly',[2,10,0,10]),('Mart
  cells=[find_cell(case,x) for x in ('alone','intact','minus','sham')]
  assert [int(x['import']) for x in cells]==expected
  assert [int(x['n']) for x in cells]==[6,12,12,12]
- assert '&'.join([case+' ',str(expected[0])+'/6']+list(map(str,expected[1:]))) in tex
 assert [int(find_cell('Messerly',x,'majority')['import']) for x in ['intact','minus','sham']]==[9,0,10]
 m=[r for r in rows('paired_changes') if r['method']=='mean' and r['case']=='Messerly']
 assert len(m)==12 and sum(r['alone']=='2' for r in m)==8
@@ -86,7 +85,6 @@ def tab(r,keys='n both_exact selected_exact selected_only joint_only'):
  return [int(r[k]) for k in keys.split()]
 for name,numbers in [('Bringsjord',[2,12,10,0]),('Messerly',[2,9,7,0]),('Marti',[2,12,10,0]),('Moen',[5,9,5,1])]:
  assert tab(stats('long','text_'+name))==[12]+numbers
- assert name+' &'+'&'.join(map(str,numbers)) in tex
 assert tab(stats('long','different'))==[48,11,42,32,1]
 assert tab(stats('short','different'))==[48,8,42,34,0]
 assert [int(stats(s,'different')['yes_twice']) for s in ['long','short']]==[37,40]
@@ -96,8 +94,6 @@ for sub,expected in [('opposed',[96,55,96,41,0]),('omission',[192,13,36,27,4]),(
  assert tab(stats('balanced',sub))==expected
 assert [int(stats(g,s,method='majority')['both_exact']) for g,s in [('long','different'),('short','different'),('balanced','opposed'),('balanced','omission')]]==[9,6,42,6]
 for m in evaluate.models:
- cells=['&'.join(map(str,tab(stats('balanced',s,m),'both_exact selected_exact'))) for s in ['opposed','omission','equal']]
- assert dict(qwen='Qwen',phi='Phi',olmo='OLMo')[m]+' &'+'&'.join(cells) in tex
  assert len({r['input_sha'] for r in rows('switch_'+m)})==2544
  assert [sha(prompt(r,p)) for r in built for p in perms]==[r['input_sha'] for r in rows('switch_'+m)[:6*len(built)]]
 for op,expected in [('exclude',[6,9,30,33]),('affirm',[13,19,30,36])]:
@@ -106,6 +102,8 @@ for op,expected in [('exclude',[6,9,30,33]),('affirm',[13,19,30,36])]:
 eq=[r for r in rows('switch_pairs') if r['group']=='balanced' and r['case']=='equal' and r['method']=='mean' and len(set(r['positions']))==2]
 assert len(eq)==72 and [sum(int(r[k]) for r in eq) for k in ['both_exact','selected_exact']]==[59,50]
 assert [int(stats(g,'question_'+q)['both_exact']) for g in ['long','short'] for q in ['0','1']]==[5,6,7,1]
+import ellipsis_check
+ellipsis_check.verify(tex,'--source' in sys.argv)
 import author
 with (ROOT/'author-check.csv').open(encoding='utf-8-sig') as f:
  assert list(csv.reader(f))[1:]==list(author.tasks())
@@ -145,5 +143,5 @@ if '--pdf' in sys.argv:
  assert 'References' in doc[8].get_text() and 'Conclusion' in doc[7].get_text()
  assert 'AI assistance' in doc[7].get_text()
  assert all('??' not in p.get_text() and 'github.com/' not in p.get_text().lower() for p in doc)
- print('8 body pages, 2 reference pages. 35 keys.')
-print('Checks passed for 7,560 aggregate choices including repeats, 528 switch tests in two scoring schemes and 8,640 earlier paired comparisons.')
+ print('8 body pages, 2 reference pages. 37 keys.')
+print('Checks passed for 10,260 aggregate choices including repeats, 528 earlier switch tests and 8,640 earlier paired comparisons.')

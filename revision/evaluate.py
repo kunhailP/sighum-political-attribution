@@ -10,7 +10,7 @@ def preds(model,prefix):
  cfg=json.loads((ROOT/'results'/(prefix+model+'.json')).read_text())
  assert len({r['input_sha'] for r in scores})==cfg['inputs']
  assert cfg['design']==sha((ROOT/'design.py').read_bytes())
- spec_name={'switch_':'switch.csv','external_':'external.csv','edit_':'edits.csv','factor_':'factors.csv','extra_':'extra.csv'}
+ spec_name={'boundary_':'boundaries.csv','gap_':'ellipsis.csv','switch_':'switch.csv','external_':'external.csv','edit_':'edits.csv','factor_':'factors.csv','extra_':'extra.csv'}
  spec=load(spec_name[prefix]) if prefix else [{k:str(v) for k,v in public(r).items()} for r in grid()]+load('windows.csv')
  prompts={}
  assert len(scores)==6*len(spec)

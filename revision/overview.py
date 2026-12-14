@@ -12,52 +12,46 @@ def tx(x,y,s,size=11,color=navy,b=False,align='left'):
 def rect(x,y,w,h,col=pale):
  a.add_patch(Rectangle((x,y),w,h,facecolor=col,edgecolor='none'))
 def line(y):rect(44,y,1010,1.3)
-tx(44,33,'HISTORICAL NLP     /     EVIDENCE SUMMARY',10,green,True)
-tx(1055,33,'UNABOMBER RECEPTION     /     1995–2026',10,green,True,'right')
-tx(44,80,'Who Is the Human in Human Control?',25,navy,True)
-tx(45,122,'A critic preserves a possibility in an appendix that his reconstruction leaves unstated. Can a reader tell them apart?',11.4,grey)
+tx(44,33,'SIGHUM    /    EVIDENCE SUMMARY     •     F.3',10,green,True)
+tx(1055,33,'HISTORY OF POLITICAL IDEAS     /     NLP',10,green,True,'right')
+tx(44,80,'The Politics of an Ellipsis',26,navy,True)
+tx(45,122,'What survives when Kaczynski is quoted on AI? A course excerpt joins two claims across a change of scenario.',11.6,grey)
 line(150)
-tx(44,183,'01     Where two selections from the same paragraph diverge',15,navy,True)
-tx(45,216,'Paragraph 174',10,grey,True)
-X=lambda p:308+474*p/284
-tx(X(29.5),216,'Private devices',9.5,rust,True,'center')
-tx(780,216,'284 positions',10,grey,True,'right')
-tx(830,216,'What the passage retains',10,grey,True)
-rect(X(19),234,X(40)-X(19),125,'#f9e4c8')
-for j,(d,label,what) in enumerate([('Joy','Joy / 2005 appendix','Both kinds of control'),('Bringsjord','Bringsjord, p. 1','Who controls machines'),('film_2026','Phillipson','Scale of the systems'),('Moen','Moen, n. 13','Life under management')]):
- y=247+33*j
- tx(45,y,label);rect(X(0),y-6,474,12)
- for r in load('results/locations.csv'):
-  if r['doc']!=d or int(r['n'])<8:continue
-  i=int(r['source']);n=int(r['n'])
-  rect(X(i),y-6,X(i+n)-X(i),12,green)
- if j==0:rect(X(19),y-6,X(40)-X(19),12,rust)
- tx(830,y,what,10)
-tx(45,386,'Bringsjord matches positions 46–97 and Moen 177–283. Bars mark runs of eight or more tokens. Position counts start at zero.',9.8,grey)
-line(410)
-tx(44,443,'02     Can a model answer for each extract in turn?',15,navy,True)
-tx(45,476,'One pass requires two correct answers. Only the requested number changes between the questions.',10.5,grey)
-rows=load('results/switch_summary.csv')
-def data(group,key):
- return next(r for r in rows if r['method']=='mean' and r['model']=='pool' and r['group']==group and r['subset']==key)
-for j,(g,title) in enumerate([('long','Full appendix   /   610 tokens'),('short','Two sentences   /   65 tokens')]):
- x=45+515*j;tx(x,514,title,12,navy,True)
- r=data(g,'different')
- for i,(key,label,col) in enumerate([('both_exact','Together',green),('selected_exact','Separate',navy),('yes_twice','Both affirmative¹',rust)]):
-  y=548+29*i
-  tx(x,y,label,10.5)
-  for n in range(48):rect(x+154+5.5*n,y-7,4.5,14,col if n<int(r[key]) else pale)
-  tx(x+487,y,r[key]+' / 48',10.3,col,True,'right')
-tx(45,641,'¹ Both texts visible. Each comparison uses four readings, three models, two wordings and two orders. All share one appendix.',9.6,grey)
-line(666)
-tx(44,701,'03     Isolating a source helps unevenly',15,navy,True)
-tx(45,735,'Constructed passages use identical word counts within each frame. The target object is mentioned in every passage.',10.4,grey)
-for i,(key,label) in enumerate([('opposed','Opposing answers'),('omission','One source silent'),('equal','Same answer')]):
- x=45+345*i
- r=data('balanced',key)
- tx(x,770,label,11,navy,True)
- tx(x,798,r['both_exact']+' of '+r['n']+' together',10.3,green,True)
- tx(x,824,r['selected_exact']+' of '+r['n']+' separate',10.3,navy,True)
-tx(45,863,'These are repeated conditions. Historical readings are provisional. Separate presentation assumes known boundaries.',9.9,grey)
+tx(44,181,'01    Nearly all the printed words match. What does the cut remove?',15,navy,True)
+tx(45,217,'Ordered matches',10,grey,True)
+for x,name,lab in [(285,'Post','1995 newspaper'),(680,'Joy','Joy in Wired, 2000')]:
+ r=next(i for i in load('results/ellipsis_rates.csv') if i['min_run']=='1' and i['source']==name)
+ tx(x,217,lab,10,navy,True);tx(x+180,217,r['matched']+' / 134',12,green,True)
+def X(p):return 45+1000*p/212
+for first,n,c in [(0,114,green),(114,78,'#eedccc'),(192,20,green)]:rect(X(first),245,1000*n/212-2,33,c)
+rect(X(96),245,1000/212,33,pale)
+tx(X(54),261,'§173    •    Machine dependence',10,'white',True,'center')
+tx(X(153),261,'78 tokens omitted',10,rust,True,'center')
+tx(X(202),261,'§174',10,'white',True,'center')
+tx(45,306,'The gap opens a second scenario. Ordinary people may retain personal control while a minority directs large systems.',10.4,navy)
+tx(45,333,'The 212-token newspaper span also contains one substitution. The course openly marks its omission.',10,grey)
+line(360)
+tx(44,393,'02    Restore the words and ask about both the actors and the relation',14.7,navy,True)
+tx(45,425,'Each cell counts selections of one answer across three models and two wordings. Counts have a maximum of six.',10.5,grey)
+for j,txt in enumerate(['Human control','Minority rule','Private control','Alternative','Causal link']):
+ tx(382+j*145,462,txt,9.8,navy,True,'center')
+for i,(key,title) in enumerate(zip('ABCDE',['Course extract','Human control   +16','Minority rule   +16','Both spans   +32','Whole gap   +78'])):
+ y=498+i*30;tx(45,y,key,10.4,green,True);tx(80,y,title,10.5,navy)
+ answers={r['field']:r for r in load('results/ellipsis_answers.csv') if r['method']=='mean' and r['model']=='pool' and r['group']=='course' and r['doc']==key}
+ for j,k in enumerate('HSVRR'):
+  x=333+145*j
+  n=int(answers[k]['option1' if j==4 else 'option0'])
+  for h in range(6):rect(x+13*h,y-7,10,14,(green if j<4 else rust) if h<n else pale)
+  tx(x+89,y,str(n),10.5,navy,True)
+line(649)
+tx(44,681,'03    A question can make a relation easier to find and harder to revise',14.4,navy,True)
+tx(45,714,'Alternative answers in 27 trials per question, across nine continuous passages from the newspaper and three models.',10.1,grey)
+for j,title in enumerate(['Relationship','Link','Two cases','Structure']):
+ r=next(r for r in load('results/boundary_summary.csv') if r['method']=='mean' and r['model']=='pool' and r['subset']=='style'+str(j))
+ x=45+j*253
+ tx(x,751,title,11,navy,True)
+ tx(x,778,r['source_alt']+' / 27 original',10.4,green,True)
+ tx(x,803,r['consequence_alt']+' / 27 after causal edit',10.2,rust)
+tx(45,856,'Only A is the course quotation. Edits are research interventions. These repeated prompts are not independent observations.',9.8,grey)
 f.savefig(ROOT/'Overview.pdf',metadata={'Author':'','Creator':'Matplotlib','CreationDate':None})
-f.savefig(ROOT/'Overview.png',dpi=125)
+f.savefig(ROOT/'Overview.png',dpi=120)

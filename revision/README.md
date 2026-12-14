@@ -1,18 +1,12 @@
-# Who Is the Human in Human Control?
+# The Politics of an Ellipsis
 
-[Long paper](article/paper.pdf) · [One-page results](Overview.pdf) · [한국어 검토서](Review.html) · [Passage index](sources.csv) · [Working interpretations](readings.psv)
+[Anonymous manuscript](article/paper.pdf) · [One-page overview](Overview.pdf) · [한국어 대화형 검토서](Review.html) · [Author worksheet](author-check.csv)
 
-Research version F.2, 14 December 2026. The draft is AI-assisted. Interpretive decisions await author review. No independent reader labels, claims to priority over the chapter text of *Anti-Tech*, or inferences about acceptance are warranted. The analysis examines public writing about autonomy and political authority. It is critical of violence. Some linked materials discuss harm. No source text files, credentials or reader responses are included.
+F.3, 14 December 2026. This AI-assisted research draft examines reception of a public political text. All historical readings are interpretations offered for author review. There are no human annotations or estimates of inter-reader agreement. Some linked documents discuss harm. Do not circulate the review guide or hypotheses to prospective independent readers.
 
-## The question
+## Reproduce the results
 
-Which claims can be assigned to a critic's reconstruction of an argument when the critic appends a longer quotation? In a 2005 paper the qualification about ordinary people's equipment occurs in the appendix. In a coauthored encyclopedia article, the supervision condition is different while much of the earlier paper's objection recurs in a footnote. See the [AAAI paper](https://cdn.aaai.org/Symposia/Fall/2005/FS-05-06/FS05-06-004.pdf), [entry](https://plato.stanford.edu/archives/sum2019/entries/artificial-intelligence/#ref-44) and [note](https://plato.stanford.edu/archives/sum2019/entries/artificial-intelligence/notes.html#note-44).
-
-Two critique notes prompted the reanalysis. Their original ZIP files were unavailable. The controlled examples and probes here are a new implementation. Earlier templates, archived coordinates and scores are included in the replication distribution. Earlier working papers are preserved separately in the full Git history.
-
-## Verify
-
-Use Python 3.10 or newer from the directory containing revision, study and scope. Only the standard library is required for the first command. Run in a writable copy. Verification recomputes derived summaries and checks them against the included outputs. The paper check adds PyMuPDF.
+Use Python 3.10 or newer at the root of a writable copy. The first command needs only the standard library. It reads stored logits, input hashes and match coordinates, checks the generated controls, recomputes derived tables and compares them with the archived values. The PDF check additionally needs PyMuPDF. Neither step downloads sources or requires an accelerator. Do not use Python's -O flag, which disables assertions.
 
 ```bash
 python revision/check.py
@@ -21,25 +15,60 @@ cd revision/article
 tectonic paper.tex
 ```
 
-The paper uses the ACL review style. The build has eight pages of body text including ethics, limitations and AI assistance, followed by two reference pages with 35 entries. The extra one-page overview is for the author. Regenerate it with `python revision/overview.py`. Figure 1 uses `python revision/figure.py`. Both use matplotlib.
+The PDF uses the ACL review style. There are eight pages of body text including ethics, limitations and disclosure, then two pages with 37 cited works. Run `python revision/ellipsis_figure.py` and `python revision/overview.py` with matplotlib to rebuild Figure 1 and the separate overview. The earlier figure.py reconstructs the F.2 chart.
 
-| Evidence | Files | Unit |
+## Source audit
+
+The supplied research note identified the ellipsis and proposed length-matched interventions. The quoted material was re-examined at [OpenLearn 4](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4), [4.1](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4.1) and [4.2](https://www.open.edu/openlearn/mod/oucontent/view.php?id=96151&section=4.2). [Course metadata](https://www.open.edu/openlearn/digital-computing/digital-thinking-tools-better-decision-making) give 18 July 2019 and a 27 April 2020 update. The HTML artifact mentioned in the note was unavailable in the workspace. The new interactive review is rebuilt from these results. The course text comes from the rendered web page. We have no frozen HTML for this additional page.
+
+The 134-token quotation alone is the measured object. It credits [Joy, 2000](https://www.wired.com/2000/04/joy-2/). His main text and note 1 establish the connection to Kurzweil. The ordered match count against Joy is 130. Against the [1995 newspaper](https://www.washingtonpost.com/archive/politics/1995/09/19/industrial-society-and-its-future-part-7-of-10/6fef6e18-5a7d-401b-bfac-410749b75b9e/) the count is 133. Both lose the identical stretch of 78 source tokens. The 99.25% figure measures the quotation against the newspaper. It cannot establish which copy the editors consulted. The standalone OpenLearn example is outside the original ten-page count.
+
+The user reported an unpaginated search snippet in [Google Books](https://books.google.com/books?id=SPPvEQAAQBAJ) about Joy encountering the work via Kurzweil. We could not locate that snippet independently by page or chapter. The [contents](https://www.degruyterbrill.com/document/doi/10.1515/9781501790997-toc/html) give a chapter on popular reception. [Chapter 6](https://doi.org/10.1515/9781501790997-010) spans pp. 121–148, and its full text remains unread. No quotation or research gap is attributed to it. The status in the earlier Fleming worksheet is unchanged. This study requires no assertion of priority.
+
+## Table and data guide
+
+| Result | Public files in results | Interpretation |
 |---|---|---|
-| Historical comparison | sources.csv, readings.psv, results/transmission.csv, results/chains.csv | HTML p tags counted from zero and PDF pages counted from one |
-| Ten primary windows | windows.csv and results/summary.csv, group reading | Four distinctions × two questions per window, with a separate blank test |
-| Legacy six questions | group archive and group parallel | Actual words and constructed swaps are disjoint |
-| Constructed reports | stimuli_blind.csv, group grid | 324 questions in four views |
-| Additional source | extra.csv, results/transfer.csv and results/context.csv | Single and paired extracts, including both orders |
-| Exploratory questions and masks | factors.csv, edits.csv, results/cross.csv and results/redactions.csv | Crossed changes and matched deletions |
-| Original five-model comparisons | results/interfaces.csv, results/pairs.csv, results/authority.csv, results/authority_pairs.csv | Earlier margins rejoined using premise identity or shared voice |
-| Each semantic choice | results/predictions.csv | Six permutations mapped to one decision, with votes in order |
-| Model runs | results/*qwen*, *phi*, *olmo* | Raw semantic logits per order, prompt hashes, model revisions and hardware |
+| Figure 1 | ellipsis_matches.csv, ellipsis_references.csv, ellipsis_rates.csv | Matching blocks and two denominators. Post starts at §173 position zero, Joy at paragraph 172 in his quotation. All offsets start at zero, ends exclusive. |
+| Table 1 | ellipsis_pages.csv, ellipsis_counts.csv | Union of positions in the earlier run index by document, source paragraph and minimum length. This calculation is separate from the course alignment. |
+| Table 2 | ellipsis_edits.csv, ellipsis_answers.csv, ellipsis_changes.csv | Filter course, mean, pool. Each H/S/V/T column counts option 0. R reports 0 and 1. Zero affirmative answers can combine denial and silence. |
+| Table 3 | boundary_votes.csv, boundary_trials.csv, boundary_summary.csv, boundary_repeat.csv | Filter mean, pool, style0–3. Flip requires alternative on the alternative edit and consequence on the consequence edit. Fixed means the same resolved answer on both, including unspecified. |
+| Table 4 | ellipsis_metrics.csv | Filter mean, pool, gold0–2 and all. The target is mechanical only for the constructed passages. |
+| Earlier policies | ellipsis_policy.csv, interfaces.csv, pairs.csv | Use swapped, with reviewer naming the adviser first. Rates exclude ties. Fair totals split each tie equally. For Qwen 30/576 and 541.5/576 yield 5.2% and 94.0%. |
+| Individual choices | ellipsis_votes.csv, ellipsis_decisions.csv, gap_*.csv, boundary_*.csv | Original scores, question-specific decisions and per-batch hardware metadata. All generated historical labels use a dash rather than a gold judgment. |
 
-Zero-based token spans in code are half-open. Labels RHVW are documented in design.py, Table 1 and readings.psv. The reading ledger uses a vertical bar separator. A dot in the paper corresponds to option 2, unspecified, in the files. Option 0 marks the alternative, continued oversight, private permission, or freedom, respectively. Option 1 is the other substantive choice. A question mark indicates a tie. A dash is an intentionally unscored fragment. R links dependence to vulnerability, with no claim about the origin of elite power. The lexical cue check was written after reading the cases. Its one R error is Tinline. The H columns headed alt and link in cross.csv simply count options 0 and 1. Only R uses these as interpretations of alternatives and links.
+[cue_check.py](cue_check.py) adds a post hoc lexical reference using the known template vocabulary. The rule requires elite and distinct alternative or consequence cues. It fits all 72 construction keys and 18 edited cue directions. It cannot distinguish elite control of people from elite control of systems in the citizens edit. [Outputs](results/ellipsis_cues.csv) include transcript fingerprints for verification. Only the constructed keys and intended edit directions are scored.
 
-## What F.2 adds
+The [initial specification](ellipsis-plan.md) preceded the new run. [The exploratory check](boundaries-plan.md) followed inspection of the first model. No external registration is implied. [ellipsis.py](ellipsis.py) defines H, S, V, T, L and R in full. [boundaries.py](boundaries.py) gives all four relation questions. In the intervention on the ellipsis, A alone is authentic, B supplies [0,16), C [40,56), D both, E [0,78). F supplies [0,56), G leaves out [16,40), J adds [56,61) to D, M joins [0,16) and [65,78). The two sensitivity displays B2 and C2 force matching punctuation. All intervals refer to §174. A rewrite, two counterfactual edits and a blank are distinguished by the group and doc columns. Option 2 is unspecified and ? denotes an unresolved decision. The composed response is unresolved if either component is unresolved. Otherwise it takes L for an elite holder, and unspecified in every other case.
 
-[Figure 1](article/traces.png) aligns 15 local windows to paragraph 174. A 52-token run in the 2005 reconstruction and a 107-token run in [Moen](https://www.olemartinmoen.com/wp-content/uploads/unabomberpaperbioethics.pdf#page=3) have disjoint positions. The two glosses raise different questions about membership of the minority, one about command and one about possible exemption. That interpretation needs independent checking. Each 1995 position is counted once per window. The ten-document table in the manuscript uses **whole web pages** for its three coverage columns. The new alignment uses **only the specified windows**. The two counts can differ.
+Two input batches contain 756 and 144 decisions per model respectively, or 2,700 decisions in three models including repeats. Six answer orders are mapped to semantic logits, never counted as independent observations. In the second batch the unedited newspaper spans, controlled cue variants and historical extracts are tagged separately. The numbers for A–E in the article are from the first batch. The secondary run changed one B answer. The total of 10,260 decisions verified by check.py includes the 7,560 choices in earlier studies. No inferential sampling claim follows.
+
+## Optional re-extraction and scoring
+
+In addition to the earlier local sources listed below, put two plain UTF-8 transcriptions in private/sources under names OpenLearn.txt and Post172.txt. The first is the unmodified initial long quotation in section 4 of session 8, from the sentence about increasing complexity through the clause about labor ending at the system, without attribution or outer quotation marks. Collapse whitespace, keep the typographic apostrophe and the ellipsis character, and use one final newline. The second contains newspaper paragraphs 172 to 177 including numeric paragraph labels and punctuation, separated by spaces. Paragraph 171 may precede them. The original run used the rendered newspaper with internal line breaks normalized as spaces. The six adjacent-token fingerprint sequences are verified before extraction. The historical texts and model weights are not distributed.
+
+```bash
+python revision/check.py --source --pdf
+# For fresh inference on a separate copy with all local weights and sources
+python revision/ellipsis.py --run
+python revision/ellipsis_results.py
+python revision/boundaries.py --run
+python revision/boundaries_results.py
+```
+
+Use the local environment documented below. Do not overwrite a saved input manifest to force a match. If text has changed, record a new edition independently. To rebuild the author view, run `python revision/pack.py` with Markdown installed. Use `python revision/test_explorer.py` with Playwright and Chromium for a mobile and desktop smoke test.
+
+## Author and reader roles
+
+Make a private copy of author-check.csv to record the responsible author's source review. It maps each of the 37 sources to line numbers in paper.tex. The blank template is generated with author.py. No completed worksheet was used. Independent annotation is optional for this case study. The original scope-01 packet covers seven documents. F-01 covers 12 windows and F-02 covers 15. They are different protocols. None covers the new OpenLearn passage. The F-02 blank forms remain available for earlier material and should never be represented as completed validation.
+
+## Earlier experiments
+
+The notes below document the earlier batches. Table numbers in the older plans refer to their original drafts.
+
+### Source switching in F.2
+
+[Earlier figure](article/traces.png) aligns 15 local windows to paragraph 174. A 52-token run in the 2005 reconstruction and a 107-token run in [Moen](https://www.olemartinmoen.com/wp-content/uploads/unabomberpaperbioethics.pdf#page=3) have disjoint positions. The two glosses raise different questions about membership of the minority, one about command and one about possible exemption. That interpretation needs independent checking. Each 1995 position is counted once per window. The ten-document table in the earlier manuscript uses **whole web pages** for its three coverage columns. The new alignment uses **only the specified windows**. The two counts can differ.
 
 - [additional_sources.csv](additional_sources.csv) specifies Moen's author PDF (journal issue 2019) and the reference transcription. The latter has the same 283 normalized adjacent-token fingerprints as the newspaper paragraph. No claim of direct textual descent follows. [locations.py](locations.py) finds all maximal contiguous runs of length at least three in both sequences. [Coordinates](results/locations.csv) use zero-based starts and a length. Counts use a union of reference positions at each threshold. The contiguous 21 positions [19,40) denote the modal qualification concerning ordinary control. The systems and welfare columns are intersections with diagnostic spans [41,56) and [254,273), without semantic classification. The latter can include short incidental matches.
 - The [advance specification](switch-plan.md), [input hashes](switch.csv) and [constructed displays](constructed.csv) were committed locally before the new run. The historical contrasts were already partly known. Moen was identified while checking the literature. Neither the input pool nor the prior hypotheses constitute a prospective sample from all commentary. [Repeated questions](results/switch_repeat.csv) cover 16 of 32 joint questions with the long appendix per model. A prompt that appeared in two prior runs has two rows. No earlier answer differed across the 60 comparisons. The feature based on the single word private and the recoding checks are retrospective.
@@ -49,7 +78,7 @@ Zero-based token spans in code are half-open. Labels RHVW are documented in desi
 - [Lexical baseline](results/switch_lexical.csv) counts each display once, independently of question wording. [Alternative readings](results/switch_readings.csv) change or omit one source at a time. The appendix stays affirmative. A recoding can create same-answer pairs. A shared mistake across all the interpretations would evade this check.
 - Run `python revision/switch.py --synthetic`, `python revision/locations.py`, `python revision/switch_results.py` and `python revision/alternatives.py` to reproduce the constructed inputs and summaries. The check with --source regenerates the coordinates and verifies the cached word counts, normalized fingerprints and input hashes. Use a fresh copy for regeneration. Do not replace any data manifest with a newly found edition.
 
-The earlier five-model policy comparisons, actor deletion tests and constructed three-voice tasks remain in the package for scrutiny. Their political settings go beyond the historical question and are outside the F.2 manuscript. None supplies independent judgments about reception.
+The earlier five-model policy comparisons, actor deletion tests and constructed three-voice tasks remain in the package for scrutiny. Their political settings go beyond the historical question and are documented separately. None supplies independent judgments about reception.
 
 ## Different-author check in F.1
 
@@ -65,7 +94,7 @@ Read plan.md, challenge.md and followup.md in that order. These date the workflo
 
 The initial 3,996 distinct controlled inputs include full, deleted and blank views, using all six orders. Adding the local view and other diagnostics gives 5,880 distinct prompts in the main run. Additional batches use 720, 576 and 288 prompts per model. Inputs overlap across batches. The reported 5,364 initial model-level aggregate choices include paired, repeated, blank, constructed and unscored diagnostic conditions. They are not 5,364 distinct texts. The F.1 follow-up uses 168 prompts per model for 84 additional model-level aggregate choices, for 5,448 altogether. Both the eight-token search and four-token chain thresholds were inspected on these materials. Witness selection and answer categories are purposive.
 
-For Table 3 compare the paired extra runs with the single runs. Contrasts with different working codes have 48 outcomes per model. The text about masks refers to fresh numbered and named runs. One tie changes in a repeat of an intact prompt. The result on separate human powers uses only board-assembly pairs where issue and rule differ for a given voice. The earlier policy disagreement rates average fair binary ties. hard_discord counts only conflicts where no margin is tied. A disagreement fraction never measures audience attitudes.
+For the older transfer comparison, compare the paired extra runs with the single runs. Contrasts with different working codes have 48 outcomes per model. The text about masks refers to fresh numbered and named runs. One tie changes in a repeat of an intact prompt. The result on separate human powers uses only board-assembly pairs where issue and rule differ for a given voice. The earlier policy disagreement rates average fair binary ties. hard_discord counts only conflicts where no margin is tied. A disagreement fraction never measures audience attitudes.
 
 ## Optional re-extraction
 
@@ -95,10 +124,6 @@ python revision/switch_results.py
 ```
 
 One small change to infer.py during the original main batch added a prefix argument for the later output filenames. The original Qwen log lists the initial file digest, and subsequent logs list the revised digest. Main scoring logic is identical. The initial version is retained in the full Git history. Reruns can differ near a tie. All contextual deletions are constructed diagnostic variants. They should never be quoted as source passages.
-
-## Author verification
-
-Make a private copy of [author-check.csv](author-check.csv) before working. The first 15 rows cross five questions with chapters 6 to 8 of *Anti-Tech*. The remaining 35 connect cited works to the line numbers in paper.tex. These are open questions. All statuses start unreviewed. Record the edition, page, alternative interpretation and proposed change without distributing any source text. A blank version can be generated from the source with `python revision/author.py`. The worksheet, annotated readings and overview reveal hypotheses, so keep them away from independent readers until both records have been collected.
 
 ## Independent reading protocol
 

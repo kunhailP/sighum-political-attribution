@@ -1,0 +1,60 @@
+<style>
+#experiment {background:#fbfaf6;border:1px solid #d8dcd7;padding:22px;border-radius:10px;margin:22px 0}
+#experiment h2{border:0;padding:0;margin:0 0 8px;font-size:1.25em}
+#experiment h3{margin:20px 0 4px;font-size:1em}
+#experiment .line {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#experiment button,#experiment select{color:#16434c;background:white;border:1px solid #b7c7c5;font:inherit;font-size:.9em;padding:5px 10px;border-radius:6px;cursor:pointer}
+#experiment button[aria-pressed=true]{background:#125c5e;border-color:#125c5e;color:white}
+#experiment small {color:#465b65;line-height:1.6;display:block}
+#experiment output{color:#91411a;font-weight:700}
+#experiment .strip{display:flex;height:36px;gap:3px;color:#234254;font-weight:bold;text-align:center;margin:14px 0 6px}
+#experiment .strip span{display:grid;align-items:center}
+#experiment .score{display:grid;grid-template-columns:minmax(84px,160px) 1fr 48px;align-items:center;gap:12px;margin:5px 0;font-size:.92em}
+#experiment .score .ticks{display:grid;gap:4px;grid-template-columns:repeat(6,1fr)}
+#experiment .score i{height:16px;display:block;border-radius:2px}
+#experiment p{font-size:.94em;margin:8px 0}#experiment input{accent-color:#136662;max-width:50%}
+@media(max-width:550px){#experiment{padding:14px}#experiment .score{grid-template-columns:94px 1fr 34px;gap:7px}#experiment .line{gap:5px}#experiment button{padding:5px 7px}}
+</style>
+<section id="experiment">
+<h2>인용문에서 무엇이 달라지는지 직접 확인하기</h2>
+<p>두 판본에서 말줄임표 위치는 같습니다. 연속 일치로 인정할 최소 길이를 바꿔 보세요. 신문판에서는 기준이 21토큰에 이르면 말줄임표 뒤쪽 일치가 전부 사라집니다.</p>
+<div class="line"><label for="threshold">최소 길이</label><input type="range" min="1" max="32" value="8" step="1" id="threshold"><output id="thresholdLabel"></output></div>
+<div id="matches" aria-live="polite"></div>
+<small>분모는 교재 인용문 134토큰입니다. 판본별로 고정한 순서 정렬에서 기준을 통과한 일치 구간만 더합니다.</small>
+<h3>생략된 78토큰 중 어느 부분을 복원할까요?</h3>
+<div class="line" id="buttons"></div>
+<div id="bands" class="strip"></div>
+<small>H 인간 통제의 가능성　V 개인 장치　S 대규모 체계의 통제자　T 현재와 미래의 권력</small>
+<p id="case"></p>
+<div class="line"><label for="scoreType">집계 방법</label><select id="scoreType"><option value="mean">평균 로짓</option><option value="majority">6개 순서 중 4개 이상 일치</option></select></div>
+<div id="scores" aria-live="polite"></div>
+<p id="relation"></p>
+<small>위 네 행은 해당 내용을 긍정한 응답 수입니다. 아래 두 행은 관계 문항의 두 선택지입니다. 조건마다 세 모델과 질문 두 가지를 조합해 6번 판정했습니다. 문헌 여섯 편을 의미하지 않습니다.</small>
+<h3>질문 표현을 바꾸면</h3>
+<div class="line"><label for="wording">질문 초점</label><select id="wording"><option value="0">명시한 관계</option><option value="1">어떻게 연결하는가</option><option value="2">두 경우에 맞는 설명</option><option value="3">논의의 구조</option></select></div>
+<div id="wordScore"></div>
+<small>신문판 시작점 3개와 끝점 3개를 조합한 지문 9개에 모델 3종을 적용했습니다. 질문에 따라 답이 달라지는 정도와 두 편집 방향을 모두 따라가는 정도를 구분하세요. 시뮬레이션은 저장된 출력만 읽습니다.</small>
+</section>
+<script>
+(()=>{
+const D=EXPERIMENT_DATA,el=k=>document.getElementById(k),colors=['#156a68','#a44a22'],fmt=n=>n+' / 134 ('+(100*n/134).toFixed(2)+'%)';
+function redraw(){
+ let k=Number(el('threshold').value);el('thresholdLabel').textContent=k+'토큰';
+ el('matches').innerHTML=['Post','Joy'].map((s,i)=>'<p>'+(i?'조이판':'신문판')+'　<b>'+fmt(D.blocks[s].filter(x=>x>=k).reduce((a,b)=>a+b,0))+'</b></p>').join('');
+}
+const names={A:'실제 인용',B:'인간',C:'소수',D:'둘 다',E:'전체',F:'현재 비교 전',G:'개인 장치 제외',J:'현재 비교 추가',M:'통제 대상 변경'};
+let pick='A';
+for(const id of Object.keys(names)){const b=document.createElement('button');b.textContent=id+' · '+names[id];b.id='pick'+id;b.onclick=()=>{pick=id;draw()};el('buttons').append(b)}
+function draw(){
+ const mode=el('scoreType').value, r=D.answers[mode][pick], visible=D.parts[pick],lengths=[16,24,16,22];
+ for (const id of Object.keys(names))el('pick'+id).setAttribute('aria-pressed',pick===id?'true':'false');
+ el('bands').innerHTML=lengths.map((n,i)=>'<span style="flex:'+n+';background:'+(visible[i]===0?'#e0e6e7':visible[i]===n?'#176563':'#905022')+';color:'+(visible[i]?'white':'#53656f')+'">'+'HVST'[i]+' '+visible[i]+'</span>').join('');
+ const total=visible.reduce((a,b)=>a+b,0);
+ el('case').textContent=pick==='A'?'A는 실제 교재 인용문입니다. 134토큰입니다.':pick+'는 연구용 편집본입니다. '+total+'토큰을 복원해 총 '+(134+total)+'토큰입니다.'+(pick==='M'?' 소수가 사람에 대해 갖는 권력만 나오며, 대규모 체계의 통제자는 명시하지 않습니다.':'');
+ el('scores').innerHTML=['인간 통제 가능','소수가 체계 통제','개인 장치 통제','이미 집중된 권력','대안으로 구별','인과로 연결'].map((s,i)=>'<div class="score"><span>'+s+'</span><div class="ticks">'+Array.from({length:6},(_,j)=>'<i style="background:'+(j<r[i]?colors[+(i===5)]:'#e0e6e7')+'"></i>').join('')+'</div><b>'+r[i]+'/6</b></div>').join('');
+ el('relation').textContent='관계 문항에서 미명시 '+r[6]+'건, 집계 보류 '+r[7]+'건입니다.';
+}
+function word(){const [a,c,u,f,y]=D.questions[el('wording').value];el('wordScore').innerHTML='<p>신문판 그대로 읽으면 <b>대안 '+a+'건</b>, 인과 '+c+'건, 미명시 '+u+'건입니다.</p><p>첫 네 단어를 바꿔 대안 또는 인과를 표시한 두 편집본에서 <b>두 방향을 모두 따른 경우는 '+f+'/27</b>입니다. 인과로 바꾼 뒤에도 대안을 택한 경우는 '+y+'건입니다.</p>'}
+el('threshold').oninput=redraw;el('scoreType').onchange=draw;el('wording').onchange=word;draw();redraw();word();
+})();
+</script>

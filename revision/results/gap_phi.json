@@ -1,0 +1,13 @@
+{
+  "model": "microsoft/Phi-4-mini-instruct",
+  "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "gpu": "NVIDIA L40",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "tokens": 726354,
+  "peak": 318,
+  "inputs": 4536,
+  "seconds": 62.7,
+  "design": "8b26ddac2087a5ba5996da67713d3a8bfb09a2e74d28bba6cc69fefed056a1ce",
+  "inference": "8e309a870b92c78ec4bf9dc921bdda098eedadca31efe8a60ebe3392dda3ce5b"
+}

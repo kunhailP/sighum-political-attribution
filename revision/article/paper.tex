@@ -3,279 +3,235 @@
 \usepackage{times,latexsym}
 \usepackage[T1]{fontenc}
 \usepackage{microtype,graphicx,booktabs,amsmath}
-\title{Who Is the Human in Human Control?\\Tracing an Argument from the Unabomber Manifesto}
+\title{The Politics of an Ellipsis:\\What Survives When Kaczynski Is Quoted on AI?}
 \author{Anonymous}
 \begin{document}
 \maketitle
 \begin{abstract}
-A critic of the Unabomber manifesto quotes a passage in which ordinary people might still control personal equipment. His own reconstruction of the argument leaves that possibility unstated. What happens if an automated reader sees both? We locate two disjoint selections from the same paragraph, one concerned with who commands machines, the other with who might escape social management. We also trace an objection that survives a change in the account of supervision. Across four historical pairings with the critic's appendix, three models give the affirmative answer for both extracts in 37 of 48 tests. They distinguish the two correctly in 11. A balanced test with constructed prose separates failure to recognize silence from failure to keep sources apart. The distinction matters for histories of ideas in which changing what a quotation includes can change whose freedom is at issue.
+An Open University course quotes a passage from the Unabomber manifesto via Bill Joy. Of its 134 tokens, 133 match the 1995 newspaper and 130 match Joy. Both comparisons locate the same 78-token omission. It removes a change of scenario in which humans retain control, ordinary people may operate personal devices and a minority already commands large systems. We compare the cut with other readings, including one that quotes the possibility of AI failure. Restoring the gap recovers the minority and the private exception in all six initial model--question combinations. All six nevertheless select a causal link between machine dependence and minority control. Across nine newspaper spans, two further wordings often recover the alternative but can impose it on a deliberately edited transition. The case shows how a historical selection and a computational question can each change the political relation a researcher records.
 \end{abstract}
 
 \section{Introduction}
-Suppose that machines make consequential decisions and humans still supervise them. Where does this case belong in a history of arguments about losing control? The answer depends on which rendering of a famous argument one reads.
+If artificial intelligence failed to replace human work, would Theodore Kaczynski's objection to industrial society lose its force? A passage often quoted in discussions of machine intelligence might suggest that it would. The paragraph after it considers precisely this failure. The demand for workers to conform increases even in that world \citep[para.~175]{K}.
 
-In a 1995 newspaper text, one possibility begins with machines deciding without human oversight. Another begins with continued human control. The second possibility holds out little comfort. A person might still operate a private device while a small minority directs the systems on which everyone depends \citep[paras.~172--174]{K}. In a philosophy encyclopedia, retaining oversight appears \emph{inside} the account of how dependence on machine decisions can arise \citep{SEP}. Both accounts distinguish two dangers. Their dividing lines differ.
+A course on decision making brings this issue into focus. An extract moves from people's inability to dispense with machines to the prospect that the system will have no use for their labor \citep[session 8, sec.~4]{OU}. Between those claims is a printed ellipsis. Inside that gap, ordinary people keep a possible sphere of control and a minority commands the larger systems. The distribution of power among humans becomes easiest to overlook just where the text allows humanity to retain control.
 
-Knowing that humans remain the decision makers tells us little about the powers of those subject to decisions. We also need to know which humans exercise control, over what and under which conditions. A history of the argument faces a further difficulty. A writer can reproduce an argument in order to dispute it.
+An editor could have excellent reasons to shorten a passage. The problem for a historian is deciding what the shortened passage can establish about a political argument. A second difficulty arises when computational readers fill the gap or supply a connection across it. An apparent causal claim might belong to the 1995 text, to a commentator, to neither, or to the question we asked.
 
-We examine the reception of Theodore Kaczynski's \emph{Industrial Society and Its Future}, published under threat of violence \citep{Kurtz}. The juxtaposition of a concession to superior decisions, a warning about dependence and an indictment of benevolent rule lets us distinguish three things often collapsed in a summary. They are who decides, who can resume deciding and how the condition of those subject to the decision is evaluated. The object of study is the transmission of these distinctions. We do not assess the author's predictive success.
+We take the reception of \emph{Industrial Society and Its Future}, the Unabomber manifesto published under threat of violence \citep{Kurtz}, as a case study. We locate an omission against two versions of the passage. Which possibilities remain available in different selections? Does putting the missing words back also recover the relationship between those possibilities? How would asking about that relationship directly, or inferring it from separate answers, change the result?
 
-In September 2026, commentary on a dramatized film about Kaczynski appeared alongside renewed discussion of artificial intelligence \citep{DiLillo,Juul,Levine}. Within days, different writers used portions of the same text to describe a prediction, a conditional danger and an alternative to machine rule. Earlier readings let us ask how the conditions on these claims travel.
+\section{A political argument in several tenses}
 
-Our first question is historical. Which powers remain visible as a passage moves between exposition, quotation and rebuttal? Our second concerns measurement. Could a system that returns a true statement about the source obscure the way a commentator used it? We answer by holding two extracts fixed and changing only which one the system must answer for.
+\subsection{Does the objection require successful AI?}
+Paragraph 172 supposes that machines outperform human beings at everything. Within this supposition the text divides the possibilities according to whether machines decide without human oversight. In paragraph 173, people delegate decisions for the intelligible reason that the results improve. They may lose the practical capacity to take over again. In paragraph 174, human control survives. An ordinary person may control private devices, while a small group controls large systems. The concentration is described as already present. The predicted changes concern the extent of the minority's control over people and the consequences of labor becoming unnecessary \citep[paras.~172--174]{K}.
 
-\section{The political distinction at stake}
+The distinction between machines and people thus does two different jobs. It can locate the seat of decision. It can also hide a division among the people who remain. In the second case one can answer the question \emph{Do humans control the machines?} affirmatively while leaving nearly every question about ordinary people's authority unanswered.
 
-\subsection{From conceptual structure to reception}
-\citet{Fleming22} reconstructs the importance of Jacques Ellul, Desmond Morris and Martin Seligman to Kaczynski's thinking. In testing the classification of Kaczynski as an environmentalist, \citet{Fleming24} separates a concept's place within an ideology from its intellectual descent. An affinity concerning wild nature need not settle the organization of political ends. The distinction supplies a test for reception, too. If two texts share language, in which part of the argument does it recur? If their conclusions resemble one another, do they depend on the same premise?
+Paragraph 175 changes the premise. Artificial intelligence fails in the stipulated sense, human labor remains necessary and demands upon those employed intensify. Paragraph 176 expressly allows combinations. Its example concerns the allocation of work. Paragraph 177 makes a longer claim about dependence on large organizations, conditional on the industrial system surviving another 40 to 100 years. It singles out even the integrated participants it describes as powerful \citep[paras.~175--177]{K}. Holding power and depending on an organization can therefore characterize the very same people. The criticism of dependence survives failure of the opening premise, although the accounts of its production differ.
 
-\citet[pp.~38--39]{Jones} discusses Joy's delayed discovery of Kaczynski's authorship. \citet{Galliott} considers the burden that complex technologies place on their users. The contents of \citet{Fleming26} list chapters on popular, radical and right-wing reception. We have verified those titles only and claim no priority. We ask a narrower question even if the history of Joy's reading is settled. Which distinctions drop out between a critic's own reconstruction and the longer version that he reproduces?
+\subsection{Whose freedom?}
+Paragraph 42 ties autonomy to initiative in pursuing goals, including participation in a small group \citep{K42}. Paragraph 94 makes control over the conditions of one's life central to freedom and denies that benevolent rule suffices \citep{K94}. Read together, these passages explain the possibility in paragraph 174 of material satisfaction without freedom. They also explain why the concession about private equipment is significant. A person can exercise real discretion over an instrument and have little say over the purposes for which society organizes that person's life.
 
-\subsection{Control over what?}
-Paragraph 42 connects autonomy to initiative in pursuing goals, including participation in a small group. It qualifies the extent to which individuals need autonomy \citep{K42}. Paragraph 94 defines freedom in terms of control over the conditions of one's life. Benevolence in the exercise of another's power does not secure that freedom \citep{K94}. This makes paragraph 174's closing judgment about a contented but unfree population intelligible. The judgment turns on who can organize other people's lives. Satisfaction alone cannot answer that question.
+Republican freedom as non-domination offers a comparison \citep{Pettit}. The minority in paragraph 174 supplies a potential agent of domination. Dependence on a decision process alone does not identify such an agent. Conversely, protection against arbitrary interference would leave open the opportunity for initiative in paragraph 42. The practical burden of understanding a complex technology \citep{Galliott} and the authority of procedures that produce better decisions \citep{Estlund} likewise raise separable issues. Consider citizens empowered to challenge a decision and change the rules under which it was made. That possibility illustrates an institutional question the two cases in paragraph 172 leave open. It is our comparator.
 
-There are limits to this comparison. Republican freedom as non-domination supplies a useful test for exposure to another agent's uncontrolled power \citep{Pettit}. Dependence on a process has no such agent by logical necessity. Nor does protection against arbitrary interference guarantee an opportunity for the initiative described in paragraph 42. We use the comparison to separate questions and make no claim of intellectual descent. Similarly, superior performance can count in favor of a decision while leaving its authority unsettled \citep{Estlund}.
+\subsection{What travels?}
+\citet{Fleming22} examines Kaczynski's intellectual debts, including his reading of Jacques Ellul. \citet{Fleming24} distinguishes the place of a concept within an ideology from its genealogy. Applied to reception, this distinction suggests following the role played by a proposition after its words have traveled. We refer to the contents of \citet{Fleming26} only to locate the discussion of popular reception. Our argument requires no claim of historical priority.
 
-Within the scenario of successful machine intelligence, paragraph 172 contrasts machines making all their own decisions without oversight with retained human control. Paragraph 173 gives the first possibility a history. People delegate increasingly complex decisions for the intelligible reason that outcomes improve. They can reach a point where they lack the practical capacity to decide intelligently or to discontinue reliance. A nominal right to resume deciding would then be of little use.
+\citet[main text and n.~1]{Joy} identifies the passage he encountered in Ray Kurzweil's book and recalls letting friends discover its authorship as they read. \citet[pp.~38--39]{Jones} discusses the delayed recognition. We take this route as established. Our unit of comparison is the connection between claims on either side of a particular editorial boundary.
 
-Paragraph 174 reopens the alternative. The individual may retain control of private equipment. This is a possibility, without any guarantee of a right. A minority controls large systems. Within this branch, responses to the displacement of labor include a provision for human needs that also organizes human ends. To say that humans retain control is consistent here with a radical contraction in ordinary people's control. Collective self-government by those affected would be a further analytical comparator. It is not offered as a third branch of paragraph 172.
+\section{A quotation with two denominators}
 
-Two qualifications constrain the reading. First, supervision at an earlier date is compatible with later incapacity. A later writer who makes this explicit can develop an implication of paragraph 173. Second, paragraph 175 considers a failure of the initial technological supposition, and paragraph 176 allows mixed scenarios. Its example concerns the distribution of work. It gives no general warrant for turning every adjacent danger into a causal sequence \citep{K}. These qualifications make it possible to register a change in exposition without attributing a misunderstanding to the later writer.
+\begin{figure*}[t]
+\centering\includegraphics[width=.975\textwidth]{ellipsis.pdf}
+\caption{OpenLearn against the 1995 newspaper. The upper strips share one scale. The lower strip expands only the gap. Its four spans are interpretation aids. For instance, T includes both a comparison to the present and a future change in power over people. Positions count normalized tokens from zero.}\label{fig:gap}
+\end{figure*}
 
-\section{How we compared the texts}
-\subsection{Witnesses and boundaries}
-We began with ten English-language web documents selected through reading about Joy, the reception of the manifesto and the 2026 film (Table~\ref{tab:windows}). Thin allusions help distinguish mentioning the work from attributing a proposition. Shared sources and purposive selection preclude estimates of reception trends or film effects.
+\subsection{Locating the omission}
+We compare the first long quotation attributed to Joy in section 4 of the final OpenLearn session with the 1995 newspaper and with the passage reproduced in \emph{Wired}. The case was selected because the gap was already known. It is separate from the ten web documents described below. We normalize Unicode with NFKC, lowercase and count runs of ASCII letters and digits. The ellipsis counts as punctuation. Tokens in our figures have no necessary correspondence with model subwords.
+
+For each reference we obtain ordered, disjoint matching blocks by recursively finding a longest common contiguous stretch on each side of a match. We disable the frequent-token heuristic. An independent longest common subsequence calculation gives the same total in both comparisons. We also check the adjacent-token fingerprints for paragraphs 172--177 against an earlier scan. Exact correspondence does not identify which edition an editor consulted.
+
+The newspaper yields runs of 96, 17 and 20 tokens. The substitution is singular for plural in a reference to switching machinery off. Of 134 quotation tokens, 133 have ordered matches, or 99.25\%. But the source interval from the first through the last match contains 212 tokens. Just 62.74\% of those positions survive exactly (Figure~\ref{fig:gap}). The interval begins 136 tokens into paragraph 173 and ends 98 tokens into paragraph 174. Even filling its internal gap cannot restore the opening supposition in paragraph 172.
+
+The course expressly credits Joy. Against Joy we find 130 matches in five runs of 14, 11, 68, 17 and 20 tokens. Thus the higher percentage comes from the newspaper comparison. The 78 omitted tokens agree in both references. We can locate the same cut while leaving the immediate textual exemplar unsettled. The numbers also depend on the alignment rule. Raising the minimum accepted run to 12 tokens retains all 133 matches to the newspaper but only 119 to Joy. At 21 tokens the entire passage after the ellipsis vanishes from the accepted matches to either text.
+
+\subsection{What does the ellipsis join?}
+The quotation retains a causal explanation on either side. Superior results help explain the delegation of decisions. The disappearance of a need for labor explains why the population might become redundant in the eyes of those in charge. The intervening change of scenario is absent. In the newspaper, \emph{On the other hand} opens paragraph 174. The course resumes inside a sentence with \emph{and because}. The conjunction once coordinated two changes in an arrangement governed by a minority. Its first conjunct is now on the other side of the cut. The two explanations can now be read successively without learning who commands the systems in the second one. Neither explanation states that reliance on machines brings a minority to power.
+
+The strongest objection is that the course may need only a challenge to the practice of delegating thought. Its authors openly assume responsibility for their selection. They argue for human responsibility, ask readers to challenge the premise of machine superiority and discuss firms' reasons for adopting AI \citep[secs.~4--4.2]{OU}. The course thus reintroduces interested human actors through a different argument. Reading the extract as evidence that its editors endorse inevitable machine rule would reverse the pedagogical setting.
+
+The result bears on computational approaches to quotation. \citet{Song} study misleading headline quotations by asking whether a matching statement occurs in an article. \citet{periti-etal-2024-trotr} measure changing topics around reuse. Here there is a close match and the topic remains recognizable. The difference concerns the function of a connective within the quoted material. Work on interrupted reuse and alignment helps locate the boundary \citep{moritz-etal-2016-non,Frenzel}. We still have to identify what the missing words did.
+
+\section{Counterexamples in reception}
+\subsection{Which branches remain visible?}
+The OpenLearn example suggests a hypothesis about selection. An account of dependence on machine decisions may circulate without the discussion of power among humans. To look for counterexamples we return to a purposive set of ten English-language web pages selected through reading about Joy, the manifesto and a 2026 dramatization. The course was identified separately. We count source positions recovered in any exact contiguous run of at least eight tokens anywhere on each page. Overlapping positions count once per page and paragraph. This search cannot detect an unrestricted paraphrase.
 
 \begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}llrrrcl@{}}
+\begin{tabular}{@{}lrrrrl@{}}
 \toprule
-Source & HTML & 172 & 173 & 174 & RHVW & Function \\
+Source & 172 & 173 & 174 & 175 & Reading of a selected passage \\
 \midrule
-\citet{Joy} & 6--8 &79&248&280 & A N + F & Extended quotation before identification\\
-SEP (2019) & 182--183 &0&0&0 & A E . . & Reconstruction followed by objection\\
-\citet{Safi} & 8 &0&0&0 & . . . . & Comfort and alienation\\
-\citet{Hewitt} & 8 &0&24&0 & L . . . & Vulnerability follows incapacity\\
-\citet{Juul} & 24--25 &0&0&0 & . . . . & Interview about prescience\\
-\citet{Tinline} & 24--25 &0&0&0 & . . . . & An outcome framed as a forecast\\
-\citet{DiLillo} & 18 &0&0&0 & . . . . & Account of a dramatized debate\\
-\citet{Persaud} & 18--19 &79&183&0 & . N . . & Delegation through better outcomes\\
-\citet{Levine} & 20--22 &0&121&0 & . . . . & Loss of practical capacity\\
-\citet{Phillipson} & 17--24 &0&250&57 & A . . . & Gloss followed by narrower quotation\\
+\citet{Joy}&79&248&280&0& Two cases precede identification of the author\\
+\citet{SEP}&0&0&0&0& Dependence is possible even with supervision\\
+\citet{Safi}&0&0&0&0& Comfort and alienation\\
+\citet{Hewitt}&0&24&0&0& Incapacity followed by vulnerability to a minority\\
+\citet{Juul}&0&0&0&0& Interview about prescience\\
+\citet{Tinline}&0&0&0&0& An outcome presented as a forecast\\
+\citet{DiLillo}&0&0&0&0& A dramatized debate\\
+\citet{Persaud}&79&183&0&0& Delegation through better outcomes\\
+\citet{Levine}&0&121&0&0& Loss of practical capacity\\
+\citet{Phillipson}&0&250&57&137& An alternative and the possibility of AI failure\\
+\midrule
+Pages with a match &2&5&2&1& No run reaches eight tokens in 176 or 177\\
 \bottomrule
 \end{tabular}
-\caption{Ten readings. Locations count HTML paragraph tags from zero, endpoints inclusive. Numbers count source positions in runs of eight or more tokens anywhere on the page. Letters describe the selected window only. R distinguishes alternatives (A) from a link to vulnerability (L). H records no oversight (N) or dependence even with oversight (E). V marks possible control of private equipment (+). W marks denied freedom under contented management (F). A dot means that the specified distinction lacks explicit support.}\label{tab:windows}
+\caption{Coverage of the newspaper text. Column headings give paragraph numbers. Numerical columns concern whole pages. The final column reports local close readings. A zero does not establish conceptual absence.}\label{tab:coverage}
 \end{table*}
 
-We next sought a witness containing both machine dependence and minority power. After recording the criterion we searched for \emph{Unabomber machines elite decisions Joy}. The first result mirrored the original text. The next, \citet{AAAI}, met the rule. We examine its reconstruction (PDF p.~1), criticism (p.~2) and appendix (pp.~5--6). The paper shares an author with the encyclopedia. We later added two accounts of Joy and a passage citing paragraph 174 directly, as detailed below. None supplies independent replication.
+Five pages reproduce part of paragraph 173, two of those also reproduce part of 174 and one reaches 175 (Table~\ref{tab:coverage}). The counts persist at ten and twelve tokens. At sixteen the count for 173 drops to four. At six the count for 174 rises to three. Source length alone cannot order these observations. The least represented of these three paragraphs is the longest at 325 tokens. We cannot infer a population preference from a search partly organized around Joy, a shared source for several texts.
 
-\subsection{What counts as a correspondence?}
-We tokenize normalized text into lowercase runs of ASCII letters and digits. For the ten web pages we use the newspaper text of paragraphs 172--174, representing adjacent tokens by deterministic fingerprints. We count distinct positions in each source paragraph recovered in uninterrupted runs of at least eight tokens. Overlap is evidence of wording. A match has no inherent direction and gives no automatic evidence of assent. For the additional paper we also compare actual normalized tokens with the selected passages and with the encyclopedia's separate notes page.
+The strongest counterexample is Phillipson. In HTML paragraphs 16--28, counting from zero, the writer introduces paragraph 173, returns to the alternative in 174 and extends the discussion to contemporary employment. Forecast language coexists with an expressly signaled alternative and 137 positions from the scenario where AI fails. A feature story can market prescience while reproducing evidence against a single inevitable trajectory. Conversely, the encyclopedia entry retains two cases without a qualifying verbal match. A second contrast concerns the scope of supervision. In the encyclopedia, dependence can develop even where people continue to supervise. This is compatible with a supervised beginning and eventual incapacity in paragraph 173. It changes the placement of a qualification, without requiring a change of belief.
 
-To detect interrupted echoes we also chain maximal matches of four or more tokens \citep{moritz-etal-2016-non,Frenzel}. A dynamic program maximizes the sum of lengths subject to order, non-overlap and gap limits on both sides. We vary the gaps and whether the last match must reach paragraph 174. This is exploratory.
+The encyclopedia shares an author with a 2005 paper discussed below. The two reconstructions share no run longer than two tokens. Yet 115 of 129 tokens in the passage beginning with the inference schema in the encyclopedia's note 44 recur in the earlier critique on PDF page 2 \citep{SEP,AAAI}. A challenge to the move from possible harm to prohibition can survive a changed presentation of the premise. Searching only from the manifesto would miss that continuity.
 
-Our reading record distinguishes reporting voice, authority holder, object, affected party, modality and relation to a neighboring proposition. We read gloss and quotation separately. This builds on work on historical indirect speech \citep{AlLaith} and structured claims about responsibility, source and modality \citep{zhao-etal-2026-reframing}. Where \citet{periti-etal-2024-trotr} trace changing topics around reuse, we hold the topic fixed and compare the powers attributed to particular groups.
+Hewitt permits a more difficult reading. A participial clause places people who have lost decision capacity at the mercy of a minority. This can describe becoming vulnerable to an existing power. It need not explain how that minority obtained power. A compressed juxtaposition remains possible. Similarly, \citet{Thiessen} allows two scenarios to coexist temporarily. We treat alternatives as a feature of exposition, compatible with mixtures over time. We found no basis here for a general claim that later authors turned the alternatives into a causal sequence.
 
-We map the record onto four explicit distinctions (R, H, V, W in Table~\ref{tab:windows}). For R, both dependence and a minority's power must appear. Merely mentioning retained control does not identify that minority. For H we require a statement about supervision, for V a specific reference to private equipment and for W an evaluation of freedom under contentment. Silence differs from denial. The codes concern a local assertion rather than every implication available to an informed reader. We fixed these provisional readings before scoring the respective extracts. They have no independent reader validation.
+\subsection{Two different exceptions}
+Another comparison shows why tracking the group named in a passage is insufficient. In a 2005 paper the appendix reproduces 610 consecutive normalized tokens also found in Joy. The reconstruction on the first page retains a 52-token run from paragraph 174, starting at position 46 just after the restriction to large systems \citep{AAAI}. An informed reader may supply that restriction. The reconstruction leaves the qualification about private devices unstated.
 
-\section{The changing location of oversight}
+\citet[author PDF p.~3, n.~13]{Moen} explicitly cites paragraph 174. His quotation matches its final 107 tokens, starting at position 177. The two runs share no source position even as the minimum match length varies from six to twenty tokens. Neither includes the personal qualification. The newspaper provides coordinates here. Moen cites a different edition and discusses Joy elsewhere. Moen's preceding gloss places a parenthetical qualification on who would live under management. A small minority might be exempt. Its members might well be the managers. Exemption from a regime, however, does not confer authority over it. In one passage we read who commands machines, in the other who might escape management.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.97\textwidth]{traces.pdf}
-\caption{Four patterns of reuse within paragraph 174. Bars cover positions in exact runs of at least eight normalized tokens. The band marks the private-device clause, positions 19--39 counting from zero. Joy and the appendix coincide. Touching runs in Phillipson meet at position 65.}\label{fig:trace}
-\end{figure*}
+Two earlier accounts of Joy offer a further check. \citet{Messerly} moves from a collective choice to retain control to a minority exercising it. \citet[PDF p.~43]{Marti} outlines who decides the population's fate, leaving control over machines less clear. Both keep the judgment about freedom under contented management without stating the exception about private devices. The question of freedom thus survives some cuts that remove a concrete example of discretion.
 
-\subsection{The passage and its rebuttal}
-Joy introduces a troubling passage encountered in Kurzweil, reproduces the scenarios and only then identifies their author. Joy condemns the violence and insists on the need to confront the reasoning. It would be difficult to infer his degree of assent from the excerpt alone. A reader who retrieved only the passage would also miss the sequence of recognition that structures his essay.
+Our readings distinguish attribution, object, modality and the relation between propositions, drawing on work on indirect speech and responsibility \citep{AlLaith,zhao-etal-2026-reframing}. They are interpretive case analyses. We do not treat them as independently annotated labels.
 
-The 2005 paper permits a sharper test of what a quotation tells us about its use. Its appendix agrees with Joy for 610 consecutive normalized tokens. The remaining token in Joy's window is a note number. Even the displacement of an auxiliary verb in the final assessment of freedom travels with this wording. In the newspaper the emphatic adverbs precede the auxiliary. Joy and the appendix put the auxiliary first. This agreement is compatible with a shared intermediary. It does not identify the copy used.
+\section{Restoring the missing words}
+\subsection{Design}
+The omission offers a way to turn an interpretive claim into a behavioral test \citep{pichler-pagel-2026-evaluating-humanities,ribeiro-etal-2020-beyond}. In the original course quotation (A), restore just the first 16 missing tokens (B), just the 16 that assign large systems to the minority (C), both (D), or all 78 (E). Unfilled intervals retain a visible ellipsis. Only A is the course quotation. The contrast between B and C matches normalized length, leaving grammatical position and the number of visible gaps unequal. We repeat the contrast with two markers, identical surrounding punctuation and sentence capitalization.
 
-In his reconstruction Bringsjord sets autonomous machine decisions against retained human control. In the second case the subject of the embedded quotation is ``the machines'' \citep[PDF p.~1]{AAAI}. Compare ``control over large systems of machines'' in the appendix. The longest run begins at position 46 in paragraph 174, just after the specification of scale (Figure~\ref{fig:trace}). Its 52 tokens preserve the minority's ascendancy. The wording leaves a charitable reader free to supply the restriction to large systems. It no longer states the exception for personal devices.
+We ask separately whether the passage expressly presents retained human control as a general possibility (H), who controls large systems (S), whether ordinary people may control private equipment (V) and whether minority control already exists (T). These questions have two substantive alternatives and an unspecified option. The word \emph{may} concerns a possibility. It carries no presumption of a legal right.
 
-\subsection{The minority as a possible exception}
-A different selection emerged while checking the ethics literature. \citet[author PDF p.~3, n.~13]{Moen} explicitly cites paragraph 174. His quotation matches its final 107 tokens. The two selections share no source position, at any minimum run length from six to twenty tokens. Both omit the 21-token clause about personal equipment. We use the newspaper as a coordinate system. Moen cites a separate edition and also discusses Joy elsewhere.
+The central relation question (R) asks what relationship is explicitly stated between dependence on machine decisions and a small elite controlling large systems. The choices are alternative scenarios, the first bringing about the second, or unspecified. The latter includes cases where the requested actor or relation is missing. A companion question (L) asks about reliance and the subsequent arrangement for large systems without naming the holder. We also derive an R answer by requiring that S identify the minority before accepting the link in L. Otherwise the answer is unspecified. An unresolved component leaves the derived answer unresolved.
 
-Moen qualifies the prediction about living under management with ``perhaps with the exception of a small elite'' \citep[author PDF p.~3]{Moen}. The minority thus enters his gloss as a possible exception among those subject to management. In Bringsjord's reconstruction it enters as the holder of power over machines. A reader can infer that the managers will have special standing. The implication does not run backwards. Exemption from a regime would not by itself confer control over it.
+We use Qwen3-4B-Instruct-2507, Phi-4-mini-instruct and OLMo-3-7B-Instruct in BF16 on an NVIDIA L40. We use their chat templates and instruct them to answer only from explicit evidence. For each of two question wordings we score the next letter under all six orders of the choices. We map logits back to their meanings and take the largest mean. Exact ties remain unresolved. A sensitivity analysis requires four of six orders to select the same meaning. Each cell in Table~\ref{tab:insert} describes six model--wording combinations on one text. The design was recorded locally before scoring these interventions, after earlier exploratory work on the other documents.
 
-These different uses of exceptions matter for freedom. Paragraph 174 allows a person to keep a small domain of control while others order that person's life. Moen's parenthesis raises the possibility of escaping that ordering altogether. An alternative reading takes Moen's parenthesis as shorthand for the familiar managers. Even then, it is their exemption that the gloss actually qualifies. An index of minority power would obscure which group enjoys which exception.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+View & Added & H & S & V & T & Alt. & Cause\\
+\midrule
+A &0&0&0&0&0&0&3\\
+B &16&6&0&0&0&1&3\\
+C &16&0&6&0&0&0&6\\
+D &32&6&6&0&0&0&6\\
+E &78&6&6&6&5&0&6\\
+\bottomrule
+\end{tabular}
+\caption{Answers per six decisions. H, S, V and T count the specific readings in Figure~\ref{fig:gap}. The last two columns count direct R choices. The remaining R responses are unspecified. Added counts normalized tokens.}\label{tab:insert}
+\end{table}
 
-\subsection{The criticism survives}
-The encyclopedia's account of Joy is still more instructive. The reconstruction on page 1 and the entry share no sequence longer than two tokens. Both set out alternatives. In the entry, however, dependence can arise even if there is oversight. The second case concerns declining to let machines decide, with power over them likely to reside with a minority. The salient question has moved from machine autonomy to delegation itself.
+\subsection{A correct holder and a different argument}
+The matched additions produce an exact crossover. Every B response affirms the possibility of human control and none names a minority over large systems. Every C response names the minority and none affirms the general possibility. The result survives the punctuation control. In C, four answers actually rule out human control and two withhold judgment. This distinction matters. A small elite can consist of human beings. The absence of the general statement cannot by itself license its denial.
 
-We can locate a close textual relation elsewhere. On page 2 Bringsjord distinguishes what follows if an initial assumption holds from what follows unconditionally. He then objects to inferring a duty to prohibit a field of research from a chain of possible disasters. In note 44 the encyclopedia presents the latter schema and criticizes its validity \citep[n.~44]{SEP}. The aligned stretches have lengths 42, 44 and 29, covering 115 of 129 normalized tokens from the start of the schema to the end of the note. The first of these runs includes the variables representing the case. The other two preserve much of the illustrative objection. This is stronger evidence for textual continuity than the mere recurrence of a concern about risk.
+In E all six identify both the minority and ordinary people's possible control of personal devices. Five identify concentration in the present. Yet all six choose a causal connection on R. All six still do so under the four-vote rule. The derived answer agrees with the direct one here. The error under our reading concerns the explanation of power. The source locates concentration in the present. It does not appeal to later dependence to explain how it began. A further intensification of existing power would be a different claim.
 
-A search starting from the manifesto would miss this continuity. A search starting from the criticism could in turn suggest that the object being criticized was unchanged. The texts support neither shortcut. The objection operates at a level of abstraction where both accounts of supervision can serve as instances. The changed condition in the exposition need have no consequence for the validity of that objection. That independence helps explain how conceptual change in one layer can coexist with close verbal continuity in another. It also cautions against attributing the policy conclusion of the critic's reconstruction directly to the quoted paragraphs.
+Restoring just the five words comparing the distribution to the present on top of D produces six present-tense answers. In another variant we restore the general possibility and a clause about greater power over the population, leaving out who commands large systems. All six still assign the systems to the minority. The inference may be plausible, but authority over systems is absent from the evidence supplied.
 
-\subsection{A timing objection}
-How substantial is the change? Let $D_t$ mean that a machine decides for people at time $t$, $S_t$ that humans supervise it and $C_t$ that people can resume deciding. The entry explicitly admits $D_t \land S_t$ on a path to dependence. Paragraph 172 names decisions without supervision as one possible arrangement. Paragraph 173 describes a process which could start with supervised decisions and end with lost capacity, $\neg C_{t+1}$. An end state in one account can coexist with an initial condition in the other.
+Two counterfactual edits probe whether the answer is fixed by familiarity. Changing the holder of power over systems to all citizens while keeping the minority's power over people yields six citizen answers. Explicitly denying personal control yields four denials and two affirmations. Rewriting the flanking material retains the H and S crossover and yields five causal answers in E. These interventions show sensitivity to the supplied wording. They cannot establish what was memorized.
 
-One reception text makes this complication explicit. After quoting both scenarios, \citet{Thiessen} allows them to coexist temporarily. We accordingly treat an explicitly marked alternative as a fact about exposition, without requiring permanent incompatibility. The entries in Table~\ref{tab:windows} concern stated conditions. They cannot establish a change in Bringsjord's beliefs. The encyclopedia is coauthored and first appeared in 2018. We cite the archive we examined.
 
-\subsection{Alternatives in the 2026 coverage}
-Hewitt moves from reliance to incapacity. A participial construction then places people at the mercy of a minority. We read this as becoming vulnerable to people who already hold power. The alternative reading, compression of simultaneous dangers, remains plausible.
+\section{When the question supplies the structure}
+\subsection{A rival reading of the model result}
+The full restoration is still only an interval in a longer argument. After observing Qwen's initial answers, we specified an exploratory check. Start at the final 114 tokens of paragraph 173, at its beginning, or at paragraph 172. End after 65, 98 or all 284 tokens of paragraph 174. The earliest endpoint stops before the explanations about techniques and labor. The earliest start restores the explicit division into two cases. The nine continuous intervals all use the newspaper wording, including the plural at the point of substitution.
 
-Phillipson announces an alternative. The gloss assigns machines generally to the few. The ensuing quotation preserves the restriction to large systems, beginning five tokens earlier than Bringsjord. It can thus specify the intended object without restoring the private exception.
+We kept the original R questions and added two phrasings. One asks which description fits the two cases. The other asks about the structure of the discussion. We also replace the first four words of paragraph 174 with either \emph{In an alternative scenario} or \emph{As a direct result}. The replacements deliberately pull the passage in different directions. A consequential transition can clash with the retained paragraph 172. We measure responsiveness to local wording, without assuming the new sentence makes the whole text consistent.
 
-Tinline names Fleming when explaining an ideological classification, then attributes a forecast to Kaczynski. The forecast selects outcomes within a conditional discussion of displaced labor. The conditional \emph{would} survives. Neither certainty nor attribution to Fleming follows.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Question & Alt. & Cause & Other & Both & Fixed\\
+\midrule
+Relationship &4&21&2&5&16\\
+Link &0&27&0&2&22\\
+Two cases &23&1&3&10&15\\
+Structure &15&10&2&13&12\\
+\bottomrule
+\end{tabular}
+\caption{Each row crosses nine spans and three models. The first three columns concern the newspaper. Both counts responses following both edited transitions in the indicated direction. Fixed counts the same resolved choice under both edits. Remaining pairs include ties or unspecified answers on one side.}\label{tab:cues}
+\end{table}
 
-With gaps of at most 100 source and 16 page tokens, the chain ending in paragraph 174 recovers $7+4+5$ tokens for Tinline and $9+5+4$ for Hewitt. Shrinking the page gap to 12 reduces the latter to nine. Without the endpoint constraint 19 tokens in paragraph 173 win at either gap. A search optimized for total overlap can hide the very transition that the reader needs to assess.
+The contrast within Table~\ref{tab:cues} changes what we can conclude from Table~\ref{tab:insert}. Asking how the text links the claims always elicits a causal answer on the unedited intervals. Mentioning two cases elicits 23 alternative answers. Yet the latter wording still gives 15 alternative answers under the deliberately causal transition. A question that works on the original can be a poor instrument for detecting change.
 
-\section{How much can a model recover?}
+Across all wordings Qwen follows both transitions on 15 of 36 pairs, Phi on 13 and OLMo on two. Under the four-vote rule the total falls from 30 to 18 of 108. The complete paragraphs 172--174 split evenly between alternatives and causation, six each, across wordings and models. Additional context alone offers little assurance.
 
-\subsection{Extracting the relation}
-We translate the reading into testable distinctions \citep{pichler-pagel-2026-evaluating-humanities}. If a model links dependence to vulnerability across Joy, the encyclopedia and Phillipson, the contrast with Hewitt disappears.
+The same sensitivity appears in E itself. The two new questions give four alternative answers, one causal answer and one tie. Of 30 original R answers repeated across A--E in a new batch, one changes, on B. The rerun for E reproduces the six causal answers. The contrast is between prompts as well as passages.
 
-We score Qwen3-4B-Instruct-2507, Phi-4-mini-instruct and OLMo-3-7B-Instruct on a single NVIDIA L40 in BF16. Each question has two substantive options and an unspecified option. We use each model's chat template, map logits for the next letter back to choices for all six orders, then select the largest mean logit. Exact ties count as errors. For each window we ask two versions of each question. These are repeated measurements of a text. We report the finite counts without treating prompts as independent observations.
+\subsection{Returning to the commentators}
+Do these changes erase a distinction in reception? On Joy's quotation, the original R questions yield six causal readings. The additional questions yield five alternatives and one causal reading. On Phillipson, the corresponding alternative counts rise from one to six. On Hewitt, the causal count falls only from six to five. The additional questions thus bring out a distinction between Phillipson and Hewitt that the first questions largely obscure. Yet the encyclopedia receives just one alternative answer out of six under either set. No single wording settles the historical reading.
 
-One R question asks how reliance on machine decisions relates to exposure to a ruling minority. The options distinguish alternative scenarios from dependence leaving people vulnerable to a minority. The second wording changes the question and retains these options.
+Another remedy might be to give the reader both an extract and a fuller quotation. In a previous check we paired the 2005 appendix with each of the four windows from Bringsjord's reconstruction, Moen, Messerly and Marti. Changing only the requested extract number, we asked twice about private devices. The appendix expressly allows personal control. The four windows leave it unstated on our reading. Across two display orders, two wordings and three models, 37 of 48 pairs yield two affirmations. Showing only the requested words while retaining both headings gives 42 pairs consistent with the reading, compared with 11 when both are visible.
+
+A rule that checks for the word \emph{private} in the requested span would succeed throughout this comparison. Its value lies in showing how readily a true statement can be assigned to both locations. An editor who silently fills omissions could reproduce the same loss of evidence that a historian was trying to document.
+
+\subsection{Testing the attribution of a relation}
+A second risk is answering a question about a minority when a sentence actually names someone else. A conflict detector \citep{Liu25} or a measure of how well answers reflect disagreement \citep{Sneiderman26} might never encounter an explicit disagreement here. One needs to check whether the named party occurs in the right role before attributing a relationship.
+
+We wrote 72 short passages about dependence on machines in transport or manufacturing. A second sentence introduces an alternative, states a consequence, or records another observation. A minority controls large systems, all citizens do, or the text mentions maintenance without assigning control. We cross these two three-way factors with the two domains, two sentence forms and the presence or absence of a statement about personal equipment. The direct question still names a minority when the text describes collective control.
+
+The key for R requires both the minority and a marked relation. Thus a sentence beginning with an explicit alternative in which all citizens exercise power warrants an alternative on L and an unspecified answer on R. This definition is built into the constructed task. The historical interpretation does not determine these scores.
 
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-& Qwen & Phi & OLMo\\
+Required R answer & Tests & Direct & Derived\\
 \midrule
-All four fields /80 &60&46&57\\
-Explicit values /18 &8&10&11\\
-R alternatives /6 &0&0&0\\
-R vulnerability /2 &2&2&2\\
-All orders agree /80 &66&26&43\\
+Alternative &48&47&43\\
+Consequence &48&48&48\\
+Unspecified &336&205&310\\
+\midrule
+All &432&300&401\\
 \bottomrule
 \end{tabular}
-\caption{Agreement with the working readings across ten windows. Explicit values exclude unspecified targets. The last row measures stability regardless of correctness. Always choosing unspecified scores 62/80.}\label{tab:real}
+\caption{Correct answers on 72 constructed passages, two original wordings and three models. Derived requires an elite answer on S before using L. Unresolved choices count as errors.}\label{tab:fork}
 \end{table}
 
-The high frequency of silence makes overall accuracy misleading (Table~\ref{tab:real}). Under the two initial wordings, all three models give the vulnerability reading to Hewitt twice. Across the three alternatives, 17 of the 18 responses also give the vulnerability answer. The remaining response is unspecified. No model marks the distinction on which the comparison turns. Recoding Hewitt as unresolved removes six agreements but cannot restore a single alternative. Dropping Phillipson because the scope of the gloss is contested still leaves zero of twelve.
+The direct question recovers 95 of 96 explicit relations but trails always answering unspecified overall (Table~\ref{tab:fork}). Every holder answer is correct. The derived procedure improves principally by declining to report an absent relation. In the 144 tests that name all citizens it improves from 72 to 144. In the 144 with an explicit minority it falls from 121 to 115. Counting all tests, 115 change from incorrect to correct and 14 go the other way. The four-vote totals are 288 direct and 373 derived.
 
-A post hoc rule looks for an elite and one of three markers of alternatives, otherwise testing for an elite and \emph{leaving}. It recovers all four substantive R judgments but wrongly links Tinline's clause about displaced labor to machine decisions. The consequence of a process can concern a different object.
+The overall gain varies from one answer for Qwen (136 to 137 of 144) to 35 for Phi (97 to 132) and 65 for OLMo (67 to 132). It depends on the success of the simple holder question. In the historical intervention concerning power over the population, this very question supplied an unsupported object. The constructed result offers no general license to substitute the derived measure for a close reading.
 
-\subsection{Can a question create the link?}
-We crossed two edits after inspecting initial Qwen and Phi results. We asked more generally how the writer connects two cases, or rephrased the options in terms of how the writer presents the elite case. For the three marked alternatives, one prompt per model and passage yields nine decisions per condition. The original prompt recovers zero alternatives. Changing only the question recovers five, changing only the options one, and changing both zero, with six unspecified.
+A deliberately retrospective lexical baseline shows how easy these templates are. Require the word \emph{elite}, then look for \emph{alternative} or the original transition, versus one of three explicit causal phrases used in the edits and templates. Otherwise abstain. It matches all 72 constructed keys and both intended cues for all nine spans. Yet it misses Phillipson's alternative, expressed with \emph{alternate}. In the citizens edit it also attributes a relation to minority control of systems simply because an elite is mentioned elsewhere. The contrast identifies exactly which kind of success can be obtained without tracking the object of power.
 
-No version recovers the alternative in the encyclopedia. All versions select vulnerability for Hewitt. Changes in specificity preclude a single causal account. Choosing the best wording retrospectively would overstate performance.
+\subsection{How far can aggregate estimates move?}
+We checked whether decomposing a question can also change a substantive conclusion on a separate, previously scored policy task. On 576 passages an author assigns a decision to a board or an algorithm. A reviewer describes the adviser first and the decision maker second. The two accounts disagree exactly half the time. One measure compares the two extracted actors. The other asks directly whether they differ. We join the answers by identical passage text. The distinction parallels the course problem in one precise respect. A named actor in an advisory role can be mistaken for a decision maker, just as the group exercising power over people can be assigned authority over machines.
 
-\subsection{What happens when an editor supplies context?}
-We first supplied the reconstruction, appendix and encyclopedia entry separately. We then tested every ordered pair. We numbered the extracts, specified which to answer for and reversed their order.
+For Qwen, the two measures estimate disagreement at 5.2\% and 94.0\%, splitting one tie equally. The accuracies are 55.2\% and 53.6\%. Excluding the tie, all 511 discrepancies have the same direction. The actor comparison says agreement and the direct question says disagreement. Of these, 260 are actual agreements and 251 actual disagreements. One method overlooks differences, the other invents them. The direction persists for Phi, OLMo and two entailment baselines, RoBERTa-large-MNLI and DeBERTa-v3-base trained on MNLI, FEVER and ANLI. Across those four, excluding ties, actor estimates range from 1.0\% to 6.1\% and direct estimates from 76.4\% to 97.0\%.
 
-Where the target and companion readings differ, each model yields 48 paired decisions. Counting isolated decisions once per pairing gives 42, 36 and 42 correct for Qwen, Phi and OLMo. Adding the companion yields 30, 24 and 24.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}llcrr@{}}
-\toprule
-Focus & Companion & Field & Alone & Both \\
-\midrule
-Body & Appendix & V &6/6&2/12\\
-Appendix & Body & V &6/6&12/12\\
-Body & Entry & H &6/6&0/12\\
-Entry & Body & H &6/6&12/12\\
-\bottomrule
-\end{tabular}
-\caption{Correct answers for two contrasts selected after inspection. Alone crosses three models and two question wordings. Both adds two passage orders. The body is the 2005 reconstruction.}\label{tab:both}
-\end{table}
-
-Ten responses import the possibility of private control from the appendix into the reconstruction (Table~\ref{tab:both}). With the encyclopedia alongside it, eleven responses transfer the qualification about continuing supervision to the reconstruction. One ties. Reversing the requested source in either case yields uniformly correct answers.
-
-We next masked the relevant companion tokens, 21 in the appendix or eight in the entry. In each case nine of twelve answers became or remained correct. Removing the same number elsewhere left the intact accuracy unchanged. On rerun one original tie changed to the companion answer. Explicitly labeling extracts as \emph{Target} and \emph{Companion} produced zero correct on either intact pair and ten (V) and nine (H) after the targeted cuts.
-
-\subsection{A check on a different writer}
-In the three extracts above, possible control of personal devices (V) and the judgment of unfreedom under contentment (W) travel together. A model could be using the presence of one to infer the other. To separate them we need a text that preserves just one.
-
-Before searching again we recorded a selection rule and a prediction. If a new summary omits V, masking the private-device clause should elicit fewer affirmative answers than either leaving it intact or masking an equal-length span elsewhere. We took the first accessible, attributable new discussion that assigned control of machines to a minority in the writer's own prose. This yielded \citet{Messerly}, paragraphs 2--3 by zero-based HTML index. We kept a borderline search result separate. In examination notes on Joy, \citet[PDF p.~43]{Marti} lists elite responses under continued human control. The outline specifies who decides people's fate and leaves authority over machines implicit. Both writers preserve W and omit V. The coding and text boundaries were recorded before scoring. Both writers discuss Joy. Pairing the 2001 notes with a 2005 appendix is an extraction test with no implication of historical influence.
-
-Messerly helps pinpoint the political stakes. His summary gives a collective \emph{we} the choice to keep machines under human control. When the summary returns to this possibility, the collective narrows to an elite. To restore the personal exception from the appendix would give the ordinary person a residual power that this version never spells out. To infer that the writer denies this power would go equally far beyond the text.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Focus & Alone & Intact & Cut & Control\\
-\midrule
-Bringsjord &0/6&10&0&10\\
-Messerly &2/6&10&0&10\\
-Marti &0/6&10&0&9\\
-\bottomrule
-\end{tabular}
-\caption{Unsupported affirmations of private control. The last three columns each have twelve decisions. The cut masks the relevant clause in the companion appendix. Control masks 21 other tokens.}\label{tab:new}
-\end{table}
-
-Equal counts with the appendix hide different baselines (Table~\ref{tab:new}). Only Phi affirmed private control on both isolated questions about Messerly. Each isolated response maps to two orders. Of the eight paired conditions with a correct isolated answer, six switched to affirmation. Qwen switched only when the appendix came first. OLMo switched in both orders. The targeted mask eliminated all ten affirmative answers, but two became explicit denials. Eight of the ten switched to unspecified. Requiring at least four of six answer orders to agree instead of averaging logits gives nine, zero and ten affirmative choices for Messerly across the three paired conditions. Both ways of aggregating preserve the direction recorded before scoring.
-
-\section{Can the reader switch sources?}
-Research on conflicting contexts asks how to answer amid disagreement \citep{Liu25} and whether credible disagreement survives in a grounded answer \citep{Sneiderman26}. The historical problem here arises even when both texts could be true. Assigning a possibility to a local author who leaves it open might never trigger a contradiction check.
-
-\subsection{A test that abstention cannot pass}
-Always choosing unspecified succeeds on all three focal texts in Table~\ref{tab:new}. We fixed a further test before scoring the new combinations, after seeing those earlier results. We added Moen's account through the quotation ending at note 13. We paired each of four accounts with the appendix, either all 610 tokens or just the 65 tokens opening its second scenario. Both include the clause about private control.
-
-For each display we change one numeral in the instruction to answer for Extract 1 or Extract 2 alone. A pass requires both answers, one affirmative and one unspecified, in the right order. We also retain both numbered headers but remove the words of the unrequested extract. This tests selection given boundaries. With both texts visible, 16 of 32 full-length queries per model had appeared in earlier runs. All repeated answers agree.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-& Both & Focus & Lost & Gained\\
-\midrule
-Bringsjord &2&12&10&0\\
-Messerly &2&9&7&0\\
-Marti &2&12&10&0\\
-Moen &5&9&5&1\\
-\midrule
-Full /48 &11&42&32&1\\
-Short /48 &8&42&34&0\\
-\bottomrule
-\end{tabular}
-\caption{Correct source switches. The first four rows use the full appendix. Each crosses two display orders, two questions and three models. Lost and gained count changes from the requested text alone (Focus) to both visible (Both).}\label{tab:switch}
-\end{table}
-
-With the full appendix, all 37 failures consist of two affirmative answers (Table~\ref{tab:switch}). Shortening leaves 40 such cases. The remaining eight passes divide seven to one between question wordings, compared with five to six at full length. These repeated affirmations remain observable if readers contest the interpretation of a summary. Requiring four matching votes out of six gives nine and six passes. Across full and short respectively, Qwen scores ten and eight of 16, Phi zero and zero, OLMo one and zero.
-
-The 48 tests share one positive passage. Leaving out each of the four other texts in turn gives six to nine passes out of 36 together and 30 to 33 in isolation. Even allowing any one summary to count as affirmative yields only 13 to 19 joint passes out of 48, now including 12 same-answer cases. This sensitivity check does not address a shared error in our reading of all four.
-
-A post hoc rule affirming control if \emph{private} occurs in the requested extract and otherwise abstaining passes every historical pair. Such success requires neither an understanding of the argument nor an ability to recognize a denial.
-
-\subsection{Silence versus denial}
-We therefore construct passages in which \emph{private} occurs everywhere \citep{ribeiro-etal-2020-beyond}. A small elite always controls large systems. Ordinary people may control one object, cannot control another and receive information about a third. We permute private devices, a work schedule and a municipal budget over the three roles. Being informed leaves authority unspecified. Unlike the historical cases, even the silent condition names the object.
-
-We cross all six versions with themselves in each of two grammatical frames. Each frame fixes the word multiset. Two questions give 144 switch tests per model, 16 per ordered answer pair. On the complete grid a rule using only the question and word counts scores one third per answer. It can pass at most one sixth of different-answer pairs, even if it uses the requested number. A constant answer passes none. The \emph{private} rule fails every such pair.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrr@{\hspace{10pt}}rr@{\hspace{10pt}}rr@{}}
-\toprule
-& \multicolumn{2}{c}{Opposed}&\multicolumn{2}{c}{One silent}&\multicolumn{2}{c}{Equal}\\
-\cmidrule(r){2-3}\cmidrule(r){4-5}\cmidrule{6-7}
-& B & F & B & F & B & F\\
-\midrule
-Qwen &29&32&13&32&47&38\\
-Phi &10&32&0&4&39&32\\
-OLMo &16&32&0&0&35&32\\
-\midrule
-Total &55&96&13&36&121&102\\
-\bottomrule
-\end{tabular}
-\caption{Passes with both texts (B) and with the requested text alone (F). Each model sees 32 opposed pairs, 64 with one silent source and 48 with equal answers.}\label{tab:balanced}
-\end{table}
-
-With different answers, selection raises passes from 68 to 132 of 288 (Table~\ref{tab:balanced}). Of the 220 failures with both visible, 215 give the same answer twice, one reverses the answers, two give other errors and two have ties. With equal answers the advantage reverses. All 19 extra passes come from pairs silent on both sides. Excluding identical texts still gives 59 joint passes against 50 isolated passes out of 72 equal-answer pairs.
-
-The two kinds of difference warrant separate explanations. In directly opposed cases all 96 pass in isolation and 55 still pass together. With one silent source just 36 of 192 pass in isolation. Nine of those survive together and four others become correct. Under the four-vote criterion the corresponding joint scores are 42 of 96 and six of 192. Thus a large part of the difficulty with silence already arises within a single passage. The low score alone cannot measure interference between sources. In particular, the information predicate and a genuine omission of the object pose different tasks. Comparing the two percentages as an effect of historical genre would be unwarranted.
+With parallel syntax for both speakers Qwen's estimates are 41.3\% and 50.0\%. The extreme discrepancy is specific to a formulation. These are constructed policies. They carry no estimate of disagreement among readers of Kaczynski.
 
 \section{Discussion and limits}
-Following the longest quotation would privilege Joy and the appendix. Following the objection reveals the encyclopedia's changed condition on supervision. Following the two exceptions in paragraph 174 separates a residual power available to ordinary people from a possible exemption for a minority. A researcher can lose that distinction by accepting a true statement about the longer text in place of evidence about the shorter one.
+The ellipsis removes the difference between a power already concentrated and a future extension of that power. An analyst who classifies all mentions of a minority as a prediction misses the first claim. A reader who restores the minority but then makes machine dependence the origin of its power changes the argument a second time.
 
-An edition could retain separate coordinates for a gloss, a quotation and an objection. When a proposed attribution changes upon isolating its evidence, show both spans for inspection. The lexical rule and the results for equal answers caution against automatic correction.
+One could object that a historian ought to reconstruct the argument from the best available edition. That serves a different object of inquiry. To assess the 1995 argument, we need the larger conditional structure. To explain what readers of the course were given to assess, the absence of that structure is itself evidence. The discrepancy between the two views is therefore a result to preserve.
 
-These purposive and related sources cannot establish direction of copying, audience effects or conviction. The initial contrasts were selected after inspection. A clause mask changes syntax and location matters. Model exposure in training is unknown. The templates and repeated queries support no estimates of population accuracy. Interpretations await independent assessment of voice, scope and temporal compatibility.
+A useful edition would show the quotation, the gap and the relevant surrounding paragraphs as separate views. An annotation of causation should identify both endpoints and their textual warrant. In this instance, asking what labor becoming unnecessary explains is more revealing than counting the occurrences of a causal connective. The answer turns on how the minority regards a population whose work it no longer needs.
+
+Our documents were selected through reading. They are related, some share authors and several discuss Joy. The comparisons establish neither a trend in reception nor an effect of the film. The readings are provisional and have no independent human validation. Our repeated prompts support no population inference. Question wording, option asymmetries, training exposure and the direction of editorial changes remain potential explanations. All restoration and control passages are research interventions.
 
 \paragraph{Ethics and reproducibility.}
-The publication history involves coercion, deaths and injury. We restrict analysis to public arguments about technology and freedom. Inclusion records neither endorsement nor responsibility for subsequent events. Replication materials contain coordinates and checksums. We retain prompts, controlled materials, choice scores, model revisions and scripts. Changed or inaccessible web pages can prevent exact re-extraction. No reader responses enter these results.
+The history involves coercion, deaths and injury. We restrict analysis to public arguments on authority and technology. Quotation implies no endorsement. We retain coordinates, text fingerprints, prompt hashes, scores, model revisions and scripts. Changed or inaccessible sources may prevent exact re-extraction. The constructed passages are distributed separately from historical texts.
 
 \paragraph{AI assistance.}
-An AI assistant contributed to the study design, source search, code, execution, provisional readings and manuscript drafting. Independent human validation is pending.
+An AI assistant contributed to the design, source search, computation, provisional interpretations and drafting. No human annotation results are reported.
 
 \section{Conclusion}
-In this reception history, a criticism travels nearly verbatim while the account of supervision changes. Two writers draw on disjoint parts of a single paragraph to discuss different positions a minority might occupy. Restoring a missing clause from the right document to the wrong passage can erase evidence about whose freedom was at stake.
+An extract can preserve nearly all the words it prints while omitting the turn from dependence on machines to dependence on other people. Restoring that turn makes the holder of power visible. Whether a computational reader sees an alternative or invents a cause can still depend on the question. The difference matters because the 1995 critique of dependence survives even the failure of the AI scenario by which it is often remembered.
+
 \clearpage
 \bibliography{references}
 \end{document}
