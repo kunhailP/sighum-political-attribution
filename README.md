@@ -1,8 +1,8 @@
 # Who Is the Human in Human Control?
 
-**Research branch · Working paper F**　[Read the paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 심사 검토](revision/Review.html)
+**Research branch · Working paper F.1**　[Read the paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 심사 검토](revision/Review.html)
 
-This draft follows a distinction between supervision, dependence and personal authority across quotations, reconstructions and objections. Independent readings and a comparison with the full reception chapters in *Anti-Tech* remain open. Run `python revision/check.py` to verify the results in this branch.
+This draft follows a distinction between supervision, dependence and personal authority across quotations, reconstructions and objections. The [different-author check](revision/transfer-selection.md) separates previously wrong answers from changes after pairing. Independent readings and a comparison with the full reception chapters in *Anti-Tech* remain open. Run `python revision/check.py` to verify the results in this branch.
 
 Earlier studies are retained below.
 

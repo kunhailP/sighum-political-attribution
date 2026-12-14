@@ -37,12 +37,15 @@ for j,(axis,title,sub) in enumerate([('V','Control of personal devices','Compani
   tx(x+466,y,r['correct']+' / 12',10.5,navy,True,'right')
 tx(45,617,'Target alone was correct in all six distinct trials per field. Matched masks cover 21 and 8 tokens. Contrasts chosen after inspection.',9.6,grey)
 line(642)
-tx(44,673,'03     The estimated share of disagreement depends on how we ask',15,navy,True)
-tx(45,702,'Separate policy exercise    /    576 constructed passages    /    Qwen3    /    reviewer names the adviser first',10.5,grey)
-r=next(x for x in load('results/interfaces.csv') if x['model']=='qwen' and x['form']=='swapped')
-for j,(k,t) in enumerate([('paired','Pair two answers'),('direct','Ask directly')]):
- y=748+34*j;tx(45,y,t,11,navy);rect(231,y-6,676,12);rect(231,y-6,6.76*float(r[k]),12,[green,rust][j]);tx(1046,y,f"{float(r[k]):.1f}%",13,navy,True,'right')
-a.plot([569,569],[732,794],color=navy,linestyle='--',lw=1.2);tx(569,724,'Known 50%',9,navy,True,'center')
-tx(45,829,'AAAI = Bringsjord (2005). SEP = Bringsjord and Govindarajulu (Summer 2019). Repeated prompts are dependent observations.',9.5,grey)
+tx(44,673,'03     A second writer keeps the judgment on freedom and omits the device clause',14,navy,True)
+tx(45,703,'Messerly (2016)    /    Unsupported claims of personal control    /    Fewer is better in this test',10.5,grey)
+rows=[r for r in load('results/paired_summary.csv') if r['method']=='mean' and r['case']=='Messerly' and r['model']=='all']
+for i,cond in enumerate(('alone','intact','minus','sham')):
+ r=next(x for x in rows if x['condition']==cond)
+ x=45+i*254;tx(x,736,['Commentary alone','With appendix','Relevant words masked','Other words masked'][i],10,navy,True)
+ for n in range(int(r['n'])):rect(x+13*n,752,10,14,rust if n<int(r['import']) else pale)
+ tx(x+222,759,r['import']+' / '+r['n'],10.5,navy,True,'right')
+tx(45,797,'Of eight paired conditions with a correct answer in isolation, six switch to unsupported permission when the appendix appears.',9.7,grey)
+tx(45,834,'AAAI = Bringsjord (2005). SEP = Bringsjord and Govindarajulu (Summer 2019). Repeated prompts are dependent observations.',9.5,grey)
 f.savefig(ROOT/'Overview.pdf',metadata={'Author':'','Creator':'Matplotlib','CreationDate':None})
 f.savefig(ROOT/'Overview.png',dpi=125)
