@@ -1,3 +1,11 @@
+# Where the Quotation Ends
+
+**Research branch · Working paper E**　[Read the new paper](reception/article/paper.pdf) · [Evidence and checks](reception/README.md) · [한국어 사료 검토](reception/Interpretation.ko.md)
+
+The current study follows a single historical paragraph across six quotations. To verify it from this checkout, run `python reception/check.py`. The material below describes the separate baseline study on the main branch.
+
+---
+
 # Who Decides What?
 
 **Testing the Attribution of Control in the Reception of the Unabomber Manifesto**

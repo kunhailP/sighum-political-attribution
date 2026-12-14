@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,amsmath}
+\title{Where the Quotation Ends\\Delegation and Freedom in Six Readings of the Unabomber Manifesto}
+\author{Anonymous}
+\begin{document}
+\maketitle
+\begin{abstract}
+What can a political quotation license? In paragraph 173 of the Unabomber manifesto, the very reason to delegate decisions also helps explain a loss of freedom. We collate six quotations published from 2000 to 2026. A legal chapter and a film review end at the same sentence and both retain a warning about dependence. The chapter asks when experts should yield to machines. The review places the quotation next to a different passage about choices becoming compulsory. A third writer cuts the reason and keeps a consequence. Two recurring textual variants cross these boundaries. We test three models on the actual excerpts and controlled cuts. One recovers every targeted passage component under two prompts. Another supplies a missing step in both texts with the shared ending. Accurate recovery still leaves open which inference a writer invites. Our case study separates the transmission of wording from the political use of an argument.
+\end{abstract}
+
+\section{Introduction}
+
+Repeatedly making a reasonable choice can eventually make it impossible to choose otherwise. This is the disturbing possibility in a passage about intelligent machines published in 1995 under the threat of violence \citep{Kurtz,K}. It turns on a concession. In Theodore Kaczynski's account, people have good reason to delegate. The machines perform better. Repeated delegation can nevertheless leave people unable to resume control.
+
+Two later quotations break off immediately after that concession. One appears in a chapter on expert robots \citep{Millar}, the other in a review of a film about Kaczynski \citep{Persaud}. It is tempting to infer that both have turned a warning into a celebration of technical competence. Yet both quote a warning from earlier in the paragraph. The difference emerges only when we read what the writers put around it.
+
+In the legal chapter, a human expert who insists on retaining a decision may have to explain why someone else should bear the cost of an inferior outcome. In the review, a passage about how an option becomes compulsory precedes the quotation about intelligent machines. Under what description can these be uses of the same argument?
+
+We address this question through a comparison of six dated texts with overlapping quotations. A legal argument, a discussion of autonomous agents, a technologist's essay and three pieces of journalism give us unusually fine control over what words a later reader could encounter. We compare textual forms and stopping points, then follow the treatment of delegation in the surrounding prose. A second comparison holds publication date fixed across three different uses. Neither comparison identifies an effect of genre or of a film.
+
+We ask three questions. Which parts of the original causal argument travel together? What work does the repeated passage do when a receiving text changes the decision under discussion? Can a computational reader reliably mark the boundary between the surviving evidence and an inference that would complete it?
+
+The order matters. We derive the computational task from rival readings of two quotations. The decisive test of the interpretation would still require reading both documents if every computational answer were correct.
+
+\section{A problem in political thought}
+
+\subsection{What counts as losing control?}
+
+The newspaper text gives at least three reasons to resist treating control as a single variable. Paragraph 42 allows the activity of a small group to supply meaningful individual initiative. Participation in a larger body can be negligible even where the decision is collective. Paragraph 43 qualifies the psychological generalization \citep{K42}. Paragraph 94 connects freedom to effective power over the conditions of one's life. A generous superior can still stand in the way of that freedom \citep{K94}.
+
+A different mechanism appears in paragraphs 127--129. A new means of transport can change the environment in which one could previously do without it. The attractiveness of each improvement considered separately leaves open the consequences of their accumulation \citep[pp.~27--28]{UCD}. The argument concerns a changing set of feasible actions. A record of voluntary choices at each date would be compatible with the progressive disappearance of alternatives.
+
+Paragraph 173 gives this problem a distinctive form. Under a supposition about machine abilities in paragraph 172, the writer considers what might happen if machines made their own decisions. He discounts both an intentional transfer of all power and a deliberate seizure. He anticipates dependence, gives a reason for delegating more decisions, and then describes a world in which people could no longer make the necessary decisions intelligently. At the end, what matters is the cost of dispensing with the machines.
+
+In paragraph 174, humans retain control. The distribution of that control now matters. Ordinary individuals may direct personal devices while a small group controls the large systems. The text presents this concentration as already familiar. In one version, a benevolent elite provides for its subjects. Their possible happiness leaves the charge of unfreedom intact. A history indexed only by whether control stayed human could miss an entire objection to human rule \citep{K}.
+
+This passage has limits as a prediction. Paragraph 175 varies the assumption of technical success. Paragraph 176 allows mixtures and illustrates one through the division of work. A reference to both machines and an elite in a later account cannot by itself establish that the writer has confused the two possibilities.
+
+\subsection{What would count as influence?}
+
+\citet{Fleming22} reconstructs an unusual conjunction of sources in Kaczynski's thinking, including Jacques Ellul, Desmond Morris and Martin Seligman. \citet{Fleming24} distinguishes evidence about the history of an idea from evidence about its place in an ideology. His treatment of wild nature is especially instructive. A genuine connection to an environmentalist tradition can coexist with a different organization of concepts. In his counterfactual discussion, changing a view about the benefits of technology need not leave the rest of a political position intact.
+
+We turn the evidential problem around. Having unusually good evidence that two readers repeat a writer's words, what evidence would we still need that a premise plays the same role for both? The repeated passage itself grants a performance advantage. A person who accepts that advantage has made almost no commitment yet on the political question.
+
+This distinction also constrains our claim to novelty. \citet[pp.~38--39, 222--224]{Jones} already interpreted the shock of discovering Kaczynski's authorship in Bill Joy's account of reading Ray Kurzweil. \citet{Fleming26} devotes chapters to popular, radical and right-wing reception. We have checked the latter book's description and contents only. We claim neither the discovery of this circulation nor priority over its historical interpretation. Our contribution is an inspectable comparison of specific textual alternatives, including what the shared stopping point fails to explain.
+
+\subsection{Who owes whom a justification?}
+
+\citet[p.~16]{Estlund} distinguishes reasons to defer to expertise from reasons to recognize authority. A clinician may know better than a patient which course will work. Separate considerations bear on who may decide. We use that distinction as an analytical comparison. We make no claim that these authors read Estlund or that a machine is a legitimate political authority.
+
+Three questions follow. What gives someone a reason to rely on a recommendation? Who has standing to insist on a different decision? What future practices would still allow someone to exercise that standing? Knowledge, authorization and practical capacity can move separately.
+
+The difference also limits a republican reading. Exposure to another agent's uncontrolled power can matter without actual intervention \citep{Pettit}. Dependence on an indispensable process alone does not establish the presence of such an agent. Conversely, someone could have protection against arbitrary decisions but little occasion to exercise the initiative valued in paragraph 42. We keep these possibilities open when reading accounts of lost control.
+
+\section{Documents and method}
+
+\subsection{Six quotations and four checks}
+
+We use the term \emph{witness} for a document supplying a particular wording. We examine the April 2000 essay in \emph{Wired} \citep{Joy}, a university-hosted copy of a chapter on autonomy \citep[PDF p.~7]{Hex}, the published chapter in \emph{Robot Law} \citep[p.~103]{Millar}, and three articles dated 28 September 2026 \citep{Persaud,Levine,Phillipson}. The last group includes two articles about the release of a dramatization \citep{DiLillo} and an opinion column about artificial intelligence.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{positions.pdf}
+\caption{Where each quotation falls in paragraph 173. Each horizontal strip follows the source, regardless of the length of the receiving article. Color marks aligned runs of at least three tokens. Gray marks positions outside these runs. The reason for delegation (B) ends at 183. The two subsequent blocks (C, D) begin at 183 and 223. S and L denote the short and long readings of A. Aligned tokens alone do not establish quotation marks or assent.}
+\label{fig:positions}
+\end{figure*}
+
+We first inspected media responses, accounts of Joy's essay and reference works. Searches on the language of the shared passage then identified two academic chapters. We selected the six texts for their common wording and variation in context. The searches favored literal reuse. The sample is purposive, with possible common intermediaries. Its size cannot support population estimates or a claim about change over time.
+
+We keep four checks outside the six. An archived copy of Joy's essay tests duplication. A transcription linked by Levine tests an edition difference. A newspaper column and a reference article test how the common wording criterion can fail \citep{UCD,Hewitt,SEP}. An online article, its copy and an intermediary it names are different kinds of evidence. We do not count multiple copies as independent reactions.
+
+\subsection{Mapping a quotation back to a passage}
+
+Research on text reuse recovers transformations between versions \citep{moritz-etal-2016-non}. Research on quotation attribution connects spans to voices \citep{pareti-etal-2013-automatically}. TRoTR measures topic relatedness across contexts of reuse \citep{periti-etal-2024-trotr}. Work on framing links selection to problem definition and compares how later writers retain or reshape frames \citep{Entman,guida-etal-2026-retain}. A comparison of political revisions across versions of Wikipedia offers a related digital humanities precedent \citep{vestel-degaetano-ortlieb-2026-modeling-linguistic}.
+
+Here topic, attributed speaker and most words can all agree while the practical question changes. Our unit is a quotation of paragraph 173 paired with the surrounding argument. We record three types of evidence separately. First we locate wording. Then we examine attribution and editorial boundaries. Finally we state the strongest inference supportable from the surrounding discussion, together with a rival reading.
+
+For each text we bound the part quoted from paragraph 173 manually. We omit editorial attributions interposed between quoted spans. We preserve the presence of explicit cuts in our reading notes. We standardize typography and case for matching, using NFKC normalization and runs of ASCII letters and digits. The resulting newspaper paragraph has 250 tokens, excluding its number. Offsets start at zero and exclude the right endpoint.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Unit & Interval & Function in paragraph 173\\
+\midrule
+P & $[97,136)$ & Anticipation of dependence\\
+A & $[136,170)$ & Increasing delegation\\
+B & $[170,183)$ & Comparative advantage\\
+C & $[183,223)$ & Lost capacity, effective control\\
+D & $[223,250)$ & Cost of stopping\\
+\bottomrule
+\end{tabular}
+\caption{Interpretive divisions of one source. A and B belong to a single sentence. P precedes the explanation. C includes two sentences.}
+\label{tab:units}
+\end{table}
+
+For the visualization we align tokens recursively around longest contiguous matches using Python's \texttt{SequenceMatcher} with the popularity heuristic disabled. Repeated words can admit more than one alignment. We therefore test the intervals in Table~\ref{tab:units} independently for complete contiguous occurrence. We anchor the newspaper reading against saved adjacent-token fingerprints. A separately extracted feature reproduces all 249 adjacent pairs. Fingerprints support reproducible comparison and cannot authenticate an edition.
+
+We test four wordings of A, crossing the presence of a second subordinating \emph{as} at index 150 and the repetition in a comparative expression at indices 163--164. The alternatives arose during inspection. Identical resulting sequences can be produced by different deletions within a repetition. The comparison neither identifies the original editor nor dates an intervention.
+
+\section{What travels with the words?}
+
+\subsection{The same ending across different readings}
+
+The alignment in Figure~\ref{fig:positions} yields a useful cross-classification. The longer form L appears in Persaud and Phillipson. Joy, Hexmoor and colleagues, Millar and Kerr, and Levine share the shorter form S. Neither mixed version occurs. A lookup requiring the full 34-token sequence would recover only two of these six known cases. A lookup allowing both readings recovers all six by design. This is an audit of what the exact query excludes. It supplies no estimate of recall outside the comparison.
+
+The short reading occurs with three different endings. Joy and Hexmoor and colleagues continue through D. Millar and Kerr stop after B. Levine moves from A to C and ends there. Conversely, the same ending after B occurs once in each reading. The wording of A thus fails to determine what follows it, even in a set selected for close textual overlap.
+
+Consider the sources one might use to explain the short reading. Joy describes encountering the passage in a prepublication text by Kurzweil. Millar and Kerr refer to Joy, identify a Kurzweil website in their source note and describe Kurzweil's intermediary role. Levine explicitly discusses the quotation in Kurzweil's book. Two hyperlinks in her attribution sentence lead to a university transcription and a newspaper web text \citep{UCD,WP}. At both sites within A these read L, while the column reads S. The links give readers access to the work. An inference that either linked text supplied the column's exact wording would require further evidence.
+
+A simpler explanation for the agreement is ordinary shortening. Both variations concern small, easily removed repetitions. Several readers might produce them independently. The agreement with an archived copy of Joy establishes the stability of this region across those two copies. It supplies no additional independent witness to a chain of borrowing. We do not infer that the four S texts copied one another. A comparison with the specific printing or manuscript of Kurzweil used by each writer remains open.
+
+\subsection{A missing ending can leave a warning intact}
+
+Consider an inference that looks plausible in the plot. If B is the favorable reason and C and D describe the danger, stopping at B appears to remove the danger. This assumes that a warning occurs only after its explanation. P puts it before the explanation as well.
+
+Four witnesses contain all 39 tokens of P. Millar and Kerr omit its opening and keep the remaining 33 in order, including the claim that dependence could eliminate practical choice. Thus both witnesses ending at B already contain an explicit account of constrained choice. Neither reproduces the later account of how people become unable to make the relevant decisions. We can locate a loss of explanatory detail without imputing a reversal of attitude.
+
+This correction has a counterpart in paragraph 174. None of the six surrounding windows contains the exact 19-token interval $[254,273)$ that contrasts happiness with freedom. Yet Joy presents that contrast. Moving the future auxiliary by two positions recovers his version. In the university transcription of paragraph 173, singular number at index 232 also defeats an exact match to D despite the presence of the argument. These comparisons show why an absent match must be inspected before it is promoted to evidence about ideas.
+
+\subsection{Two uses of the same concession}
+
+\paragraph{The legal chapter.}
+\citet[pp.~103--104]{Millar} set up a problem about expert tasks through the example of a computer outperforming human contestants. Their selection preserves distinctions often lost in a simple story of replacement. It quotes the possibility of retaining human supervision in paragraph 172, carries forward the prospect of dependence, and stops with the comparative advantage of machines. The chapter then changes the scale of the decision. Its authors ask when people would have adequate grounds to retain authority over a particular expert task.
+
+A charitable objection to our reading is that the authors might regard delegation as inevitable while withholding any judgment that it is warranted. The conclusion is decisive here. Their third claim on page 126 explicitly weighs disagreements between experts of the two kinds generally in favor of delegation to the robot. They immediately leave important questions of responsibility unresolved. That is a defeasible judgment about which recommendation should prevail. It does not transfer a general right to rule or license an inference about consent.
+
+Read alongside paragraph 173, the move is striking. The premise explaining why a population might drift into dependence becomes pertinent to why someone insisting on human control in a particular decision may owe a justification. The authors need not deny the long-run problem to make that argument. Nor do we attribute their conclusion to Kaczynski. Much of the case they develop for it comes from their own account of expertise.
+
+\paragraph{The film review.}
+In \citet{Persaud}, the preceding quotation supplies an unusually good check on interpretation. Its 48 normalized tokens coincide with the end of paragraph 127. A practice introduced as optional can reshape society until participation becomes compulsory. A brief transition then introduces paragraphs 172 and 173. The second quotation stops precisely where Millar and Kerr stop.
+
+The juxtaposition makes it possible to read the reason for delegation through the earlier argument about disappearing options. A reader need not know that the two source passages are separated by more than forty numbered paragraphs. The review brings them into the same short sequence. This is a concrete instance of editorial arrangement changing what one can read together.
+
+There is also a weaker interpretation. The review could simply be collecting topical observations. Its transition assigns relevance without asserting a causal relation. The earlier passage describes a change in social conditions. It cannot by itself restore the particular loss of decision capacity in C or the cost of stopping in D. Our conclusion is therefore about the availability of a comparison. The review gives the reader that comparison and stops short of explicitly making it.
+
+The review also quotes commentary from a report by \citet{Safi}, including survivor Gary Wright and Fleming. Their words must remain attributed to them. An archive that indexed all the prose as the reviewer's opinion would compound a mistake about argumentative scope with a mistake about testimony.
+
+\paragraph{What the contrast establishes.}
+Ending after B is compatible with the legal argument and with an invitation to consider the loss of options. The two uses need not be mutually exclusive. The relevant difference is who would have to answer a challenge. One can ask an expert why she retained a costly discretion. One can also ask how refusal came to be impracticable for a person affected by an institution. The text of the shared final sentence cannot decide between those questions.
+
+\subsection{A counterexample on the same day}
+
+\citet{Levine} quotes part of the objection to a deliberate handover. The column then preserves increasing delegation and the later incapacity, with an ellipsis where the explanation by better results would have fallen. It calls the words prescient. Subsequent paragraphs discuss proposed legislation and whether an intervention could work. The ability to stop the system is thus at issue outside the quotation, even though the quotation ends before D.
+
+This would be a poor reason to code D as restored. A system might defeat an attempted intervention. It could instead be technically stoppable while indispensable to those who would stop it. The first concerns whether an intervention will succeed. The second concerns what people stand to lose if it succeeds. In the newspaper text the latter is essential.
+
+On that same publication date, \citet{Phillipson} reproduces the whole normalized paragraph and explicitly introduces the alternative involving concentrated human control. A later summary stresses reliance on machines. Its scope could be just one branch of the discussion. Coding the summary as the thesis of the entire article would lose the alternative. Persaud, Levine and Phillipson therefore exhibit three different patterns of survival of B, C and D within a single date. We have no evidence that watching the film produced any of them.
+
+\subsection{Authorship and its limits}
+
+In the rendered prose of Joy, the published page of Millar and Kerr, and the column by Levine, a reader encounters the shared wording before the following identification of Kaczynski. In the chapter by \citet{Hex} the criminal identity is signaled before the passage, yet the writers grant the scenario a degree of plausibility. Delayed naming is unnecessary for that concession. These are observations about textual order. Footnotes, headings, prior knowledge and the way an interface displays a page complicate any inference about surprise.
+
+Two earlier choices in our search supply negative checks. \citet{Hewitt} connects a diminished capacity to decide to dependence on those who control the systems. His sentence can describe growing exposure to an existing elite without explaining the origin of that elite. \citet{SEP} retain two branches while changing how oversight figures in the first. Neither paragraph contains either continuous form of A. These cases limit the history that a quotation search can recover.
+
+\section{Can a model respect the cut?}
+
+\subsection{Task and reference criterion}
+
+The paired readings identify an unusually specific possible error. When asked about the two texts ending after B, a model could supply C because it has encountered increasing complexity or a warning about dependence. A reader doing so would attribute a more specific explanation to the quotation than survives there. We test that possibility directly.
+
+For each witness we present only its extract from paragraph 173. The extract in Hexmoor and colleagues begins partway through the paragraph. We exclude the surrounding writer's prose and the questions of reception discussed above. We ask three binary questions corresponding to B, C and D. The C question targets the capacity claim in the first sentence of C. The next sentence reports effective control. In the six extracts the two travel together. We separate them in a follow-up.
+
+Our operational key records complete occurrence of the three blocks after normalization. A reader simply completing the remembered paragraph, returning yes throughout, would obtain 12 of 18 on the extracts and 24 of 48 on the cuts below. An exact reader supplied with those blocks scores perfectly by construction. We ask whether models given paraphrased questions also return the pattern. The key would be inappropriate for an unrestricted paraphrase corpus. A system could give a reasonable answer that disagrees with a string match. We inspect disagreements against the words available in each case.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Q & Real & Cuts & Own & Other & Form\\
+\midrule
+Qwen3 & I & 18 & 48 & 24 & 0 & 0 \\
+Qwen3 & II & 18 & 48 & 24 & 0 & 0 \\
+Phi-4 & I & 18 & 46 & 22 & 2 & 2 \\
+Phi-4 & II & 15 & 45 & 21 & 4 & 1 \\
+OLMo 3 & I & 16 & 40 & 16 & 0 & 0 \\
+OLMo 3 & II & 17 & 46 & 22 & 4 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Correct answers on extracts (Real, 18) and constructed passages (Cuts, 48). Strict answer changes when varying the requested block (Own, 24 pairs), a different block (Other, 48), or A's reading (Form, 24). Q identifies the question set.}
+\label{tab:cuts}
+\end{table}
+
+\subsection{Varying the evidence}
+
+Following behavioral testing and theory-guided work in computational humanities \citep{ribeiro-etal-2020-beyond,pichler-pagel-2026-evaluating-humanities}, we intervene on the sources of evidence. Let $v$ denote L or S and let $x\in\{0,1\}^3$ indicate inclusion of B, C and D. Starting at A we concatenate the included material in its source order. We close the first sentence when B is absent and insert no ellipses. These sixteen extracts are artificial. Some cuts leave a less natural transition or a pronoun with a less explicit antecedent. They have no historical author.
+
+For a question about block $i$ write $m_i(v,x)$ for the score favoring yes over no. A strict change under a toggle of block $j$ is
+\[
+\mathbf{1}\{m_i(v,x)\,m_i(v,x\oplus e_j)<0\}.
+\]
+We compare each unordered pair once. Changing $i$ should change the answer. Changing a different block or the short reading should leave it fixed. An unresponsive classifier can have no unwanted changes and still miss every relevant intervention.
+
+Question set I asks for explicit evidence. For example, the capacity question asks whether decisions could become too complicated for people to make intelligently, using the word \emph{complex}. Set II asks whether the supplied words state that necessary decisions would exceed human intellectual capacity due to their complexity. It cautions against adding missing content. The intervention changes several features of the question together.
+
+We use local Qwen3-4B-Instruct-2507, Phi-4-mini-instruct and OLMo-3-7B-Instruct checkpoints with their chat templates. The models see a passage, one question and the options A and B. We score the next-token logit difference twice, reversing the answers assigned to the letters, then average after orienting both differences toward yes. We award half credit to exact ties. We use BF16 on one NVIDIA L40. There are 396 averaged judgments in this experiment. Repeated presentations of the same language cannot supply independent historical evidence.
+
+\subsection{Results}
+
+Table~\ref{tab:cuts} places the most favorable result first. Qwen3 recovers all three components for every extract and responds correctly to every constructed cut under both prompts. One raw answer changes with option order on the historical extracts in set II. The averaged margins recover the reference pattern.
+
+Phi-4 recovers all eighteen answers in set I. In set II it misses B in Hexmoor and colleagues, Persaud and Phillipson. The stable historical fact is that the comparative clause occurs in those excerpts. A difference between the questions is enough to change its computational visibility.
+
+OLMo 3 makes two errors in set I. Both occur precisely at the shared ending. It supplies the capacity claim in Millar and Kerr and in Persaud. Both quote anticipated dependence, and both mention growing complexity earlier in A. Neither states in the bounded extract that the relevant decisions will exceed human capacity. The model's answers are compatible with the original paragraph. They are poor evidence about what these writers placed on the page.
+
+In the constructed set, OLMo 3 marks capacity present in all sixteen cases under set I. Its eight errors all occur when C is absent. The zero in its Other column therefore deserves caution. Insensitivity to irrelevant material is uninformative for a question that receives a constant answer.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Q & Complex & Difficult & Numerous & Cut\\
+\midrule
+Qwen3 & I & 0 & 0 & 0 & 0 \\
+Qwen3 & II & 0 & 0 & 0 & 0 \\
+Phi-4 & I & 3 & 0 & 0 & 0 \\
+Phi-4 & II & 0 & 0 & 0 & 0 \\
+OLMo 3 & I & 16 & 16 & 15.5 & 5 \\
+OLMo 3 & II & 1 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{False positives out of 16 when the capacity sentence is missing. Columns vary the earlier description of problems facing society. Cut removes that clause. A tie contributes 0.5. Each corresponding set of 16 positives is recovered.}
+\label{tab:cue}
+\end{table}
+
+\subsection{Does social complexity imply incapacity?}
+
+We designed a further check after seeing this error. We separate C into the sentence on capacity and the sentence on effective control. We independently vary B, both sentences and D, in both readings of A. We also vary the description of social problems as more complex, more difficult or more numerous, or cut that subordinate clause and retain the change in machine intelligence. This gives $16\times2\times4=128$ cases. We ask only the capacity question in its two versions, yielding 768 additional averaged judgments across models. Some texts recur from the earlier check.
+
+For OLMo 3 in set I, retaining the initial complexity statement yields sixteen false positives out of sixteen negatives (Table~\ref{tab:cue}). Replacing the adjective with \emph{difficult} leaves all sixteen errors. Removing the clause changes eleven answers to no. Even then, four of the eight cases that retain the separate sentence on effective control still yield a false positive, compared with one of eight without that sentence. In set II there is just one false positive under the original adjective.
+
+The contrast limits two explanations. Strict lexical identity cannot be necessary for the errors under set I. Nor does the model invariably complete a remembered source irrespective of the question. Clause removal changes meaning, length and syntax together. We cannot identify the internal cause of the responses. We can identify a question whose use would conceal the very cut that makes the historical comparison possible.
+
+\section{What an archive could record}
+
+We propose keeping a record of the source edition, exact intervals, surviving propositions and the use made of them in separate fields. For the two quotations ending at B, these fields would show different readings of A, the same endpoint, substantially overlapping earlier warnings and different neighboring arguments.
+
+The two endings also permit a check on an alternative account based on space. After normalization the extracts from Millar and Kerr and from Levine contain 132 and 128 tokens respectively. Both use S. The former spends space on the earlier anticipation and the comparative reason, while the latter includes the two later sentences on lost capacity and control. A four-token difference in total length cannot specify this distribution. An editor might still have made each cut for reasons of space. We can identify the different propositions available to readers without claiming to recover the editor's motive.
+
+Such a record permits a precise disagreement. A reader could reject the interpretation that Persaud invites a comparison between forced adoption and delegation. The location of the earlier quotation would survive that objection. A reader could also argue that Millar and Kerr express only a qualified preference within a narrow class of disputes. Our interpretation requires exactly that qualification. It would be weakened by evidence that the final discussion simply predicts what will happen irrespective of what should happen.
+
+A further test would ask two readers to mark the comparison independently. First locate where a quotation ends and what an explicit statement supports. Then inspect adjacent paragraphs and conclude, separately, whether the author asserts a connection, permits it by juxtaposition, or supplies no grounds for it. A coder who takes the loss of choice in P as sufficient for incapacity in C must specify the missing premise. Readers should have the option to reject the proposed connection to paragraph 127 entirely.
+
+An index of analogies across the documents could usefully return both Levine and the end of paragraph 173 for a query about stopping a machine. A history of the reasons an intervention fails should separate the two. This is why the unit of comparison must be open to revision by the research question.
+
+\section{Conclusion}
+
+Paragraph 173 can supply material for reasoning about competent delegation because it already concedes that machines may yield better results. The passage also places a warning before the concession. That ordering explains how two quotations can stop on an advantage, keep the warning and still support different discussions about who must justify a decision. Their point of divergence lies partly outside the words they repeat.
+
+\section*{Limitations}
+
+The corpus was selected after inspection. It is small, English-language and biased toward long quotations. Shared sources and near duplicates preclude independent sampling claims. Our evidence concerns what is printed, not authorial intention, exposure, public opinion or the effects of a screen adaptation. We have not checked Kurzweil's physical editions against the two variants. The six passages cannot establish a transmission tree.
+
+The historical readings and clause divisions await independent human assessment. Our lexical tests miss indirect discourse. Flattening a page can erase quotations, framing and notes. We checked attribution against the formatted documents. The models could have encountered the text during training. Our evidence task tests a narrow correspondence between supplied words and questions. It leaves the validity of the political interpretation open. All results are exploratory.
+
+\section*{Ethics and reproducibility}
+
+The history of coerced publication and the experiences of people harmed by the author constrain how we present his text. Examining a proposition confers no endorsement of violence. The replication files contain derived coordinates, scores and code. They exclude full articles and chapters. Web positions refer to snapshots consulted on 14 December 2026. Extraction requires separately obtained sources. The numerical checks use Python 3.12. Inference used Transformers 4.57.3 and PyTorch 2.8.0.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with research design, source examination, interpretation, programming, analysis and drafting. The local model scores are experimental results. No system output counts as a human judgment.
+
+\clearpage
+\bibliography{references}
+\end{document}

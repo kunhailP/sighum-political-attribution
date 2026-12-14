@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문헌 판독 E · WHO_HERE</title>
+<style>body{margin:25px auto;max-width:780px;padding:0 18px 65px;background:#f5f5f1;color:#183737;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}*{box-sizing:border-box}button,a{color:#076158}button,select,input,textarea{font:inherit;max-width:100%;border-radius:5px;padding:6px 9px;border:1px solid #9dafae;background:white}button{cursor:pointer}button:disabled{opacity:.48}small{letter-spacing:1px;color:#865222;font-weight:bold}h1,h2{line-height:1.32}h2{font-size:20px}section{background:white;padding:18px;margin:18px auto;border:1px solid #ddd;border-radius:8px}label{display:block;margin:14px 0}textarea,input[type=text]{display:block;width:100%;margin-top:4px}select{margin-left:4px}header{position:sticky;top:0;background:#f5f5f1;padding:8px 0;border-bottom:2px solid #38786c}#next{background:#065549;color:white}#msg{font-size:13px}</style>
+<small>사료 독립 판독　/　E · WHO_HERE</small><h1>인용문의 경계와 필자의 주장</h1>
+<p>먼저 글의 인용 범위와 필자 자신의 설명을 구분해 읽으세요. 저자명과 매체는 사료 자체에 나타납니다. 다른 판독자와 연구진의 해석을 확인하기 전에 혼자 작성합니다. 자료에 폭력과 피해에 대한 언급이 있습니다. 언제든 건너뛸 수 있습니다.</p>
+<p>이름이나 원문 전체를 입력하지 마세요. 위치는 쪽·문단·문장 번호로 적고 근거는 자기 말로 요약합니다. 기사 링크는 외부 사이트에서 열립니다. 기록은 전송되지 않습니다. 임시 저장이 안 될 수 있으니 단계별 JSON을 내려받아 비공개로 보관하세요.</p>
+<header><b id="progress"></b>　<button id="save">JSON 저장</button> <button id="next">2차로</button> <button id="load">불러오기</button><input id="file" type="file" accept=".json" hidden><div id="msg"></div></header>
+<div id="source"></div><main></main>
+<script>
+const docs=DOCS_HERE,version='E-02-WHO_HERE',el=id=>document.getElementById(id)
+const get=k=>docs.find(d=>d.k===k)
+let state={version,phase:1,entries:Object.fromEntries(docs.map(d=>[d.k,{}]))}
+const access=['','읽음','접근 불가','생략'], levels=['','명시','추론 가능','근거 없음','반대','불명'], linkage=['','필자가 직접 연결','나란히 제시','별개 논점','불명'], uses=['','예측·설명','평가 기준 제시','행동·판단의 정당화','비판·반박','복합','불명']
+const fields=[['where','판본과 열람일, 인용이 끝나는 위치'],['end','인용의 마지막 명제를 자기 말로 적으세요'],['voice','인용자 자신의 주장과 그 근거 위치를 적으세요'],['use','글에서 이 인용이 하는 일',uses],['why','그 판단을 약화시키는 대목 또는 다른 해석']]
+const checks=[['p','선택지가 사실상 사라진다는 진술'],['b','결과가 더 좋아 권한을 넘긴다는 이유'],['c','결정이 너무 복잡해 사람이 판단할 수 없게 된다는 설명'],['d','의존 때문에 기계를 중단하기 어렵다는 설명']]
+const second=checks.map(([k,t])=>[k,t,levels]).concat([['link','필자는 인용과 다른 대목의 관계를 어떻게 제시하나요?',linkage],['cite','각 판단의 근거 위치와 인용 밖에서 바뀌는 부분'],['limits','글이 직접 주장한 범위와 독자가 추가한 전제를 구분하세요']])
+function ok(d,p){const a=state.entries[d.k];if(!a.access)return false;if(a.access!=='읽음')return true;return (p===1?fields:fields.concat(second)).every(([k])=>(a[k]||'').trim())}
+function update(){let n=docs.filter(d=>ok(d,state.phase)).length;el('progress').textContent=state.phase+'차 · '+n+'/6';el('next').disabled=n!==6;el('next').textContent=state.phase===1?'1차 기록 저장 후 2차로':'최종 저장';try{localStorage.setItem(version,JSON.stringify(state));el('msg').textContent='브라우저에 임시 저장됨'}catch{el('msg').textContent='JSON을 직접 저장하세요'}}
+function add(x,t,v){const c=document.createElement(t);c.textContent=v;x.append(c);return c}
+function field(s,a,[k,t,options],disabled){const l=add(s,'label',t);const x=add(l,options?'select':'textarea','');x.dataset.key=k;if(options)options.forEach(v=>{const o=add(x,'option',v||'선택');o.value=v});x.disabled=disabled;x.value=a[k]||'';x.oninput=()=>{a[k]=x.value;if(k==='access')render();else update()}}
+function render(){const first=state.phase===1,m=document.querySelector('main');m.replaceChildren()
+el('source').replaceChildren()
+if(!first){add(el('source'),'p','2차 · 1차 판단은 잠겨 있습니다. 원문의 §§127–129, 172–177과 대조하세요. 아래 네 진술은 수용문이 제173절에서 인용한 부분 안에서만 판단하세요. 밖에서 되살아나는 내용은 별도 근거란에 적으세요.');const a=add(el('source'),'a','대조 판본 · PDF 27–28, 38–40쪽');a.href='https://web.cs.ucdavis.edu/~rogaway/classes/188/materials/Industrial%20Society%20and%20Its%20Future.pdf';a.target='_blank';a.rel='noopener noreferrer'}
+for(const d of docs){const s=add(m,'section',''),a=state.entries[d.k];add(s,'h2',d.label);const x=add(s,'a','문헌 열기 ↗');x.href=d.url;x.target='_blank';x.rel='noopener noreferrer';add(s,'p',d.hint);field(s,a,['access','열람 상태',access],!first);if(a.access!=='읽음')continue;for(const f of fields)field(s,a,f,!first);if(!first)for(const f of second)field(s,a,f,false)}update()}
+function download(){const a=document.createElement('a');a.download=version+'-p'+state.phase+'.private.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
+function parse(x){const r=JSON.parse(x);if(r.version!==version||![1,2].includes(r.phase))throw Error();for(const d of docs){const a=r.entries[d.k];if(!a||typeof a!=='object'||!access.includes(a.access||''))throw Error();for(const [k,t,opts] of fields.concat(second)){if(k in a&&(typeof a[k]!=='string'||(opts&&!opts.includes(a[k]))))throw Error()}}return r}
+el('save').onclick=download;el('next').onclick=()=>{download();if(state.phase===1){state.phase=2;render();window.scrollTo(0,0)}}
+el('load').onclick=()=>el('file').click();el('file').onchange=async e=>{try{const r=parse(await e.target.files[0].text());if(confirm('현재 입력을 파일로 교체할까요?')){state=r;render()}}catch{el('msg').textContent='판독자와 버전이 일치하는지 확인하세요.'}e.target.value=''}
+try{state=parse(localStorage.getItem(version))}catch{}render()
+</script></html>
