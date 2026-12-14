@@ -1,8 +1,18 @@
+# Who Is the Human in Human Control?
+
+**Research branch · Working paper F**　[Read the paper](revision/article/paper.pdf) · [Overview](revision/Overview.pdf) · [Reproduction](revision/README.md) · [한국어 심사 검토](revision/Review.html)
+
+This draft follows a distinction between supervision, dependence and personal authority across quotations, reconstructions and objections. Independent readings and a comparison with the full reception chapters in *Anti-Tech* remain open. Run `python revision/check.py` to verify the results in this branch.
+
+Earlier studies are retained below.
+
+---
+
 # Where the Quotation Ends
 
 **Research branch · Working paper E**　[Read the new paper](reception/article/paper.pdf) · [Evidence and checks](reception/README.md) · [한국어 사료 검토](reception/Interpretation.ko.md)
 
-The current study follows a single historical paragraph across six quotations. To verify it from this checkout, run `python reception/check.py`. The material below describes the separate baseline study on the main branch.
+Study E follows a single historical paragraph across six quotations. To verify it from this checkout, run `python reception/check.py`. The material below describes the separate baseline study on the main branch.
 
 ---
 

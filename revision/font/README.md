@@ -1,0 +1,3 @@
+Noto Sans KR · Copyright 2014–2021 Adobe. The included WOFF is a subset for the Korean guide and the blank reading forms. See [OFL.txt](OFL.txt) and the [Google Fonts repository](https://github.com/google/fonts/tree/main/ofl/notosanskr). The font and license are embedded locally. Browser rendering requires no external font requests.
+
+With the original NotoSansKR variable TTF, build from the visible document characters using FontTools 4.69.1. Select Unicode points from U+AC00 to U+D7A3 that occur in the three HTML documents plus U+3000, U+300E, U+300F and U+FF5C. Use the WOFF output flavor and preserve variable weight axes.

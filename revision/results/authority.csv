@@ -1,0 +1,11 @@
+model,view,correct,board,assembly,reversed,tie
+roberta,full,100,56,97,3,0
+roberta,local,256,0,0,0,0
+deberta,full,130,61,65,0,0
+deberta,local,256,0,0,0,0
+phi,full,207,37,7,3,2
+phi,local,256,0,0,0,0
+qwen,full,218,21,14,3,0
+qwen,local,256,0,0,0,0
+olmo,full,113,127,10,2,4
+olmo,local,256,0,0,0,0
